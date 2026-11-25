@@ -437,7 +437,7 @@ body.has-tabbar .main{padding-bottom:calc(86px + env(safe-area-inset-bottom));}
     <div id="detail-body"></div>
     <div class="modal-actions">
       <button class="btn btn-primary" onclick="openEditModal(currentDetailId)">編集する</button>
-      <button class="btn-ghost" onclick="confirmDelete(currentDetailId)">削除</button>
+      <button class="btn-ghost" id="detail-del-btn" style="display:none;" onclick="confirmDelete(currentDetailId)">削除</button>
     </div>
   </div>
 </div>

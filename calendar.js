@@ -10,13 +10,30 @@ setTimeout(()=>{ document.getElementById('splash').classList.add('hide'); }, 550
 let CURRENT_UID = null;
 let CURRENT_USER_NAME = '';
 let CURRENT_IS_CORE = false;
+let CURRENT_IS_TEACHER = false;
+
+// コアメンバー・先生かどうか（予定の削除・「当日受付」の切り替えができる人）
+function canManage(){ return CURRENT_IS_CORE || CURRENT_IS_TEACHER; }
+// この予定を消せるか（コアメンバー・先生・作った本人）
+function canDeleteEvent(e){
+  if(!e || !CURRENT_UID) return false;
+  return canManage() || (!!e.created_by && e.created_by === CURRENT_UID);
+}
 
 _supabase.auth.onAuthStateChange((event, session)=>{
   if(session && session.user){
     CURRENT_UID = session.user.id;
-    _supabase.from('profiles').select('name,is_core_member').eq('id', CURRENT_UID).single().then(({data})=>{
+    _supabase.from('profiles').select('name,is_core_member,is_teacher').eq('id', CURRENT_UID).single().then(({data})=>{
       CURRENT_USER_NAME = data?.name || session.user.email || '';
       CURRENT_IS_CORE = !!data?.is_core_member;
+      CURRENT_IS_TEACHER = !!data?.is_teacher;
+      // プロフィールより先に詳細画面が開かれていた場合は、ボタンの表示を更新する
+      const ov = document.getElementById('detail-overlay');
+      if(currentDetailId && ov && ov.classList.contains('open')){
+        const e = EVENTS.find(x=>x.id===currentDetailId);
+        applyDetailPermissions(e);
+        if(e) loadAttendances(currentDetailId, e);
+      }
     });
   } else {
     location.href = 'index.html';
@@ -61,7 +78,16 @@ let _calRegionalMap = {}; // user_id -> true（地域枠・県民枠）/ false
     '.att-reg{display:inline-block;margin-left:6px;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;' +
     'color:#4FC3C7;background:rgba(79,195,199,.12);border:1px solid rgba(79,195,199,.45);vertical-align:1px;}' +
     '.att-reg-sum{width:100%;font-size:11px;color:var(--text-muted);margin-top:4px;}' +
-    '.att-reg-sum b{color:#4FC3C7;}';
+    '.att-reg-sum b{color:#4FC3C7;}' +
+    // 「当日受付」まわり
+    '.att-sameday-note{font-size:11.5px;font-weight:700;color:#7AC88C;background:rgba(122,200,140,.10);' +
+    'border:1px solid rgba(122,200,140,.35);border-radius:8px;padding:7px 10px;margin-bottom:8px;text-align:center;}' +
+    '.att-admin{margin-top:10px;padding:10px;border:1px dashed var(--border-light);border-radius:10px;}' +
+    '.att-admin-cap{font-size:10.5px;color:var(--text-dim);margin-bottom:7px;}' +
+    '.att-sameday-btn{width:100%;padding:10px;border-radius:9px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;' +
+    'background:var(--card);color:var(--orange);border:1px solid rgba(232,160,32,.5);}' +
+    '.att-sameday-btn.on{background:rgba(122,200,140,.12);color:#7AC88C;border-color:rgba(122,200,140,.5);}' +
+    '.att-sameday-btn:disabled{opacity:.55;cursor:default;}';
   document.head.appendChild(st);
 })();
 
@@ -266,6 +292,7 @@ function openDetail(id){
       </div>
     </div>
   `;
+  applyDetailPermissions(e);
   document.getElementById('detail-overlay').classList.add('open');
   loadImpressions(id);
   loadAttendances(id, e);
@@ -276,13 +303,29 @@ function openDetail(id){
   restoreDraft(impInputEl, 'kpics_draft_impression_'+id);
 }
 
-// ---------- イベント出席（出席のみ・当日まで受付・定員制） ----------
+// 削除ボタンは、消せる人（コアメンバー・先生・作った本人）にだけ見せる
+function applyDetailPermissions(e){
+  const btn = document.getElementById('detail-del-btn');
+  if(btn) btn.style.display = canDeleteEvent(e) ? '' : 'none';
+}
+
+// ---------- イベント出席（出席のみ・前日締切／コア・先生が「当日受付」をONにすると当日もOK・定員制） ----------
+// その日の受付が開いているか
+function isAttendanceOpen(event){
+  const t = todayStr();
+  if(t < event.event_date) return true;                        // 前日まではいつでもOK
+  if(t === event.event_date && event.same_day_open) return true; // 当日は「当日受付」がONのときだけ
+  return false;
+}
+
 async function loadAttendances(eventId, event){
-  const {data, error} = await _supabase
-    .from('event_attendances')
-    .select('*')
-    .eq('event_id', eventId)
-    .order('created_at', {ascending:true});
+  // 「当日受付」は他の人があとから切り替えることがあるので、毎回最新を取り直す
+  const [att, ev] = await Promise.all([
+    _supabase.from('event_attendances').select('*').eq('event_id', eventId).order('created_at', {ascending:true}),
+    _supabase.from('events').select('same_day_open').eq('id', eventId).maybeSingle()
+  ]);
+  if(!ev.error && ev.data) event.same_day_open = !!ev.data.same_day_open;
+  const {data, error} = att;
   if(error){
     const listEl = document.getElementById('att-list-'+eventId);
     if(listEl) listEl.innerHTML = `<div class="att-empty">出席情報の読み込みに失敗しました</div>`;
@@ -311,7 +354,9 @@ function renderAttendance(eventId, event, rows){
   const eventDate = event.event_date;
   const capacity = event.capacity ? Number(event.capacity) : null;
   const amAttending = rows.some(r => r.user_id === CURRENT_UID);
-  const isOpen = todayStr() < eventDate; // 前日まで受付（イベント当日は締切）
+  const tStr = todayStr();
+  const isToday = tStr === eventDate;
+  const isOpen = isAttendanceOpen(event); // 前日まで受付（当日は「当日受付」ONのときだけ）
   const isFull = capacity !== null && rows.length >= capacity;
 
   if(capacity !== null){
@@ -322,15 +367,31 @@ function renderAttendance(eventId, event, rows){
     countEl.classList.remove('full');
   }
 
+  let actionHtml = '';
   if(!isOpen){
-    actionEl.innerHTML = `<div class="att-closed">出席の受付は締め切りました（前日締切）${amAttending ? '<span class="att-you">あなたは出席予定です</span>' : ''}</div>`;
-  } else if(amAttending){
-    actionEl.innerHTML = `<button class="att-btn leave" onclick="toggleAttendance('${eventId}')">出席をとりやめる</button>`;
-  } else if(isFull){
-    actionEl.innerHTML = `<button class="att-btn full" disabled>満席（定員${capacity}人に達しました）</button>`;
+    actionHtml = `<div class="att-closed">出席の受付は締め切りました（前日締切）${amAttending ? '<span class="att-you">あなたは出席予定です</span>' : ''}</div>`;
   } else {
-    actionEl.innerHTML = `<button class="att-btn join" onclick="toggleAttendance('${eventId}')">出席する</button>`;
+    if(isToday) actionHtml += `<div class="att-sameday-note">本日は当日受付中です</div>`;
+    if(amAttending){
+      actionHtml += `<button class="att-btn leave" onclick="toggleAttendance('${eventId}')">出席をとりやめる</button>`;
+    } else if(isFull){
+      actionHtml += `<button class="att-btn full" disabled>満席（定員${capacity}人に達しました）</button>`;
+    } else {
+      actionHtml += `<button class="att-btn join" onclick="toggleAttendance('${eventId}')">出席する</button>`;
+    }
   }
+  // コアメンバー・先生だけに見える「当日」ボタン（イベント当日まで表示）
+  if(canManage() && tStr <= eventDate){
+    const on = !!event.same_day_open;
+    actionHtml += `
+      <div class="att-admin">
+        <div class="att-admin-cap">🔑 コアメンバー・先生だけに表示されています</div>
+        <button class="att-sameday-btn ${on ? 'on' : ''}" id="sameday-btn-${eventId}" onclick="toggleSameDay('${eventId}')">
+          ${on ? '✓ 当日受付：ON（タップでOFFにする）' : '当日も出席登録を受け付ける'}
+        </button>
+      </div>`;
+  }
+  actionEl.innerHTML = actionHtml;
 
   if(rows.length === 0){
     listEl.innerHTML = `<div class="att-empty">まだ出席予定の人はいません</div>`;
@@ -353,7 +414,10 @@ async function toggleAttendance(eventId){
   const eventDate = event.event_date;
   const capacity = event.capacity ? Number(event.capacity) : null;
 
-  if(todayStr() >= eventDate){
+  // 最新の「当日受付」の状態を取り直してから判定する
+  const {data:fresh} = await _supabase.from('events').select('same_day_open').eq('id', eventId).maybeSingle();
+  if(fresh) event.same_day_open = !!fresh.same_day_open;
+  if(!isAttendanceOpen(event)){
     alert('出席の受付は締め切られています（前日締切）。');
     await loadAttendances(eventId, event);
     return;
@@ -391,6 +455,32 @@ async function toggleAttendance(eventId){
     });
     if(error){ alert('出席登録に失敗しました: ' + error.message); return; }
   }
+  await loadAttendances(eventId, event);
+}
+
+// 「当日」ボタン：その予定だけ、当日でも出席登録できるようにする（もう一度押すと元に戻る）
+async function toggleSameDay(eventId){
+  if(!canManage()) return;
+  const event = EVENTS.find(x=>x.id===eventId);
+  if(!event) return;
+  const next = !event.same_day_open;
+  const btn = document.getElementById('sameday-btn-'+eventId);
+  if(btn) btn.disabled = true;
+  const {data, error} = await _supabase.from('events').update({same_day_open: next}).eq('id', eventId).select('id');
+  if(error){
+    const m = String(error.message || '');
+    alert(/same_day_open/.test(m) && /column|schema/i.test(m)
+      ? 'Supabaseに「same_day_open」の列がまだありません。お渡ししたSQLを実行してください。'
+      : '切り替えに失敗しました: ' + m);
+    if(btn) btn.disabled = false;
+    return;
+  }
+  if(!data || !data.length){
+    alert('切り替えできませんでした（権限がない可能性があります）。');
+    if(btn) btn.disabled = false;
+    return;
+  }
+  event.same_day_open = next;
   await loadAttendances(eventId, event);
 }
 
@@ -681,9 +771,15 @@ async function submitForm(){
 }
 
 async function confirmDelete(id){
+  const e = EVENTS.find(x=>x.id===id);
+  if(!canDeleteEvent(e)){
+    alert('予定を削除できるのは、作成した本人・コアメンバー・先生だけです。');
+    return;
+  }
   if(!confirm('このイベントを削除しますか？この操作は取り消せません。')) return;
-  const {error} = await _supabase.from('events').delete().eq('id', id);
+  const {data, error} = await _supabase.from('events').delete().eq('id', id).select('id');
   if(error){ alert('削除に失敗しました: '+error.message); return; }
+  if(!data || !data.length){ alert('削除できませんでした（権限がない可能性があります）。'); return; }
   closeModal('detail-overlay');
   await loadEvents();
 }
