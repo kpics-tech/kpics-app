@@ -782,42 +782,56 @@ button{font-family:inherit;}
 </head>
 <body class="has-tabbar">
 
-<!-- ===================== 起動アニメーション（アプリを開いたときに1回だけ） =====================
-     光の粒子が渦を巻いて集まり、ロゴに灯る約3秒の演出。
-     ・アプリを開いている間は2回目以降は出ない（ホームに戻ったときなどは、今までのスプラッシュのまま）
-     ・アプリを閉じて開き直すと、また1回だけ流れる
-     ・画面をタップするとスキップできる
-     ・やめたいときは、この「起動アニメーション」のかたまり（ここから「ここまで」）を丸ごと消せばOK -->
-<style>
-#intro{position:fixed;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:2000;background:radial-gradient(120% 85% at 50% 45%,#16140f 0%,#0C0C0C 55%,#080808 100%);transition:opacity .75s ease,visibility .75s ease;-webkit-user-select:none;user-select:none;}
-#intro.out{opacity:0;visibility:hidden;pointer-events:none;}
-#intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
-.intro-wm{position:absolute;left:0;right:0;text-align:center;pointer-events:none;overflow:hidden;white-space:nowrap;}
-.intro-wm b{display:block;font:400 var(--fs,48px)/1 "Bebas Neue",Impact,"Arial Narrow",sans-serif;color:#F0F0F0;letter-spacing:.4em;padding-left:.4em;opacity:0;filter:blur(12px);text-shadow:0 0 28px rgba(255,255,255,.2);transition:letter-spacing 1.1s cubic-bezier(.16,1,.3,1),padding-left 1.1s cubic-bezier(.16,1,.3,1),opacity .7s ease,filter .9s cubic-bezier(.16,1,.3,1);}
-.intro-wm span{display:block;margin-top:calc(var(--fs,48px)*.28);font:400 clamp(10px,calc(var(--fs,48px)*.19),13px)/1.3 "Noto Sans JP",sans-serif;letter-spacing:.06em;color:rgba(240,240,240,.5);opacity:0;transform:translateY(6px);transition:opacity .9s ease .35s,transform 1s cubic-bezier(.16,1,.3,1) .35s;}
-.intro-wm.on b{letter-spacing:.1em;padding-left:.1em;opacity:1;filter:blur(0);}
-.intro-wm.on span{opacity:1;transform:none;}
-</style>
-<div id="intro" aria-hidden="true">
-  <canvas id="intro-cv"></canvas>
-  <div class="intro-wm" id="intro-wm"><b>K-PICS</b><span>Kishu-POCUS Interactive Course for Students</span></div>
+<!-- ===== SPLASH ===== -->
+<div id="splash">
+  <div class="splash-mark">
+    <div class="splash-ring"></div>
+    <div class="splash-ring r2"></div>
+    <img class="splash-logo-img" src="assets/logo-icon-dark.png" alt="K-PICS">
+  </div>
 </div>
+
+<!-- ===================== 起動アニメーション（アプリを開いたときに1回だけ） =====================
+     元のスプラッシュ画面（#splash）の「中」で、光の粒子が集まってロゴに灯る演出を流す。
+     ・別の幕は作らない。スプラッシュの出方・消え方は元のまま（app.js の hideSplash で消える）
+     ・アニメーションが終わるまでは、スプラッシュが消えるのを待ってもらうだけ
+     ・アプリを開いている間は2回目以降は出ない（ホームに戻ったときなどは今までのスプラッシュのまま）
+     ・画面をタップするとスキップできる
+     ・やめたいときは、この「起動アニメーション」のかたまりを丸ごと消せばOK -->
+<style>
+#splash.kp-intro .splash-mark{display:none;}
+#splash.kp-intro.kp-hold.hide{opacity:1;visibility:visible;pointer-events:auto;}
+#splash.kp-intro{background:radial-gradient(120% 85% at 50% 45%,#16140f 0%,#0C0C0C 55%,#080808 100%);}
+#kp-intro-cv{position:absolute;top:0;left:0;width:100%;height:100%;display:block;}
+.kp-intro-wm{position:absolute;left:0;right:0;text-align:center;pointer-events:none;overflow:hidden;white-space:nowrap;}
+.kp-intro-wm b{display:block;font:400 var(--fs,48px)/1 "Bebas Neue",Impact,"Arial Narrow",sans-serif;color:#F0F0F0;letter-spacing:.4em;padding-left:.4em;opacity:0;filter:blur(12px);text-shadow:0 0 28px rgba(255,255,255,.2);transition:letter-spacing 1.1s cubic-bezier(.16,1,.3,1),padding-left 1.1s cubic-bezier(.16,1,.3,1),opacity .7s ease,filter .9s cubic-bezier(.16,1,.3,1);}
+.kp-intro-wm span{display:block;margin-top:calc(var(--fs,48px)*.28);font:400 clamp(10px,calc(var(--fs,48px)*.19),13px)/1.3 "Noto Sans JP",sans-serif;letter-spacing:.06em;color:rgba(240,240,240,.5);opacity:0;transform:translateY(6px);transition:opacity .9s ease .35s,transform 1s cubic-bezier(.16,1,.3,1) .35s;}
+.kp-intro-wm.on b{letter-spacing:.1em;padding-left:.1em;opacity:1;filter:blur(0);}
+.kp-intro-wm.on span{opacity:1;transform:none;}
+</style>
 <script>
 (function(){
-  var box = document.getElementById('intro');
+  var box = document.getElementById('splash');
   if(!box) return;
 
-  // すでにこのアプリを開いている間に1回流れていたら、出さない
+  // すでにこのアプリを開いている間に1回流れていたら、何もしない（元のスプラッシュのまま）
   var seen = false;
   try{ seen = sessionStorage.getItem('kpics_intro') === '1'; sessionStorage.setItem('kpics_intro','1'); }catch(e){}
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(seen || reduce){ box.parentNode.removeChild(box); return; }
+  if(seen || reduce) return;
 
-  var cv = document.getElementById('intro-cv'), ctx = cv.getContext('2d'), wm = document.getElementById('intro-wm');
+  // スプラッシュの中にキャンバスと文字を入れる
+  var cv = document.createElement('canvas'); cv.id = 'kp-intro-cv';
+  var wm = document.createElement('div'); wm.className = 'kp-intro-wm';
+  wm.innerHTML = '<b>K-PICS</b><span>Kishu-POCUS Interactive Course for Students</span>';
+  box.appendChild(cv); box.appendChild(wm);
+  box.classList.add('kp-intro','kp-hold');   // kp-hold の間は、hideSplash が呼ばれても消えずに待つ
+  var ctx = cv.getContext('2d');
+
   var OR = '#E8A020', WH = '#F0F0F0', LCX = 625, LCY = 634.5, LW = 874, LH = 575;
   var T_IGN = 1.78, T_END = 3.6;
   var W, H, DPR, S, CX, CY, R, PAD, LCW, LCH, P = [], dust = [], logoCv, glowCv, shCv, sprW, sprO;
-  var start = 0, last = 0, raf = 0, wmOn = false, ended = false;
+  var start = 0, last = 0, raf = 0, wmOn = false, released = false, stopped = false;
 
   function mk(w,h){ var c=document.createElement('canvas'); c.width=Math.max(1,w|0); c.height=Math.max(1,h|0); return c; }
   function clamp(v,a,b){ return v<a?a:v>b?b:v; }
@@ -848,7 +862,7 @@ button{font-family:inherit;}
 
   function setup(){
     DPR=Math.min(2,window.devicePixelRatio||1);
-    W=window.innerWidth; H=window.innerHeight;
+    W=box.clientWidth||window.innerWidth; H=box.clientHeight||window.innerHeight;
     cv.width=W*DPR|0; cv.height=H*DPR|0;
     S=Math.min(W*.62/LW,H*.34/LH);
     CX=W/2; CY=H*.44; R=Math.hypot(W,H)*.5;
@@ -889,17 +903,15 @@ button{font-family:inherit;}
   function dot(spr,x,y,r,a){ if(a<=.003) return; ctx.globalAlpha=a>1?1:a; ctx.drawImage(spr,x-r,y-r,r*2,r*2); }
 
   function frame(now){
-    if(ended && !box.parentNode) return;
+    if(stopped) return;
     var t=(now-start)/1000, dt=Math.min(.05,(now-last)/1000||.016); last=now;
     ctx.setTransform(DPR,0,0,DPR,0,0);
     var lx=CX-LCW/2, ly=CY-LCH/2, trail=1, i, p, q;
 
-    // 点火前は光の尾を残す／点火後は毎回まっさらに
     if(t<T_IGN){ trail=1-Math.pow(1-.24,dt*60); ctx.globalCompositeOperation='destination-out'; ctx.globalAlpha=1; ctx.fillStyle='rgba(0,0,0,'+trail+')'; ctx.fillRect(0,0,W,H); }
     else ctx.clearRect(0,0,W,H);
     ctx.globalCompositeOperation='lighter';
 
-    // 漂う微粒子
     for(i=0;i<dust.length;i++){
       q=dust[i]; q.x+=q.vx*dt; q.y+=q.vy*dt;
       if(q.y<-5){ q.y=H+5; q.x=Math.random()*W; } if(q.x<-5) q.x=W+5; if(q.x>W+5) q.x=-5;
@@ -907,7 +919,6 @@ button{font-family:inherit;}
     }
 
     if(t<T_IGN){
-      // 渦を描きながらロゴの形へ集まる
       for(i=0;i<P.length;i++){
         p=P[i]; var k=(t-p.d)/p.u; if(k<=0) continue; if(k>1) k=1;
         var e=eio(k), r=p.r0+(p.rt-p.r0)*e+(1-e)*Math.sin(t*3+p.ph)*R*.04, a=p.a0+(p.at-p.a0)*e;
@@ -917,27 +928,23 @@ button{font-family:inherit;}
       if(pre>0){ ctx.globalAlpha=pre*trail; ctx.drawImage(glowCv,lx,ly,LCW,LCH); }
     }else{
       var u=t-T_IGN;
-      // フラッシュ
       var fl=Math.exp(-u*5.5)*Math.min(1,u/.05);
       if(fl>.01){
         var gr=ctx.createRadialGradient(CX,CY,0,CX,CY,Math.max(W,H)*.75);
         gr.addColorStop(0,'rgba(255,240,222,'+(.5*fl)+')'); gr.addColorStop(.22,'rgba(232,150,40,'+(.16*fl)+')'); gr.addColorStop(1,'rgba(232,120,0,0)');
         ctx.globalAlpha=1; ctx.fillStyle=gr; ctx.fillRect(0,0,W,H);
       }
-      // 後光 → くっきりしたロゴ → 点火の強い光
       ctx.globalAlpha=.32+.08*Math.sin(t*1.6); ctx.drawImage(glowCv,lx,ly,LCW,LCH);
       ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=eout(Math.min(1,u/.32)); ctx.drawImage(logoCv,lx,ly,LCW,LCH);
       ctx.globalCompositeOperation='lighter';
       var bl=(.2+.9*Math.min(1,u/.06))*Math.exp(-u*3.4);
       if(bl>.01){ ctx.globalAlpha=Math.min(1,bl); ctx.drawImage(glowCv,lx,ly,LCW,LCH); }
-      // 超音波ビームから広がる音波の弧
       var bx=CX+(680-LCX)*S, by=CY+(643-LCY)*S;
       for(i=0;i<3;i++){
         var v=u-.06-i*.17; if(v<=0||v>1.2) continue;
         ctx.globalAlpha=Math.pow(1-v/1.2,2)*(.6-i*.13); ctx.strokeStyle='#fff'; ctx.lineWidth=Math.max(1,LW*S*.004)*(1.6-i*.3); ctx.lineCap='round';
         ctx.beginPath(); ctx.arc(bx,by,(390+eout(v/1.2)*760)*S,-Math.PI/4+.04,Math.PI/4-.04); ctx.stroke();
       }
-      // 光の帯がロゴを横切る
       var sv=(u-.42)/.75;
       if(sv>0&&sv<1){
         var g=shCv.getContext('2d'), w=shCv.width, h=shCv.height, c=(-.25+sv*1.5)*w, bw=w*.14;
@@ -948,7 +955,6 @@ button{font-family:inherit;}
         g.fillStyle=sg; g.fillRect(0,0,w,h);
         ctx.globalAlpha=.55*Math.sin(sv*Math.PI); ctx.drawImage(shCv,lx,ly,LCW,LCH);
       }
-      // 粒子：ロゴに溶け込む／火花として外へ
       if(u<1.3){
         for(i=0;i<P.length;i++){
           p=P[i];
@@ -959,57 +965,29 @@ button{font-family:inherit;}
       if(!wmOn && u>.2){ wm.classList.add('on'); wmOn=true; }
     }
     ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
-    if(t>T_END) finish();
+
+    if(t>T_END) release();
+    // スプラッシュが（元の仕組みで）消え終わったら、描くのをやめてメモリを返す
+    if(released && getComputedStyle(box).visibility==='hidden'){ stop(); return; }
     raf=requestAnimationFrame(frame);
   }
 
-  // 終わったらフワッと消して、アプリ本体を見せる
-  function finish(){
-    if(ended) return; ended=true;
-    box.classList.add('out');
-    setTimeout(function(){ cancelAnimationFrame(raf); window.removeEventListener('resize',onResize); freeAll(); if(box.parentNode) box.parentNode.removeChild(box); afterIntro(); setTimeout(afterIntro,300); },800);
-  }
-  // 使い終わったキャンバス（画面処理のメモリ）を全部手放す。iPhoneは放っておくとメモリを抱えたままになり、他の画面がぼやける原因になる
-  function freeAll(){
+  // アニメーション終了：スプラッシュが消えるのを待ってもらうのをやめる（あとは元の app.js の仕組みで消える）
+  function release(){ if(released) return; released=true; box.classList.remove('kp-hold'); }
+  function stop(){
+    stopped=true; cancelAnimationFrame(raf);
     [cv, logoCv, glowCv, shCv, sprW, sprO].forEach(function(c){ if(c){ c.width=0; c.height=0; } });
     P=[]; dust=[];
   }
-  // アニメーションが消えたあと、元のファイルにある「画面の直し」をもう一度そのまま動かす
-  // （アプリの読み込み完了時に動く直しは、アニメーションで隠れていると効かないことがあるため）
-  function afterIntro(){
-    try{ if(typeof scrollAllToTop==='function') scrollAllToTop(); }catch(e){}
-    try{ if(typeof forceRepaint==='function') forceRepaint(); }catch(e){}
-    try{ window.dispatchEvent(new Event('resize')); }catch(e){}
-  }
   // タップでスキップ
-  box.addEventListener('pointerdown',function(){ if(performance.now()-start>250) finish(); });
+  box.addEventListener('pointerdown',function(){ if(performance.now()-start>250) release(); });
 
-  var rt=0, lastW=window.innerWidth, lastH=window.innerHeight;
-  function onResize(){
-    clearTimeout(rt);
-    rt=setTimeout(function(){
-      if(Math.abs(window.innerWidth-lastW)<2 && Math.abs(window.innerHeight-lastH)<80) return;
-      lastW=window.innerWidth; lastH=window.innerHeight; setup();
-    },150);
-  }
-  window.addEventListener('resize',onResize);
-
-  try{ setup(); }catch(e){ console.warn('[K-PICS] intro', e); box.parentNode.removeChild(box); return; }
+  try{ setup(); }catch(e){ console.warn('[K-PICS] intro', e); box.classList.remove('kp-intro','kp-hold'); if(cv.parentNode) cv.parentNode.removeChild(cv); if(wm.parentNode) wm.parentNode.removeChild(wm); return; }
   start=last=performance.now();
   raf=requestAnimationFrame(frame);
 })();
 </script>
 <!-- ===================== 起動アニメーション ここまで ===================== -->
-
-
-<!-- ===== SPLASH ===== -->
-<div id="splash">
-  <div class="splash-mark">
-    <div class="splash-ring"></div>
-    <div class="splash-ring r2"></div>
-    <img class="splash-logo-img" src="assets/logo-icon-dark.png" alt="K-PICS">
-  </div>
-</div>
 
 <!-- ===== AUTH SCREEN ===== -->
 <div id="auth-screen">
