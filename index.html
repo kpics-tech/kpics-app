@@ -967,15 +967,14 @@ button{font-family:inherit;}
   function finish(){
     if(ended) return; ended=true;
     box.classList.add('out');
-    setTimeout(function(){ cancelAnimationFrame(raf); window.removeEventListener('resize',onResize); if(box.parentNode) box.parentNode.removeChild(box); window.scrollTo(0,0); document.documentElement.scrollTop=0; document.body.scrollTop=0; resetZoom(); },800);
+    setTimeout(function(){ cancelAnimationFrame(raf); window.removeEventListener('resize',onResize); if(box.parentNode) box.parentNode.removeChild(box); afterIntro(); setTimeout(afterIntro,300); },800);
   }
-  // iPhoneが画面を縮めて表示していたときだけ、等倍に戻す（設定は元のまま書き戻す）
-  function resetZoom(){
-    var vv=window.visualViewport, meta=document.querySelector('meta[name=viewport]');
-    if(!vv || !meta || Math.abs(vv.scale-1)<0.01) return;
-    var orig=meta.getAttribute('content');
-    meta.setAttribute('content', orig+', maximum-scale=1.0');
-    setTimeout(function(){ meta.setAttribute('content', orig); }, 300);
+  // アニメーションが消えたあと、元のファイルにある「画面の直し」をもう一度そのまま動かす
+  // （アプリの読み込み完了時に動く直しは、アニメーションで隠れていると効かないことがあるため）
+  function afterIntro(){
+    try{ if(typeof scrollAllToTop==='function') scrollAllToTop(); }catch(e){}
+    try{ if(typeof forceRepaint==='function') forceRepaint(); }catch(e){}
+    try{ window.dispatchEvent(new Event('resize')); }catch(e){}
   }
   // タップでスキップ
   box.addEventListener('pointerdown',function(){ if(performance.now()-start>250) finish(); });
