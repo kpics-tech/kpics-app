@@ -801,8 +801,12 @@ button{font-family:inherit;}
 <style>
 #splash.kp-intro .splash-mark{display:none;}
 #splash.kp-intro.kp-hold.hide{opacity:1;visibility:visible;pointer-events:auto;}
-#splash.kp-intro{background:radial-gradient(120% 85% at 50% 45%,#16140f 0%,#0C0C0C 55%,#080808 100%);}
+/* 画面の一番上（時計・電波のあたり）は、必ず「単色の黒」にしておく。
+   iPhoneは起動時にここの色を見て、単色ならその色で塗り、グラデーションや絵だと「ぼかし」をかける。
+   そのぼかしがアプリを使っている間ずっと残り、ヘッダーがぼやけていた。 */
+#splash.kp-intro{background:#0C0C0C;}
 #kp-intro-cv{position:absolute;top:0;left:0;width:100%;height:100%;display:block;}
+#kp-intro-top{position:absolute;top:0;left:0;right:0;height:max(env(safe-area-inset-top,0px),1px);background:#0C0C0C;z-index:2;}
 .kp-intro-wm{position:absolute;left:0;right:0;text-align:center;pointer-events:none;overflow:hidden;white-space:nowrap;}
 .kp-intro-wm b{display:block;font:400 var(--fs,48px)/1 "Bebas Neue",Impact,"Arial Narrow",sans-serif;color:#F0F0F0;letter-spacing:.4em;padding-left:.4em;opacity:0;filter:blur(12px);text-shadow:0 0 28px rgba(255,255,255,.2);transition:letter-spacing 1.1s cubic-bezier(.16,1,.3,1),padding-left 1.1s cubic-bezier(.16,1,.3,1),opacity .7s ease,filter .9s cubic-bezier(.16,1,.3,1);}
 .kp-intro-wm span{display:block;margin-top:calc(var(--fs,48px)*.28);font:400 clamp(10px,calc(var(--fs,48px)*.19),13px)/1.3 "Noto Sans JP",sans-serif;letter-spacing:.06em;color:rgba(240,240,240,.5);opacity:0;transform:translateY(6px);transition:opacity .9s ease .35s,transform 1s cubic-bezier(.16,1,.3,1) .35s;}
@@ -824,7 +828,8 @@ button{font-family:inherit;}
   var cv = document.createElement('canvas'); cv.id = 'kp-intro-cv';
   var wm = document.createElement('div'); wm.className = 'kp-intro-wm';
   wm.innerHTML = '<b>K-PICS</b><span>Kishu-POCUS Interactive Course for Students</span>';
-  box.appendChild(cv); box.appendChild(wm);
+  var topBand = document.createElement('div'); topBand.id = 'kp-intro-top';   // 一番上の単色の帯
+  box.appendChild(cv); box.appendChild(wm); box.appendChild(topBand);
   box.classList.add('kp-intro','kp-hold');   // kp-hold の間は、hideSplash が呼ばれても消えずに待つ
   var ctx = cv.getContext('2d');
 
