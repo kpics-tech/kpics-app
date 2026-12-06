@@ -70,6 +70,28 @@ let currentDetailId = null;
 let editingId = null;
 let _calBadgeMap = {}; // user_id -> {is_teacher, is_core_member, is_certified}
 let _calRegionalMap = {}; // user_id -> true（地域枠・県民枠）/ false
+let _calYearMap = {};     // user_id -> 学年の数字（profiles.year）/ null
+
+// 出席者一覧の学年ごとの色（profiles.year の数字 → 表示名と色）
+// 色を変えたいときはここだけ直せばOK
+const YEAR_COLORS = {
+  1:  { label:'1年',      color:'#64B5F6' }, // 青
+  2:  { label:'2年',      color:'#81C784' }, // 緑
+  3:  { label:'3年',      color:'#FFD54F' }, // 黄
+  4:  { label:'4年',      color:'#FF8A65' }, // 朱
+  5:  { label:'5年',      color:'#BA68C8' }, // 紫
+  6:  { label:'6年',      color:'#F06292' }, // ピンク
+  9:  { label:'研修医1年目', color:'#A1887F' }, // 茶
+  10: { label:'研修医2年目', color:'#BCAAA4' }, // 薄茶
+  7:  { label:'先生',     color:'#E8A020' }, // オレンジ（K-PICSの色）
+  8:  { label:'その他',   color:'#9E9E9E' }  // 灰
+};
+const YEAR_ORDER = [1,2,3,4,5,6,9,10,7,8];
+function yearStyle(userId){
+  if(!(userId in _calYearMap)) return null; // まだ学年を取れていない（SQL未実行など）→ 今まで通りの色
+  const y = _calYearMap[userId];
+  return YEAR_COLORS[y] || { label:'未設定', color:'#777777' };
+}
 
 // 出席一覧の「地域・県民」の印の見た目（calendar.html を触らずに済むよう、ここで追加）
 (function(){
@@ -79,6 +101,11 @@ let _calRegionalMap = {}; // user_id -> true（地域枠・県民枠）/ false
     'color:#4FC3C7;background:rgba(79,195,199,.12);border:1px solid rgba(79,195,199,.45);vertical-align:1px;}' +
     '.att-reg-sum{width:100%;font-size:11px;color:var(--text-muted);margin-top:4px;}' +
     '.att-reg-sum b{color:#4FC3C7;}' +
+    // 学年の色分け
+    '.att-chip.you{box-shadow:0 0 0 1px currentColor;}' +
+    '.att-year-legend{width:100%;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:10.5px;color:var(--text-muted);margin-top:6px;}' +
+    '.att-year-legend span{display:inline-flex;align-items:center;gap:4px;}' +
+    '.att-year-legend i{width:8px;height:8px;border-radius:50%;display:inline-block;}' +
     // 「当日受付」まわり
     '.att-sameday-note{font-size:11.5px;font-weight:700;color:#7AC88C;background:rgba(122,200,140,.10);' +
     'border:1px solid rgba(122,200,140,.35);border-radius:8px;padding:7px 10px;margin-bottom:8px;text-align:center;}' +
@@ -331,8 +358,23 @@ async function loadAttendances(eventId, event){
     if(listEl) listEl.innerHTML = `<div class="att-empty">出席情報の読み込みに失敗しました</div>`;
     return;
   }
-  await ensureRegionalCal((data || []).map(r => r.user_id));
+  const ids = (data || []).map(r => r.user_id);
+  await Promise.all([ensureRegionalCal(ids), ensureYearsCal(ids)]);
   renderAttendance(eventId, event, data || []);
+}
+
+// 出席者の学年を Supabase から取ってくる（get_member_years 関数を使う）
+// 関数がまだ無いときは色分けせず、今まで通りの表示になる
+async function ensureYearsCal(userIds){
+  const need = [...new Set(userIds)].filter(id => id && !(id in _calYearMap));
+  if(need.length === 0) return;
+  const {data, error} = await _supabase.rpc('get_member_years', { ids: need });
+  if(error){ console.error('学年の取得エラー（get_member_years は作成済み？）', error); return; }
+  need.forEach(id => { _calYearMap[id] = null; });
+  (data || []).forEach(p => {
+    const y = parseInt(p.year, 10);
+    _calYearMap[p.id] = isNaN(y) ? null : y;
+  });
 }
 
 // 出席者が地域枠・県民枠かどうかを Supabase から取ってくる（get_regional_flags 関数を使う）
@@ -401,10 +443,35 @@ function renderAttendance(eventId, event, rows){
       const you = r.user_id === CURRENT_UID;
       const name = r.user_name || '部員';
       const reg = _calRegionalMap[r.user_id] === true;
-      return `<div class="att-chip ${you ? 'you' : ''}">${escapeHtml(name)}${you ? '（あなた）' : ''}${reg ? '<span class="att-reg">地域・県民</span>' : ''}</div>`;
+      const ys = yearStyle(r.user_id);
+      const style = ys ? ` style="color:${ys.color};background:${tint(ys.color,'1F')};border-color:${tint(ys.color,'73')};"` : '';
+      const title = ys ? ` title="${ys.label}"` : '';
+      return `<div class="att-chip ${you ? 'you' : ''}"${style}${title}>${escapeHtml(name)}${you ? '（あなた）' : ''}${reg ? '<span class="att-reg">地域・県民</span>' : ''}</div>`;
     }).join('') +
+    yearLegendHtml(rows) +
     `<div class="att-reg-sum">${regCount ? `地域枠・県民枠の人：<b>${regCount}人</b>` : '地域枠・県民枠の人：まだいません'}</div>`;
   }
+}
+
+// 出席者一覧の下に出す「学年の色の見本」（出席している学年だけ・人数つき）
+function yearLegendHtml(rows){
+  const counts = {};
+  let any = false;
+  rows.forEach(r => {
+    if(!(r.user_id in _calYearMap)) return;
+    any = true;
+    const y = _calYearMap[r.user_id];
+    const key = (y in YEAR_COLORS) ? y : 'none';
+    counts[key] = (counts[key] || 0) + 1;
+  });
+  if(!any) return '';
+  const keys = YEAR_ORDER.filter(y => counts[y]);
+  if(counts.none) keys.push('none');
+  const items = keys.map(k => {
+    const ys = (k === 'none') ? { label:'未設定', color:'#777777' } : YEAR_COLORS[k];
+    return `<span><i style="background:${ys.color};"></i>${ys.label} ${counts[k]}人</span>`;
+  }).join('');
+  return `<div class="att-year-legend">${items}</div>`;
 }
 
 async function toggleAttendance(eventId){
