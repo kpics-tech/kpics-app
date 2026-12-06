@@ -55,8 +55,8 @@
   if(pageFile === 'manabu.html') root.classList.add('kp-manabu');
 
   // iPhone・iPadの上の余白は、診断パネルで微調整できる（この端末だけに保存される）
-  // 最初の値：iPad 64px、iPhone 92px（2026-12、iOS 27でiPhoneにも上のぼかしが出たため）
-  var TOP_DEFAULT = isIPad ? 64 : 92;
+  // 最初の値：iPad 64px、iPhone 76px（2026-12、iOS 27でiPhoneにも上のぼかしが出たため）
+  var TOP_DEFAULT = isIPad ? 64 : 76;
   function getTop(){ try { var v = parseInt(localStorage.getItem(TOP_KEY), 10); return isNaN(v) ? TOP_DEFAULT : v; } catch(e){ return TOP_DEFAULT; } }
   function applyTop(n){
     n = Math.max(0, Math.min(160, n));
@@ -85,7 +85,7 @@
 
     /* iPhone・iPad（ホーム画面から開いたとき）：画面の一番上は、OS側が「ぼかし」をかける帯になっている。
        その帯にヘッダーの文字が入ってボヤけるので、上の余白を広げて帯の下から始める。
-       余白の大きさは上の applyTop で決めている（iPad 64px／iPhone 92px）。 */
+       余白の大きさは上の applyTop で決めている（iPad 64px／iPhone 76px）。 */
     'html.kp-ipad.kp-standalone{--kp-st:max(env(safe-area-inset-top,0px),64px);}' +
     'html.kp-ios.kp-standalone .top-header{padding-top:var(--kp-st)!important;}' +
     'html.kp-ios.kp-standalone.kp-manabu .top-header{padding-top:calc(18px + var(--kp-st))!important;}' +
