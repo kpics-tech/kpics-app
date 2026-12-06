@@ -299,15 +299,13 @@ async function refreshAnnouncementBadge(){
   if(!badgeEl || !window.CURRENT_UID) return;
 
   const lastRead = window.CURRENT_PROFILE?.last_announcement_read_at || '1970-01-01T00:00:00Z';
-  const [aRes, qRes] = await Promise.all([
-    _supabase.from('announcements').select('id', {count:'exact', head:true}).gt('created_at', lastRead),
-    // チャットに新しく投稿された質問（自分の質問は数えない）
-    _supabase.from('questions').select('id', {count:'exact', head:true}).gt('created_at', lastRead).neq('user_id', window.CURRENT_UID)
-  ]);
+  const {count, error} = await _supabase
+    .from('announcements')
+    .select('id', {count:'exact', head:true})
+    .gt('created_at', lastRead);
 
-  if(aRes.error){ console.error('お知らせ件数の取得に失敗', aRes.error); return; }
-  const count = (aRes.count || 0) + (qRes.error ? 0 : (qRes.count || 0));
-  if(count > 0){
+  if(error){ console.error('お知らせ件数の取得に失敗', error); return; }
+  if(count && count > 0){
     badgeEl.textContent = count > 9 ? '9+' : String(count);
     badgeEl.style.display = 'flex';
   } else {
@@ -330,21 +328,17 @@ function closeAnnouncementModalOnOverlay(ev){
 
 async function loadAnnouncements(){
   const listEl = document.getElementById('announcement-list');
-  const [aRes, qRes] = await Promise.all([
-    _supabase.from('announcements').select('*').order('created_at', {ascending:false}).limit(30),
-    // チャットの質問も「お知らせ」に出す（最新30件・自分の質問は出さない）
-    _supabase.from('questions').select('id,user_id,is_anonymous,author_name,content,created_at')
-      .neq('user_id', window.CURRENT_UID).order('created_at', {ascending:false}).limit(30)
-  ]);
+  const {data, error} = await _supabase
+    .from('announcements')
+    .select('*')
+    .order('created_at', {ascending:false})
+    .limit(30);
 
-  if(aRes.error){
+  if(error){
     listEl.innerHTML = `<div class="announce-empty">読み込みに失敗しました</div>`;
     return;
   }
-  const questions = qRes.error ? [] : (qRes.data || []).map(q => Object.assign({_kind:'question'}, q));
-  _announcementsCache = (aRes.data || []).concat(questions)
-    .sort((x, y) => new Date(y.created_at) - new Date(x.created_at))
-    .slice(0, 40);
+  _announcementsCache = data || [];
   renderAnnouncements();
 }
 
@@ -354,24 +348,7 @@ function renderAnnouncements(){
     listEl.innerHTML = `<div class="announce-empty">まだお知らせはありません</div>`;
     return;
   }
-  const lastRead = window.CURRENT_PROFILE?.last_announcement_read_at || '1970-01-01T00:00:00Z';
   listEl.innerHTML = _announcementsCache.map(a => {
-    if(a._kind === 'question'){
-      const who = a.is_anonymous ? '匿名の質問' : ((a.author_name || '部員') + 'さんの質問');
-      const text = String(a.content || '').replace(/\s+/g, ' ');
-      const preview = text.length > 60 ? text.slice(0, 60) + '…' : text;
-      const isNew = new Date(a.created_at) > new Date(lastRead);
-      return `
-      <a class="announce-item announce-q${isNew ? ' is-new' : ''}" href="questions.html?q=${encodeURIComponent(a.id)}">
-        <div class="announce-item-head">
-          <div class="announce-item-author">💬 ${escapeHtmlApp(who)}</div>
-          <div class="announce-item-time">${formatAnnounceTime(a.created_at)}</div>
-        </div>
-        <div class="announce-item-content">${escapeHtmlApp(preview)}</div>
-        <div class="announce-q-go">チャットで見る ›</div>
-      </a>
-    `;
-    }
     const canDelete = a.author_id === window.CURRENT_UID || (window.CURRENT_PROFILE && window.CURRENT_PROFILE.is_core_member);
     const delBtn = canDelete
       ? `<button class="announce-item-del" onclick="deleteAnnouncement('${a.id}')">削除</button>`

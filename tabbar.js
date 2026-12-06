@@ -21,7 +21,7 @@
     'prep-detail.html': 'manabu',
     'wiki-detail.html': 'manabu'
   };
-  var EXTRA_VERSION = '20261206a';
+  var EXTRA_VERSION = '20261026c';
   var KP_VER = '2026-12-06 a';
   var TOP_KEY = 'kp_top_px';
   var pageFile = window.location.pathname.split('/').pop();
@@ -145,13 +145,32 @@
     try { if(typeof _supabase !== 'undefined' && _supabase) return _supabase; } catch(e){}
     return window._supabase || null;
   }
+  // チャットを最後に開いた時刻（この端末だけに保存）。これより新しい「ほかの人の質問」をタブの数字に足す
+  var Q_SEEN_KEY = 'kp_q_seen';
+  var onChatPage = (pageFile === 'questions.html');
+  function markChatSeen(){ try { localStorage.setItem(Q_SEEN_KEY, new Date().toISOString()); } catch(e){} }
+  function getChatSeen(){
+    var v = null;
+    try { v = localStorage.getItem(Q_SEEN_KEY); } catch(e){}
+    if(!v){ markChatSeen(); return null; }   // 初めてのときは、今までの質問を全部「新しい」と数えない
+    return v;
+  }
+  if(onChatPage){
+    markChatSeen();
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) markChatSeen(); });
+  }
+
   function refreshBadge(){
     var sb = sbClient();
     if(!sb || !window.CURRENT_UID) return;
     try {
-      sb.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null).then(function(res){
-        if(res && !res.error && typeof res.count === 'number') window.kpSetNotifBadge(res.count);
-      }, function(){});
+      var seen = onChatPage ? null : getChatSeen();
+      var pN = sb.from('notifications').select('id', { count: 'exact', head: true }).is('read_at', null)
+        .then(function(res){ return (res && !res.error && typeof res.count === 'number') ? res.count : 0; }, function(){ return 0; });
+      var pQ = !seen ? Promise.resolve(0)
+        : sb.from('questions').select('id', { count: 'exact', head: true }).gt('created_at', seen).neq('user_id', window.CURRENT_UID)
+          .then(function(res){ return (res && !res.error && typeof res.count === 'number') ? res.count : 0; }, function(){ return 0; });
+      Promise.all([pN, pQ]).then(function(r){ window.kpSetNotifBadge(r[0] + r[1]); });
     } catch(e){}
   }
   function startBadge(){

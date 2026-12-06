@@ -328,23 +328,9 @@
   // =====================================================================
   // 起動
   // =====================================================================
-  // ホームの「お知らせ」から来たとき（questions.html?q=質問ID）：一覧が出たらその質問へ移動する
-  function openFromLink(){
-    var qid = null;
-    try { qid = new URLSearchParams(location.search).get('q'); } catch (e) {}
-    if (!qid) return;
-    try { history.replaceState(null, '', location.pathname); } catch (e) {}
-    var tries = 0;
-    (function wait(){
-      if (typeof _questionsCache !== 'undefined' && _questionsCache.length) { goToQuestion(qid); return; }
-      if (++tries < 40) setTimeout(wait, 250);
-    })();
-  }
-
   function start(){
     buildBell();
     refreshCount();
-    openFromLink();
     setInterval(function(){ if (!document.hidden) refreshCount(); }, 60000);
     document.addEventListener('visibilitychange', function(){ if (!document.hidden) refreshCount(); });
 
