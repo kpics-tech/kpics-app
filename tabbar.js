@@ -22,7 +22,7 @@
     'wiki-detail.html': 'manabu'
   };
   var EXTRA_VERSION = '20261026c';
-  var KP_VER = '2026-10-26 c';
+  var KP_VER = '2026-12-06 a';
   var TOP_KEY = 'kp_top_px';
   var pageFile = window.location.pathname.split('/').pop();
 
@@ -43,24 +43,34 @@
   // ---------- 端末の判定（iPad／ホーム画面から開いているか） ----------
   var ua = navigator.userAgent || '';
   var isIPad = /iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isIPhone = !isIPad && /iPhone|iPod/.test(ua);
   var isStandalone = false;
   try {
     isStandalone = !!navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
   } catch(e){}
   var root = document.documentElement;
   if(isIPad) root.classList.add('kp-ipad');
+  if(isIPad || isIPhone) root.classList.add('kp-ios');
   if(isStandalone) root.classList.add('kp-standalone');
   if(pageFile === 'manabu.html') root.classList.add('kp-manabu');
 
-  // iPadの上の余白は、診断パネルで微調整できる（この端末だけに保存される）
-  function getTop(){ try { var v = parseInt(localStorage.getItem(TOP_KEY), 10); return isNaN(v) ? 64 : v; } catch(e){ return 64; } }
-  function setTop(n){
+  // iPhone・iPadの上の余白は、診断パネルで微調整できる（この端末だけに保存される）
+  // 最初の値：iPad 64px、iPhone 92px（2026-12、iOS 27でiPhoneにも上のぼかしが出たため）
+  var TOP_DEFAULT = isIPad ? 64 : 92;
+  function getTop(){ try { var v = parseInt(localStorage.getItem(TOP_KEY), 10); return isNaN(v) ? TOP_DEFAULT : v; } catch(e){ return TOP_DEFAULT; } }
+  function applyTop(n){
     n = Math.max(0, Math.min(160, n));
-    try { localStorage.setItem(TOP_KEY, String(n)); } catch(e){}
-    root.style.setProperty('--kp-st', 'max(env(safe-area-inset-top,0px),' + n + 'px)');
+    // iPhoneを横にしたときは上の余白(safe-area)が0になり、ぼかしも出ないので、ヘッダーは下げない
+    var v = isIPad ? n + 'px' : 'min(' + n + 'px,calc(env(safe-area-inset-top,0px)*10))';
+    root.style.setProperty('--kp-st', 'max(env(safe-area-inset-top,0px),' + v + ')');
     return n;
   }
-  if(isIPad && isStandalone) setTop(getTop());
+  function setTop(n){
+    n = applyTop(n);
+    try { localStorage.setItem(TOP_KEY, String(n)); } catch(e){}
+    return n;
+  }
+  if((isIPad || isIPhone) && isStandalone) applyTop(getTop());
 
   // ---------- 追加CSS ----------
   var css = document.createElement('style');
@@ -73,16 +83,16 @@
     'text-align:center;font-family:"JetBrains Mono",monospace;box-sizing:border-box;pointer-events:none;}' +
     '.kp-tab-badge[hidden]{display:none;}' +
 
-    /* iPad（ホーム画面から開いたとき）：画面の一番上は、iPadOS側が「ぼかし」をかける帯になっている。
-       その帯にヘッダーの文字が入ってボヤけるので、上の余白を最低64px確保して帯の下から始める。
-       数字(64px)を大きくすると下がり、小さくすると上がる。 */
+    /* iPhone・iPad（ホーム画面から開いたとき）：画面の一番上は、OS側が「ぼかし」をかける帯になっている。
+       その帯にヘッダーの文字が入ってボヤけるので、上の余白を広げて帯の下から始める。
+       余白の大きさは上の applyTop で決めている（iPad 64px／iPhone 92px）。 */
     'html.kp-ipad.kp-standalone{--kp-st:max(env(safe-area-inset-top,0px),64px);}' +
-    'html.kp-ipad.kp-standalone .top-header{padding-top:var(--kp-st)!important;}' +
-    'html.kp-ipad.kp-standalone.kp-manabu .top-header{padding-top:calc(18px + var(--kp-st))!important;}' +
-    'html.kp-ipad.kp-standalone .home-header{padding-top:calc(14px + var(--kp-st))!important;}' +
-    'html.kp-ipad.kp-standalone .hp-top{padding-top:calc(10px + var(--kp-st))!important;}' +
-    'html.kp-ipad.kp-standalone .snav{top:var(--kp-st)!important;}' +
-    'html.kp-ipad.kp-standalone .status-shade{height:var(--kp-st)!important;}' +
+    'html.kp-ios.kp-standalone .top-header{padding-top:var(--kp-st)!important;}' +
+    'html.kp-ios.kp-standalone.kp-manabu .top-header{padding-top:calc(18px + var(--kp-st))!important;}' +
+    'html.kp-ios.kp-standalone .home-header{padding-top:calc(14px + var(--kp-st))!important;}' +
+    'html.kp-ios.kp-standalone .hp-top{padding-top:calc(10px + var(--kp-st))!important;}' +
+    'html.kp-ios.kp-standalone .snav{top:var(--kp-st)!important;}' +
+    'html.kp-ios.kp-standalone .status-shade{height:var(--kp-st)!important;}' +
 
     /* 広い画面（iPad・PC）：タブバーを中央の読みやすい幅に、＋ボタンも内容の右端に寄せる */
     '@media (min-width:768px){' +
@@ -193,12 +203,13 @@
       '下の余白(safe-area): ' + bottom,
       'ホーム画面から起動: ' + (isStandalone ? 'はい' : 'いいえ'),
       'iPad判定: ' + (isIPad ? 'はい' : 'いいえ'),
+      'iPhone判定: ' + (isIPhone ? 'はい' : 'いいえ'),
       '向き: ' + ((window.innerWidth > window.innerHeight) ? '横' : '縦'),
       'ページ: ' + (pageFile || 'index.html')
     ];
     var d = document.createElement('div');
     d.id = 'kp-diag';
-    var adj = (isIPad && isStandalone)
+    var adj = ((isIPad || isIPhone) && isStandalone)
       ? '<div>上の余白の調整（この端末だけ）</div><div class="adj"><button type="button" id="kp-up">▲ 上へ</button><b id="kp-val"></b><button type="button" id="kp-down">▼ 下へ</button><button type="button" id="kp-reset">戻す</button></div>'
       : '';
     d.innerHTML = '<div class="box"><b>表示の診断</b><pre></pre>' + adj + '<button type="button" id="kp-diag-close">閉じる</button></div>';
@@ -209,7 +220,7 @@
       show();
       d.querySelector('#kp-up').addEventListener('click', function(){ setTop(getTop() - 8); show(); });
       d.querySelector('#kp-down').addEventListener('click', function(){ setTop(getTop() + 8); show(); });
-      d.querySelector('#kp-reset').addEventListener('click', function(){ setTop(64); show(); });
+      d.querySelector('#kp-reset').addEventListener('click', function(){ setTop(TOP_DEFAULT); show(); });
     }
     d.querySelector('#kp-diag-close').addEventListener('click', function(){ d.remove(); });
     document.body.appendChild(d);
