@@ -1209,7 +1209,9 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
 // PDF資料モジュール
 // ================================================================
 //  ・各コンテンツの「資料」ボタン → そのコンテンツのPDF一覧
-//  ・部員なら誰でも開ける／コアメンバー・先生だけ追加・削除
+//  ・部員なら誰でも開ける
+//  ・追加：コアメンバー・先生・認定試験合格者
+//  ・削除：コアメンバー・先生・追加した本人だけ（Supabase の RLS でも同じルールで守る）
 //  ・1つのコンテンツに何個でも入れられる（新しい順）
 //  ・カードの見出しにも「資料 n」と件数が出る
 // ================================================================
@@ -1318,7 +1320,7 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
           <div class="pdf-item-name">${esc(r.file_name || '資料')}</div>
           <div class="pdf-item-meta">${fmtDate(r.created_at)}${r.size_bytes ? ' ・ ' + fmtSize(r.size_bytes) : ''}</div>
         </div>
-        ${(isCore || (canUpload && r.uploaded_by === window.CURRENT_UID)) ? '<button class="pdf-item-del">削除</button>' : ''}
+        ${(isCore || (window.CURRENT_UID && r.uploaded_by === window.CURRENT_UID)) ? '<button class="pdf-item-del">削除</button>' : ''}
       </div>`).join('');
 
     elList.querySelectorAll('.pdf-item').forEach(item => {
@@ -1338,9 +1340,11 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
         const name = item.querySelector('.pdf-item-name').textContent;
         if(!window.confirm('「' + name + '」を削除します。よろしいですか？')) return;
         status('削除しています…', 'info');
+        // 先に一覧の行を消す（Supabase側で「本人・コアメンバー・先生」以外は消せない）。
+        // 行が消えたのを確かめてから、ファイル本体を消す。
+        const { data: delRows, error } = await _supabase.from(PDF_TABLE).delete().eq('id', item.dataset.id).select('id');
+        if(error || !delRows || !delRows.length){ status('削除できませんでした。資料を削除できるのは、追加した本人・コアメンバー・先生だけです。', 'ng'); return; }
         await _supabase.storage.from(PDF_BUCKET).remove([item.dataset.path]);
-        const { error } = await _supabase.from(PDF_TABLE).delete().eq('id', item.dataset.id);
-        if(error){ status('削除できませんでした。', 'ng'); return; }
         status('削除しました。', 'ok');
         await renderList();
         await loadCounts();
@@ -1950,6 +1954,17 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
     if(!cur) return;
     if(!window.confirm('「' + cur.name + '」を削除します。\nこの項目につけた資料とコメントもすべて消えます。よろしいですか？')) return;
     const key = 'item-' + id;
+    // 他の人が追加した資料が入っている項目は、コアメンバー・先生しか消せない
+    // （資料を削除できるのは本人・コアメンバー・先生だけ、というルールを守るため）
+    if(!isCore){
+      try{
+        const chk = await _supabase.from('content_files').select('uploaded_by').eq('content_key', key);
+        if(chk.data && chk.data.some(r => r.uploaded_by !== window.CURRENT_UID)){
+          window.alert('この項目には、ほかの人が追加した資料が入っているため削除できません。\n削除したい場合は、コアメンバーに頼んでください。');
+          return;
+        }
+      }catch(e){ window.alert('確認できませんでした。通信環境を確認して、もう一度お試しください。'); return; }
+    }
     // 資料とコメントを先に片づける（失敗しても項目の削除は続ける）
     try{
       const f = await _supabase.from('content_files').select('id,storage_path').eq('content_key', key);
