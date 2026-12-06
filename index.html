@@ -1879,7 +1879,8 @@ function closeGuideModalOnOverlay(e){
 
 // ===================== PDF資料（このアプリの使い方） =====================
 // manabu.html と同じ仕組み・同じ Supabase の置き場を使う。
-// 閲覧は部員全員、追加・削除はコアメンバー・先生（app.js の CURRENT_PROFILE で判定）。
+// 閲覧は部員全員、追加はコアメンバー・先生（合格者は問診・身体診察のみ）、
+// 削除はコアメンバー・先生・追加した本人だけ（Supabase の RLS でも同じルールで守る）。
 const PDF_BUCKET = 'content-pdfs';
 const PDF_TABLE  = 'content_files';
 const PDF_MAX_MB = 20;
@@ -1944,7 +1945,7 @@ async function _docsRender(){
         <div class="pdf-item-name">${_esc(r.file_name || '資料')}</div>
         <div class="pdf-item-meta">${_fmtDate(r.created_at)}${r.size_bytes ? ' ・ ' + _fmtSize(r.size_bytes) : ''}</div>
       </div>
-      ${(canEdit || (_docsCanUpload() && r.uploaded_by && r.uploaded_by === window.CURRENT_UID)) ? '<button class="pdf-item-del">削除</button>' : ''}
+      ${(canEdit || (window.CURRENT_UID && r.uploaded_by === window.CURRENT_UID)) ? '<button class="pdf-item-del">削除</button>' : ''}
     </div>`).join('');
 
   list.querySelectorAll('.pdf-item').forEach(item => {
@@ -1964,9 +1965,10 @@ async function _docsRender(){
       const name = item.querySelector('.pdf-item-name').textContent;
       if(!window.confirm('「' + name + '」を削除します。よろしいですか？')) return;
       _docsStatus('削除しています…', 'info');
+      // 先に一覧の行を消し（Supabase側で本人・コアメンバー・先生以外は消せない）、消えたのを確かめてからファイル本体を消す
+      const { data: delRows, error } = await _supabase.from(PDF_TABLE).delete().eq('id', item.dataset.id).select('id');
+      if(error || !delRows || !delRows.length){ _docsStatus('削除できませんでした。資料を削除できるのは、追加した本人・コアメンバー・先生だけです。', 'ng'); return; }
       await _supabase.storage.from(PDF_BUCKET).remove([item.dataset.path]);
-      const { error } = await _supabase.from(PDF_TABLE).delete().eq('id', item.dataset.id);
-      if(error){ _docsStatus('削除できませんでした。', 'ng'); return; }
       _docsStatus('削除しました。', 'ok');
       _docsRender();
     });
