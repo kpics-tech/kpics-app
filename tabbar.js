@@ -21,7 +21,7 @@
     'prep-detail.html': 'manabu',
     'wiki-detail.html': 'manabu'
   };
-  var EXTRA_VERSION = '20261026c';
+  var EXTRA_VERSION = '20261206a';
   var KP_VER = '2026-12-06 a';
   var TOP_KEY = 'kp_top_px';
   var pageFile = window.location.pathname.split('/').pop();

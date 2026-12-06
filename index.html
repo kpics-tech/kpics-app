@@ -621,6 +621,12 @@ button{font-family:inherit;}
 .announce-item-content{font-size:13px;line-height:1.6;white-space:pre-wrap;}
 .announce-item-del{font-size:10.5px;color:var(--text-dim);background:none;border:none;cursor:pointer;margin-top:6px;padding:0;}
 .announce-item-del:hover{color:#F06060;}
+.announce-q{display:block;text-decoration:none;color:inherit;}
+.announce-q .announce-item-author{color:var(--text-muted);}
+.announce-q .announce-item-content{color:var(--text-muted);}
+.announce-q.is-new{border-color:rgba(232,160,32,.45);}
+.announce-q.is-new .announce-item-author,.announce-q.is-new .announce-item-content{color:var(--text);}
+.announce-q-go{font-size:11px;font-weight:700;color:var(--orange);margin-top:6px;}
 .announce-post-box{margin-top:16px;padding-top:16px;border-top:1px solid var(--border);}
 .announce-textarea{
   width:100%;background:var(--black);border:1px solid var(--border-light);border-radius:8px;
