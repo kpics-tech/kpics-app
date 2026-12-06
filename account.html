@@ -59,6 +59,10 @@ body{color:var(--text);font-family:"Noto Sans JP",sans-serif;min-height:100vh;-w
 select.field{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 13px center;padding-right:38px;}
 .field-static{display:flex;align-items:center;background:rgba(255,255,255,.02);border:1px dashed var(--border-light);border-radius:10px;padding:12px 13px;color:var(--text-muted);font-size:13.5px;min-height:44px;word-break:break-all;}
 .field-hint{font-size:10.5px;color:var(--text-dim);margin-top:6px;line-height:1.6;}
+.seg{display:flex;gap:8px;}
+.seg-btn{flex:1;background:var(--black);border:1px solid var(--border-light);border-radius:10px;padding:12px 8px;color:var(--text-muted);font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .15s;}
+.seg-btn.on{border-color:var(--orange);background:var(--orange-bg);color:var(--orange);}
+.seg-btn:active{opacity:.8;}
 .save-btn{width:100%;margin-top:22px;background:var(--orange);color:#1a1200;border:none;border-radius:11px;padding:14px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;transition:opacity .15s;}
 .save-btn:active{opacity:.8;}
 .save-btn:disabled{opacity:.55;cursor:default;}
@@ -99,7 +103,7 @@ select.field{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
   <div class="hero">
     <div class="hero-icon">👤</div>
     <div class="hero-title">アカウント設定</div>
-    <div class="hero-desc">登録している名前・学年を変更できます。</div>
+    <div class="hero-desc">登録している名前・学年・入学区分を変更できます。</div>
   </div>
 
   <div class="acct-card" id="acct-card">
@@ -124,6 +128,13 @@ select.field{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://ww
       <option value="7">先生</option>
       <option value="8">その他</option>
     </select>
+
+    <div class="field-label">入学区分</div>
+    <div class="seg" id="acct-regional">
+      <button type="button" class="seg-btn" data-val="yes" onclick="pickRegional('yes')">地域枠・県民枠</button>
+      <button type="button" class="seg-btn" data-val="no" onclick="pickRegional('no')">一般枠</button>
+    </div>
+    <div class="field-hint">カレンダーの出席者一覧で「地域・県民」の印が付くかどうかに使われます。</div>
 
     <div class="field-label">区分</div>
     <div class="field-static" id="acct-role">—</div>
@@ -197,6 +208,12 @@ async function loadAccount(){
   document.getElementById('acct-name').value = (profile && profile.name) ? profile.name : '';
   const y = profile ? profile.year : null;
   document.getElementById('acct-year').value = (y === null || y === undefined || y === '') ? '' : String(y);
+  // 入学区分（地域枠・県民枠 / 一般枠）。まだ答えていない人はどちらも選ばれていない状態
+  window.CURRENT_RULES_ACK = profile ? (profile.jishuren_rules_ack ?? null) : null;
+  const reg = profile ? profile.is_regional : null;
+  window.ORIG_REGIONAL = (typeof reg === 'boolean') ? reg : null;
+  pickRegional(reg === true ? 'yes' : reg === false ? 'no' : '');
+
   const role = (profile && profile.role) ? profile.role : 'member';
   document.getElementById('acct-role').textContent = (role === 'reviewer') ? '確認者' : '部員';
 
@@ -226,16 +243,70 @@ async function saveAccount(){
 
   const { error } = await _supabase.from('profiles').update({ name: name, year: year }).eq('id', uid);
 
-  btn.disabled = false;
-  btn.textContent = orig;
-
   if(error){
+    btn.disabled = false;
+    btn.textContent = orig;
     msg.textContent = '保存に失敗しました: ' + error.message;
     msg.className = 'acct-msg err show';
     return;
   }
+
+  // 入学区分は、選んでいて、しかも変わったときだけ保存する
+  const sel = window.SELECTED_REGIONAL;
+  if(typeof sel === 'boolean' && sel !== window.ORIG_REGIONAL){
+    const regErr = await saveRegional(uid, sel);
+    if(regErr){
+      btn.disabled = false;
+      btn.textContent = orig;
+      msg.textContent = '名前・学年は保存しましたが、入学区分の保存に失敗しました: ' + regErr;
+      msg.className = 'acct-msg err show';
+      return;
+    }
+    window.ORIG_REGIONAL = sel;
+  }
+
+  btn.disabled = false;
+  btn.textContent = orig;
   msg.textContent = '保存しました ✓';
   msg.className = 'acct-msg ok show';
+}
+
+// 入学区分のボタン（2択）
+function pickRegional(val){
+  window.SELECTED_REGIONAL = (val === 'yes') ? true : (val === 'no') ? false : null;
+  document.querySelectorAll('#acct-regional .seg-btn').forEach(b => {
+    b.classList.toggle('on', b.dataset.val === val);
+  });
+}
+
+// 入学区分の保存。ホームの「はじめの確認」と同じ set_my_onboarding 関数を使う
+// （自主練ルールの「確認しました」は今の値をそのまま渡すので、消えない）
+// うまくいかなかったときは profiles を直接書き換えてみる。
+async function saveRegional(uid, isRegional){
+  let errMsg = null;
+  try{
+    const { data, error } = await _supabase.rpc('set_my_onboarding', {
+      p_is_regional: isRegional,
+      p_rules_ack: window.CURRENT_RULES_ACK
+    });
+    if(!error && data === 1) errMsg = null;
+    else errMsg = error ? error.message : 'プロフィールが見つかりませんでした';
+  }catch(e){ errMsg = String(e); }
+
+  if(errMsg){
+    const { error } = await _supabase.from('profiles').update({ is_regional: isRegional }).eq('id', uid);
+    errMsg = error ? (errMsg + ' / ' + error.message) : null;
+  }
+  // ホームの「はじめの確認」が端末に覚えている答えもそろえておく
+  if(!errMsg){
+    try{
+      const k = 'kpics_onb_' + uid;
+      const cur = JSON.parse(localStorage.getItem(k) || '{}') || {};
+      cur.is_regional = isRegional;
+      localStorage.setItem(k, JSON.stringify(cur));
+    }catch(e){}
+  }
+  return errMsg;
 }
 
 // 確認者への切り替えは管理者がSupabaseで設定する（招待コードは廃止）。
