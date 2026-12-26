@@ -1,0 +1,264 @@
+{
+ "date": "2026-12-27",
+ "fixed": [
+  {
+   "where": "D4.294 成功率",
+   "before": "関節穿刺の成功率はランドマーク法約78%、超音波90%超",
+   "after": "膝の関節内注射が関節内に入った割合 77.8%と95.8%",
+   "why": "穿刺の成功率ではなく、注射の正確さの数字だった",
+   "source": "Berkoff 2012 https://pmc.ncbi.nlm.nih.gov/articles/PMC3324992（企業の資金援助あり）"
+  },
+  {
+   "where": "D4.294・D4.297 静的と動的",
+   "before": "どの手技も動的を推奨するように読める",
+   "after": "血管は動的、胸水・腹水は直前の印（静的）が広く使われる",
+   "why": "手技によって勧め方が違う",
+   "source": "SHM 2019 血管穿刺 https://www.mdedge.com/jhospmed/article/207582/hospital-medicine/recommendations-use-ultrasound-guidance-central-and/page/0/4 ／ SHM 2018 胸腔穿刺 https://cdn.mdedge.com/files/s3fs-public/Document/January-2018/jhm013020126.pdf ／ SHM 2019 腹腔穿刺 https://pmc.ncbi.nlm.nih.gov/articles/PMC8021127"
+  },
+  {
+   "where": "D4.297 針が消えたとき・旧23-18",
+   "before": "ロッキングで針を描出し直す",
+   "after": "針を止め、スライドかチルトで探す",
+   "why": "ロッキングは面の中の揺動で、面から外れた針は映らない",
+   "source": "第6章 D4.29・D4.31の定義、第7章 D4.35、NYSORA https://nysora.com/regional-anesthesia/topics/equipment/introduction-ultrasound-guided-regional-anesthesia/"
+  },
+  {
+   "where": "D4.297 ロッキングの説明・旧23-12",
+   "before": "前後に傾ける操作",
+   "after": "面に沿って揺らす操作",
+   "why": "チルトの説明と混ざっていた",
+   "source": "第6章 D4.29・D4.31"
+  },
+  {
+   "where": "D4.297 リアルタイムの効果",
+   "before": "正確な到達を保証できる",
+   "after": "保証の表現を削除",
+   "why": "保証はできない。胸水では静的より優れるか不明",
+   "source": "SHM 2018 胸腔穿刺 https://cdn.mdedge.com/files/s3fs-public/Document/January-2018/jhm013020126.pdf"
+  },
+  {
+   "where": "D4.298・補足 使い分け",
+   "before": "血管は平行法、関節は交差法が推奨されることが多い",
+   "after": "血管ではどちらを使ってもよい。優劣は決まっていない",
+   "why": "指針は一方を勧めていない",
+   "source": "SHM 2019 血管穿刺 https://www.mdedge.com/jhospmed/article/207582/hospital-medicine/recommendations-use-ultrasound-guidance-central-and/page/0/4 ／ NYSORA https://nysora.com/regional-anesthesia/topics/equipment/introduction-ultrasound-guided-regional-anesthesia/"
+  },
+  {
+   "where": "D4.298 ビームの厚さ",
+   "before": "1〜2mm",
+   "after": "数字を削除",
+   "why": "根拠を確認できなかった",
+   "source": "出典なしのため削除"
+  },
+  {
+   "where": "D4.298 用語",
+   "before": "長軸法＝in-plane、短軸法＝out-of-plane は同義",
+   "after": "もともと標的の見え方を指す言葉と説明",
+   "why": "同義とすると、見え方と針の向きを混同する",
+   "source": "MSDマニュアル日本語版 超音波ガイド下内頸静脈カテーテル挿入（2024年10月更新） ／ SHM 2019 血管穿刺 https://www.mdedge.com/jhospmed/article/207582/hospital-medicine/recommendations-use-ultrasound-guidance-central-and/page/0/4"
+  },
+  {
+   "where": "D4.296 液体の見え方",
+   "before": "膿・血液を含め、種類によらず無エコー",
+   "after": "膿や血液は低エコーや混合像、隔壁が見えることがある",
+   "why": "表の説明とも矛盾していた",
+   "source": "SHM 2018 胸腔穿刺 https://cdn.mdedge.com/files/s3fs-public/Document/January-2018/jhm013020126.pdf ／ MSDマニュアル日本語版 胸水"
+  },
+  {
+   "where": "D4.296 後方エコー増強",
+   "before": "液体であることを確認する所見",
+   "after": "液体だけの所見ではない",
+   "why": "充実性腫瘍でも見える",
+   "source": "第10章 D4.61"
+  },
+  {
+   "where": "D4.295 呼吸",
+   "before": "穿刺は呼気終末で行う",
+   "after": "呼吸の全体で安全かを見る",
+   "why": "呼気終末とする根拠を確認できなかった",
+   "source": "SHM 2018 胸腔穿刺 https://cdn.mdedge.com/files/s3fs-public/Document/January-2018/jhm013020126.pdf"
+  },
+  {
+   "where": "D4.295 穿刺部位",
+   "before": "体壁が最も薄い部位を選ぶ",
+   "after": "液体の厚さ・表面からの近さ・臓器との距離で選ぶ",
+   "why": "薄さだけでは決めない",
+   "source": "SHM 2019 腹腔穿刺 https://pmc.ncbi.nlm.nih.gov/articles/PMC8021127 ／ ESC e-Journal 2017 Vol15 No19 心嚢穿刺（要約での確認） https://www.escardio.org/Journals/E-Journal-of-Cardiology-Practice/Volume-15/Pericardiocentesis-in-cardiac-tamponade-indications-and-practical-aspects ／ ACEP Sonoguide https://www.acep.org/sonoguide/procedures/pericardiocentesis"
+  },
+  {
+   "where": "D4.295 心嚢穿刺・旧23-19",
+   "before": "剣状突起下などから選ぶ",
+   "after": "液体が厚く近く、間に臓器がない所。心尖部の近くも多い",
+   "why": "場所の決め方を資料に合わせた",
+   "source": "ESC e-Journal 2017 Vol15 No19 心嚢穿刺（要約での確認） https://www.escardio.org/Journals/E-Journal-of-Cardiology-Practice/Volume-15/Pericardiocentesis-in-cardiac-tamponade-indications-and-practical-aspects ／ ACEP Sonoguide https://www.acep.org/sonoguide/procedures/pericardiocentesis"
+  },
+  {
+   "where": "D4.295 腹壁の血管",
+   "before": "記載なし",
+   "after": "高周波プローブとカラードプラで見る",
+   "why": "重い合併症で多いのは出血",
+   "source": "SHM 2019 腹腔穿刺 https://pmc.ncbi.nlm.nih.gov/articles/PMC8021127"
+  },
+  {
+   "where": "D4.295 胸腔穿刺",
+   "before": "記載なし",
+   "after": "肋骨の上縁に沿わせる。胸水の厚さ10mm以上が目安",
+   "why": "安全に関わるため追加",
+   "source": "看護roo 胸腔穿刺 https://www.kango-roo.com/learning/1516/ ／ SHM 2018 胸腔穿刺 https://cdn.mdedge.com/files/s3fs-public/Document/January-2018/jhm013020126.pdf ／ MSDマニュアル日本語版 胸水"
+  },
+  {
+   "where": "旧23-14",
+   "before": "直立位は胸水に適さない場合がある",
+   "after": "問題ごと削除",
+   "why": "座位は胸腔穿刺の標準的な体位の1つ",
+   "source": "看護roo 胸腔穿刺 https://www.kango-roo.com/learning/1516/"
+  },
+  {
+   "where": "D4.299 素材と練習",
+   "before": "豆腐・PVA。筋肉記憶",
+   "after": "ゼラチン・市販のゴム製・肉の比較。監督と評価を追加",
+   "why": "確認した資料に合わせた",
+   "source": "Kim 2016 https://pmc.ncbi.nlm.nih.gov/articles/PMC4837122 ／ SHM 2019 血管穿刺 https://www.mdedge.com/jhospmed/article/207582/hospital-medicine/recommendations-use-ultrasound-guidance-central-and/page/0/4"
+  }
+ ],
+ "flagged": [
+  {
+   "where": "D4.297 見え方・やり方",
+   "why": "スライド・チルトの定義を示す論文の本文を読めなかった",
+   "source": "J Ultrasound Med 2016;35:183-8（要旨） https://pubmed.ncbi.nlm.nih.gov/26679204/"
+  }
+ ],
+ "quiz_changed": [
+  {
+   "old": "23-01",
+   "new": "23-23",
+   "why": "利点の暗記から、印だけでよいかの判断へ"
+  },
+  {
+   "old": "23-02",
+   "new": "23-27",
+   "why": "黒いという暗記から、黒くない液体の解釈へ"
+  },
+  {
+   "old": "23-03",
+   "new": "23-26",
+   "why": "目的の暗記から、腹壁の血管を見る理由へ"
+  },
+  {
+   "old": "23-04",
+   "new": "23-24",
+   "why": "白いという暗記から、見えにくい理由へ"
+  },
+  {
+   "old": "23-05",
+   "new": "23-30",
+   "why": "特徴の暗記から、線の端の取り違えへ"
+  },
+  {
+   "old": "23-06",
+   "new": "",
+   "why": "用語の意味だけを問うため削除"
+  },
+  {
+   "old": "23-07",
+   "new": "",
+   "why": "23-33と重なるため削除"
+  },
+  {
+   "old": "23-08",
+   "new": "23-34",
+   "why": "不正解が明らかなため作り直し"
+  },
+  {
+   "old": "23-09",
+   "new": "",
+   "why": "数字の暗記で、数字の意味も違っていたため削除"
+  },
+  {
+   "old": "23-11",
+   "new": "23-28",
+   "why": "第10章と重なるため、刺す前の確認へ"
+  },
+  {
+   "old": "23-12",
+   "new": "23-35",
+   "why": "ロッキングの説明が誤りのため差し替え"
+  },
+  {
+   "old": "23-13",
+   "new": "23-32",
+   "why": "不正解が明らかなため、肋骨上縁の理由へ"
+  },
+  {
+   "old": "23-14",
+   "new": "23-25",
+   "why": "正解が決まらないため、体位が変わったときの判断へ"
+  },
+  {
+   "old": "23-16",
+   "new": "",
+   "why": "Mモードの選択肢が正しい場合があり、23-28で学べるため削除"
+  },
+  {
+   "old": "23-18",
+   "new": "23-36",
+   "why": "正しい操作を直したため新しい番号"
+  },
+  {
+   "old": "23-19",
+   "new": "23-31",
+   "why": "組み合わせ問題をやめ、場所を選ぶ問題へ"
+  },
+  {
+   "old": "23-21",
+   "new": "23-33",
+   "why": "ファントムの限界を問う形へ"
+  },
+  {
+   "old": "23-22",
+   "new": "",
+   "why": "本文で学べ、不正解が明らかなため削除"
+  },
+  {
+   "old": "",
+   "new": "23-29",
+   "why": "交差法での針先の追い方を追加"
+  },
+  {
+   "old": "23-10",
+   "new": "23-10",
+   "why": "同じ内容で設定と選択肢を改善"
+  },
+  {
+   "old": "23-15",
+   "new": "23-15",
+   "why": "同じ内容で設定と選択肢を改善"
+  },
+  {
+   "old": "23-17",
+   "new": "23-17",
+   "why": "同じ内容で設定と選択肢を改善"
+  },
+  {
+   "old": "23-20",
+   "new": "23-20",
+   "why": "同じ内容で設定と選択肢を改善"
+  }
+ ],
+ "last_ids": {
+  "D4.294": "D4.294-12",
+  "D4.295": "D4.295-11",
+  "D4.296": "D4.296-12",
+  "D4.297": "D4.297-12",
+  "D4.298": "D4.298-11",
+  "D4.299": "D4.299-12",
+  "quiz": "23-36"
+ },
+ "not_checked": [
+  "日本麻酔科学会の中心静脈カテーテルの手引き（検索したが本文に届かなかった）",
+  "脂肪で後方エコー増強が出にくいこと（第12章の説明にそろえた）",
+  "血管穿刺の指針の、平行法と交差法の比較の本文",
+  "交差法のほうが針の道のりが短いこと（第22章の説明にそろえた）"
+ ],
+ "note": "交差法の追い方の出典：Sinai EM https://sinaiem.org/foam/ultrasound-guided-peripheral-intravenous-line/。ゲル、押す力、左右の確認の出典：MSDマニュアル日本語版 超音波ガイド下内頸静脈カテーテル挿入（2024年10月更新）。検索・閲覧は25回で上限に達した。"
+}
