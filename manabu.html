@@ -471,6 +471,17 @@ body.side-emg .flip-btn:active{border-color:var(--emg);background:rgba(239,107,8
 .dyn-btn:active{border-color:var(--orange);color:var(--orange-light);}
 .dyn-btn.del:active{color:#F06060;border-color:#F06060;}
 .dyn-add{margin-top:8px;}
+/* POCUS特化臨床推論：PDFの書き方と、症候ごとの行（名前の下にボタンを並べる） */
+.case-format{background:rgba(0,0,0,.35);border:1px solid var(--border-light);border-radius:12px;padding:13px 15px;}
+.case-format-h{font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.case-format ol{margin:0;padding-left:1.5em;font-size:12.5px;line-height:1.95;color:var(--text);}
+.case-format li::marker{color:var(--orange-light);font-weight:700;}
+.subrow.wide{flex-wrap:wrap;}
+.subrow.wide .subrow-name{flex:1 1 0;font-size:14px;overflow-wrap:anywhere;}
+.subrow.wide .dyn-btn{width:36px;height:36px;}
+.subrow.wide .subrow-acts{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;}
+.subrow.wide .docbtn,.subrow.wide .cmtbtn{padding:9px 12px;}
+.subrow-empty{font-size:12px;color:var(--text-muted);text-align:center;line-height:1.8;padding:16px 10px;border:1px dashed var(--border-light);border-radius:12px;}
 .dyn-add-btn{width:100%;padding:11px;border-radius:12px;background:transparent;border:1px dashed rgba(232,160,32,.45);color:var(--orange-light);font-size:12px;font-weight:700;cursor:pointer;}
 .dyn-add-btn:active{background:var(--orange-bg);}
 .dyn-input{width:100%;background:var(--card);border:1px solid var(--border-light);border-radius:10px;color:var(--text);font-family:inherit;font-size:13px;padding:10px 12px;}
@@ -566,7 +577,18 @@ body.side-emg .flip-btn:active{border-color:var(--emg);background:rgba(239,107,8
       <div class="spl-mark"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/></svg></div>
     </div>
     <div class="spl-pillars">
-<div class="acc" id="spl-ematching"><div class="acc-head"><div class="acc-ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div class="acc-ttl"><div class="acc-title">絵合わせアプリ</div><div class="acc-meta"><span>TIME ATTACK</span><span class="m-doc" hidden></span></div></div><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="acc-wrap"><div class="acc-body"><div class="acc-inner"><p>提示された超音波画像を実際に再現し、タイムを測る練習ツール。1人3枚×3人で計9枚のリレー形式。SPLの競技種目の一つですが、<strong>出場しない人も練習に最適！</strong></p><div class="acc-note">第4回SPL戦績：機材トラブルありながら99秒で全国1位 🥇<br>練習では1:08を記録したことも。</div><a class="acc-link" href="https://kpics-tech.github.io/-/" target="_blank" rel="noopener"><span class="acc-link-l"><svg class="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>絵合わせアプリを開く</span></span><span class="ext">外部 ↗</span></a></div></div></div></div><div class="acc" id="spl-engineering"><div class="acc-head"><div class="acc-ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><div class="acc-ttl"><div class="acc-title">工学系学習</div><div class="acc-meta"><span>PHYSICS ・ MODES</span><span class="m-doc" hidden></span></div></div><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="acc-wrap"><div class="acc-body"><div class="acc-inner"><p>超音波とは何か？機器の原理・各モードの解説など。<strong>超音波専門医試験</strong>でも問われる範囲です。これを理解するとエコーの見え方が変わります。</p><div class="eng-label">この順番で進めよう</div><div class="eng-step"><div class="eng-step-h"><span class="eng-num">1</span>まずは、とにかくキャノン</div><p><strong>いちばんのオススメ。</strong>分かりやすいので、最初にこれをやろう。</p><a class="acc-link" href="https://www.medical.canon/jp/lecture/index.html" target="_blank" rel="noopener"><span class="acc-link-l"><svg class="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>キャノン超音波講座</span></span><span class="ext">外部 ↗</span></a></div><div class="eng-step"><div class="eng-step-h"><span class="eng-num">2</span>次は、動画を見る</div><p>動画はたくさんありますが、<strong>「超音波医学教育【基礎編vol.1〜5】」</strong>を見てください。</p><a class="acc-link" href="https://www.jsum.or.jp/ulpath/" target="_blank" rel="noopener"><span class="acc-link-l"><svg class="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><span>JSUM Ultrasound Path</span></span><span class="ext">外部 ↗</span></a></div><div class="eng-step"><div class="eng-step-h"><span class="eng-num">3</span>全部終わったら、POCUS-LOOP</div><p>用語の説明と問題演習ができます。<strong>あくまで参考程度</strong>に使ってください。</p><a class="acc-link" href="pocus-loop.html"><span class="acc-link-l"><svg class="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg><span>POCUS-LOOP <span class="tbadge soon" style="margin-left:4px;">改良中</span></span></span><svg class="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></div><div class="eng-meet"><div class="eng-meet-h">勉強会を開いて、みんなの疑問を解決しよう！</div><p>一人で悩まず、こんなところを持ち寄って一緒に勉強しよう。</p><ul><li>キャノンや動画で難しかったところ</li><li>POCUS-LOOPで「？」ボタンが押されているところ</li></ul><p>勉強会で分かったことは<strong>資料にして、このアプリにアップロード</strong>していこう！次に学ぶ人の助けになります。</p><div class="docbar"><div class="docbtn" data-doc="spl-engineering" data-doc-title="工学系学習 ｜ 勉強会の資料"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> 勉強会の資料 <span class="cnt zero">0</span></div></div></div></div></div></div></div><div class="acc" id="spl-rally"><div class="acc-head"><div class="acc-ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></div><div class="acc-ttl"><div class="acc-title">POCUS特化メディカルラリー</div><div class="acc-meta"><span>PROTOCOL ・ SP SCRIPTS</span><span class="m-doc" hidden></span></div></div><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="acc-wrap"><div class="acc-body"><div class="acc-inner"><p>POCUSに特化したメディカルラリー症例台本。症候別プロトコルとSP（模擬患者）演技台本をストックしていきます。</p><p><strong>症候別プロトコル</strong>と<strong>SP台本</strong>は、下の「資料」ボタンから見られます（コアメンバー・先生が追加できます）。</p><div style="margin-top:8px;"><div class="docbtn" data-doc="rally-protocol" data-doc-title="メディカルラリー ｜ 症候別プロトコル"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> 症候別プロトコル <span class="cnt zero">0</span></div></div><div style="margin-top:8px;"><div class="docbtn" data-doc="rally-script" data-doc-title="メディカルラリー ｜ SP台本"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> SP台本 <span class="cnt zero">0</span></div></div></div></div></div></div><div class="acc static"><div class="acc-head"><div class="acc-ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg></div><div class="acc-ttl"><div class="acc-title">POCUS特化臨床推論 <span class="tbadge soon">構想中</span></div><div class="acc-meta"><span>COMING SOON</span><span class="m-doc" hidden></span></div></div></div></div>
+<div class="acc" id="spl-ematching"><div class="acc-head"><div class="acc-ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div class="acc-ttl"><div class="acc-title">絵合わせアプリ</div><div class="acc-meta"><span>TIME ATTACK</span><span class="m-doc" hidden></span></div></div><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="acc-wrap"><div class="acc-body"><div class="acc-inner"><p>提示された超音波画像を実際に再現し、タイムを測る練習ツール。1人3枚×3人で計9枚のリレー形式。SPLの競技種目の一つですが、<strong>出場しない人も練習に最適！</strong></p><div class="acc-note">第4回SPL戦績：機材トラブルありながら99秒で全国1位 🥇<br>練習では1:08を記録したことも。</div><a class="acc-link" href="https://kpics-tech.github.io/-/" target="_blank" rel="noopener"><span class="acc-link-l"><svg class="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>絵合わせアプリを開く</span></span><span class="ext">外部 ↗</span></a></div></div></div></div><div class="acc" id="spl-engineering"><div class="acc-head"><div class="acc-ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div><div class="acc-ttl"><div class="acc-title">工学系学習</div><div class="acc-meta"><span>PHYSICS ・ MODES</span><span class="m-doc" hidden></span></div></div><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="acc-wrap"><div class="acc-body"><div class="acc-inner"><p>超音波とは何か？機器の原理・各モードの解説など。<strong>超音波専門医試験</strong>でも問われる範囲です。これを理解するとエコーの見え方が変わります。</p><div class="eng-label">この順番で進めよう</div><div class="eng-step"><div class="eng-step-h"><span class="eng-num">1</span>まずは、とにかくキャノン</div><p><strong>いちばんのオススメ。</strong>分かりやすいので、最初にこれをやろう。</p><a class="acc-link" href="https://www.medical.canon/jp/lecture/index.html" target="_blank" rel="noopener"><span class="acc-link-l"><svg class="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>キャノン超音波講座</span></span><span class="ext">外部 ↗</span></a></div><div class="eng-step"><div class="eng-step-h"><span class="eng-num">2</span>次は、動画を見る</div><p>動画はたくさんありますが、<strong>「超音波医学教育【基礎編vol.1〜5】」</strong>を見てください。</p><a class="acc-link" href="https://www.jsum.or.jp/ulpath/" target="_blank" rel="noopener"><span class="acc-link-l"><svg class="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><span>JSUM Ultrasound Path</span></span><span class="ext">外部 ↗</span></a></div><div class="eng-step"><div class="eng-step-h"><span class="eng-num">3</span>全部終わったら、POCUS-LOOP</div><p>用語の説明と問題演習ができます。<strong>あくまで参考程度</strong>に使ってください。</p><a class="acc-link" href="pocus-loop.html"><span class="acc-link-l"><svg class="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg><span>POCUS-LOOP <span class="tbadge soon" style="margin-left:4px;">改良中</span></span></span><svg class="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></div><div class="eng-meet"><div class="eng-meet-h">勉強会を開いて、みんなの疑問を解決しよう！</div><p>一人で悩まず、こんなところを持ち寄って一緒に勉強しよう。</p><ul><li>キャノンや動画で難しかったところ</li><li>POCUS-LOOPで「？」ボタンが押されているところ</li></ul><p>勉強会で分かったことは<strong>資料にして、このアプリにアップロード</strong>していこう！次に学ぶ人の助けになります。</p><div class="docbar"><div class="docbtn" data-doc="spl-engineering" data-doc-title="工学系学習 ｜ 勉強会の資料"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> 勉強会の資料 <span class="cnt zero">0</span></div></div></div></div></div></div></div><div class="acc" id="spl-rally"><div class="acc-head"><div class="acc-ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></div><div class="acc-ttl"><div class="acc-title">POCUS特化メディカルラリー</div><div class="acc-meta"><span>PROTOCOL ・ SP SCRIPTS</span><span class="m-doc" hidden></span></div></div><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="acc-wrap"><div class="acc-body"><div class="acc-inner"><p>POCUSに特化したメディカルラリー症例台本。症候別プロトコルとSP（模擬患者）演技台本をストックしていきます。</p><p><strong>症候別プロトコル</strong>と<strong>SP台本</strong>は、下の「資料」ボタンから見られます（コアメンバー・先生が追加できます）。</p><div style="margin-top:8px;"><div class="docbtn" data-doc="rally-protocol" data-doc-title="メディカルラリー ｜ 症候別プロトコル"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> 症候別プロトコル <span class="cnt zero">0</span></div></div><div style="margin-top:8px;"><div class="docbtn" data-doc="rally-script" data-doc-title="メディカルラリー ｜ SP台本"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> SP台本 <span class="cnt zero">0</span></div></div></div></div></div></div><div class="acc" id="spl-reasoning"><div class="acc-head"><div class="acc-ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg></div><div class="acc-ttl"><div class="acc-title">POCUS特化臨床推論</div><div class="acc-meta"><span>MAKE YOUR OWN CASES</span><span class="m-doc" hidden></span></div></div><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="acc-wrap"><div class="acc-body"><div class="acc-inner">
+<div class="eng-label" style="margin-top:4px;">勉強の仕方（案）</div>
+<p>金沢大学に教えてもらった、<strong>エコー所見を先に決めて作問する</strong>方法です。</p>
+<div class="eng-step"><div class="eng-step-h"><span class="eng-num">1</span>エコー所見を1つ決める</div><p>例：「胸水」</p></div>
+<div class="eng-step"><div class="eng-step-h"><span class="eng-num">2</span>その所見から作問する</div><p>決めた所見が出てくる症例を考えて、問題にします。</p></div>
+<div class="eng-step"><div class="eng-step-h"><span class="eng-num">3</span>みんなで出題し合う</div><p>作った問題を、お互いに解いてみます。</p></div>
+<div class="eng-meet"><div class="eng-meet-h">この方法のいいところ</div><ul style="margin-bottom:0;"><li>簡単には解かれたくないので、<strong>Pitfall（引っかかりやすいところ）</strong>まで考えて組み込むようになる。だから、作問がすごく勉強になる</li><li>エコー所見を見たときに、<strong>鑑別を挙げられる</strong>ようになる</li></ul></div>
+<div class="eng-label" style="margin-top:22px;">症候別の問題</div>
+<p>作った問題は、症候ごとにPDFで追加していきます。感想や質問は「コメント」へどうぞ。</p>
+<div class="case-format"><div class="case-format-h">PDFはこの順番で書いてください</div><ol><li>問題</li><li>答え</li><li>解説</li><li>作問する中で勉強になったこと</li></ol></div>
+<div class="subrows"></div>
+</div></div></div></div>
     </div>
 <div class="spl-group"><div class="spl-group-label">SPL STOCK</div><div class="acc" id="spl-past"><div class="acc-head"><div class="acc-ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div><div class="acc-ttl"><div class="acc-title">過去問</div><div class="acc-meta"><span>PAST EXAMS</span><span class="m-doc" hidden></span></div></div><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="acc-wrap"><div class="acc-body"><div class="acc-inner"><p>これまでのSPLで出題された問題のストックです。</p><div class="docbtn" data-doc="spl-past" data-doc-title="SPL ｜ 過去問"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> 資料 <span class="cnt zero">0</span></div></div></div></div></div><div class="acc" id="spl-knowhow"><div class="acc-head"><div class="acc-ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="acc-ttl"><div class="acc-title">先輩たちのノウハウ集</div><div class="acc-meta"><span>KNOW-HOW</span><span class="m-doc" hidden></span></div></div><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="acc-wrap"><div class="acc-body"><div class="acc-inner"><p>出場した先輩が残してくれた、対策・コツ・反省。次に出る人が同じところでつまずかないように。</p><div class="docbtn" data-doc="spl-knowhow" data-doc-title="SPL ｜ 先輩たちのノウハウ集"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> 資料 <span class="cnt zero">0</span></div></div></div></div></div></div>
   </section>
@@ -1458,10 +1480,11 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
     hint.style.display = canUpload ? 'none' : 'block';
   }
 
-  function openModal(key, name){
+  function openModal(key, name, note){
     openKey = key;
     elTitle.textContent = name;
-    elSub.textContent = /^item-/.test(key) ? '' : key;
+    elSub.textContent = note || (/^item-/.test(key) ? '' : key);
+    elSub.style.color = note ? 'var(--text-muted)' : '';
     applyUploadVisibility();
     status('');
     modal.classList.add('show');
@@ -1472,7 +1495,7 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
   function bindDocBtn(btn){
     btn.addEventListener('click', (ev) => {
       ev.preventDefault(); ev.stopPropagation();
-      openModal(btn.dataset.doc, btn.dataset.docTitle || '資料');
+      openModal(btn.dataset.doc, btn.dataset.docTitle || '資料', btn.dataset.docNote);
     });
   }
   document.querySelectorAll('.docbtn').forEach(bindDocBtn);
@@ -1772,7 +1795,7 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
     if(docBtn.nextElementSibling && docBtn.nextElementSibling.classList.contains('cmtbtn')) return;
     const key   = docBtn.dataset.doc;
     const title = docBtn.dataset.docTitle || '';
-    const compact = !!docBtn.closest('.subrow');
+    const compact = !!docBtn.closest('.subrow:not(.wide)');
     const btn = document.createElement('div');
     btn.className = 'cmtbtn';
     btn.dataset.cmt = key;
@@ -1809,7 +1832,7 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
 
 
 /* ===== 項目の追加（コアメンバー・先生・認定試験合格者） =====
-   ・頸部エコー／腹部エコー／運動器／救急・災害コース の中に、アプリ上で小項目を足せる
+   ・頸部エコー／腹部エコー／運動器／救急・災害コース／POCUS特化臨床推論（症候） の中に、アプリ上で小項目を足せる
    ・足した項目にも「資料」「コメント」ボタンが自動でつく
    ・項目は Supabase の content_items テーブルに保存（SQLは content_items.sql）
    ・対象の分野を増やしたいときは、下の PARENTS にカードの id を足すだけ
@@ -1817,7 +1840,14 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
 */
 (function(){
   const ITEM_TABLE = 'content_items';
-  const PARENTS    = ['adv-neck', 'adv-abdomen', 'adv-msk', 'emg-courses', 'emg-rally', 'emg-other'];
+  const PARENTS    = ['adv-neck', 'adv-abdomen', 'adv-msk', 'emg-courses', 'emg-rally', 'emg-other', 'spl-reasoning'];
+  // 「項目」以外の呼び方をするカード（wide：名前の下に、文字つきのボタンを並べる）
+  const LABELS = {
+    'spl-reasoning': { noun:'症候', ph:'症候名（例：呼吸困難）', wide:true, doc:'問題PDF',
+                       note:'PDFの順番：問題 → 答え → 解説 → 作問する中で勉強になったこと' }
+  };
+  const DEFAULT_LABEL = { noun:'項目', ph:'項目名（例：頸部リンパ節）' };
+  function label(pid){ return LABELS[pid] || DEFAULT_LABEL; }
   const MAX_NAME   = 40;
   const DOC_ICON   = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>';
 
@@ -1865,35 +1895,41 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
       const rows = acc.querySelector('.subrows');
       if(!rows) return;
 
-      rows.querySelectorAll('.subrow.dyn').forEach(r => r.remove());
+      rows.querySelectorAll('.subrow.dyn, .subrow-empty').forEach(r => r.remove());
+      const lb = label(pid);
       const old = acc.querySelector('.dyn-add');
       if(old) old.remove();
 
       const title = parentTitle(pid);
       items.filter(it => it.parent_key === pid || (pid === 'emg-courses' && it.parent_key === 'adv-rally')).forEach((it, i) => {
         const row = document.createElement('div');
-        row.className = 'subrow dyn';
+        row.className = 'subrow dyn' + (lb.wide ? ' wide' : '');
         row.dataset.itemId = it.id;
         const key = 'item-' + it.id;
-        row.innerHTML =
-            '<span class="subrow-idx">' + pad(baseCount[pid] + i + 1) + '</span>'
-          + '<div class="subrow-name">' + esc(it.name) + '</div>'
-          + '<div class="docbtn" data-doc="' + esc(key) + '" data-doc-title="' + esc(title + ' ｜ ' + it.name) + '">' + DOC_ICON + '  <span class="cnt zero">0</span></div>'
-          + ((isStaff || (canAdd && it.created_by === window.CURRENT_UID))
-              ? '<button type="button" class="dyn-btn" data-act="rename" aria-label="名前を変更">✎</button>'
-              + '<button type="button" class="dyn-btn del" data-act="del" aria-label="削除">✕</button>'
-              : '');
+        const idx  = '<span class="subrow-idx">' + pad(baseCount[pid] + i + 1) + '</span>'
+          + '<div class="subrow-name">' + esc(it.name) + '</div>';
+        const doc  = '<div class="docbtn" data-doc="' + esc(key) + '" data-doc-title="' + esc(title + ' ｜ ' + it.name) + '"'
+          + (lb.note ? ' data-doc-note="' + esc(lb.note) + '"' : '') + '>' + DOC_ICON + ' ' + (lb.doc || '') + ' <span class="cnt zero">0</span></div>';
+        const edit = (isStaff || (canAdd && it.created_by === window.CURRENT_UID))
+          ? '<button type="button" class="dyn-btn" data-act="rename" aria-label="名前を変更">✎</button>'
+          + '<button type="button" class="dyn-btn del" data-act="del" aria-label="削除">✕</button>'
+          : '';
+        row.innerHTML = lb.wide ? idx + edit + '<div class="subrow-acts">' + doc + '</div>' : idx + doc + edit;
         rows.appendChild(row);
         const docBtn = row.querySelector('.docbtn');
         if(window.KPICS_bindDoc)   window.KPICS_bindDoc(docBtn);
         if(window.KPICS_addCmtBtn) window.KPICS_addCmtBtn(docBtn);
       });
 
+      if(lb.wide && !rows.querySelector('.subrow')){
+        rows.innerHTML = '<div class="subrow-empty">まだ' + lb.noun + 'がありません。' + (canAdd ? '<br>下のボタンから追加できます。' : '<br>' + lb.noun + 'の追加は、コアメンバー・先生・認定試験合格者が行えます。') + '</div>';
+      }
+
       if(canAdd){
         const add = document.createElement('div');
         add.className = 'dyn-add';
         add.dataset.parent = pid;
-        add.innerHTML = '<button type="button" class="dyn-add-btn">＋ 項目を追加</button>';
+        resetForm(add);
         rows.insertAdjacentElement('afterend', add);
       }
     });
@@ -1903,14 +1939,14 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
 
   function showForm(box){
     box.innerHTML =
-        '<input type="text" class="dyn-input" maxlength="' + MAX_NAME + '" placeholder="項目名（例：頸部リンパ節）">'
+        '<input type="text" class="dyn-input" maxlength="' + MAX_NAME + '" placeholder="' + label(box.dataset.parent).ph + '">'
       + '<div class="dyn-actions"><button type="button" class="dyn-ok">追加</button><button type="button" class="dyn-cancel">キャンセル</button></div>'
       + '<div class="dyn-msg"></div>';
     const inp = box.querySelector('.dyn-input');
     if(inp) inp.focus();
   }
   function resetForm(box){
-    box.innerHTML = '<button type="button" class="dyn-add-btn">＋ 項目を追加</button>';
+    box.innerHTML = '<button type="button" class="dyn-add-btn">＋ ' + label(box.dataset.parent).noun + 'を追加</button>';
   }
   function formMsg(box, msg){
     const el = box.querySelector('.dyn-msg');
@@ -1920,8 +1956,8 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
   async function submitAdd(box){
     const inp = box.querySelector('.dyn-input');
     const name = inp ? inp.value.trim() : '';
-    if(!name){ formMsg(box, '項目名を入力してください。'); return; }
-    if(name.length > MAX_NAME){ formMsg(box, '項目名は' + MAX_NAME + '文字までにしてください。'); return; }
+    if(!name){ formMsg(box, label(box.dataset.parent).noun + '名を入力してください。'); return; }
+    if(name.length > MAX_NAME){ formMsg(box, label(box.dataset.parent).noun + '名は' + MAX_NAME + '文字までにしてください。'); return; }
     if(!window.CURRENT_UID){ formMsg(box, 'ログイン情報が読み込めていません。ページを開き直してみてください。'); return; }
 
     const ok = box.querySelector('.dyn-ok');
@@ -1944,10 +1980,10 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
   async function renameItem(id){
     const cur = items.find(x => x.id === id);
     if(!cur) return;
-    const nn = window.prompt('項目名を変更', cur.name);
+    const nn = window.prompt(label(cur.parent_key).noun + '名を変更', cur.name);
     if(nn === null) return;
     const name = nn.trim();
-    if(!name || name.length > MAX_NAME){ window.alert('項目名は1〜' + MAX_NAME + '文字で入力してください。'); return; }
+    if(!name || name.length > MAX_NAME){ window.alert(label(cur.parent_key).noun + '名は1〜' + MAX_NAME + '文字で入力してください。'); return; }
     if(name === cur.name) return;
     const { error } = await _supabase.from(ITEM_TABLE).update({ name: name }).eq('id', id);
     if(error){ window.alert('変更できませんでした。' + friendly(error.message)); return; }
@@ -1958,7 +1994,15 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
   async function deleteItem(id){
     const cur = items.find(x => x.id === id);
     if(!cur) return;
-    if(!window.confirm('「' + cur.name + '」を削除します。\nこの項目につけた資料とコメントもすべて消えます。よろしいですか？')) return;
+    // 合格者は、ほかの人の資料が入っている項目を消せない（ほかの人の問題まで消えるのを防ぐ）
+    if(!isStaff){
+      const o = await _supabase.from('content_files').select('uploaded_by').eq('content_key', 'item-' + id);
+      if(o.error){ window.alert('資料の有無を確認できませんでした。通信状態を確認して、もう一度お試しください。'); return; }
+      if((o.data || []).some(f => f.uploaded_by !== window.CURRENT_UID)){
+        window.alert('「' + cur.name + '」には、ほかの人が追加した資料があります。削除したいときは、コアメンバーに相談してください。'); return;
+      }
+    }
+    if(!window.confirm('「' + cur.name + '」を削除します。\nこの' + label(cur.parent_key).noun + 'につけた資料とコメントもすべて消えます。よろしいですか？')) return;
     const key = 'item-' + id;
     // 資料とコメントを先に片づける（失敗しても項目の削除は続ける）
     try{
