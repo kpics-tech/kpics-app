@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>POCUS-LOOP | K-PICS</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0C0C0C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://iarbwehytrdxuhyedsvi.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_KyOX0XzlSVLRklBmlOfi7A_sbUtfhha';
+  const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
+<style>
+:root{--or:#E8A020;--or2:#F5B84A;--bg:#0C0C0C;--card:#181818;--line:#333;--tx:#F2F2F2;--mu:#B4B4B4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.9 "Noto Sans JP",sans-serif;min-height:100vh;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+a{color:var(--or2)}
+:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 6px) 12px 6px;display:flex;align-items:center;gap:6px}
+.bar button,.bar a{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--or2);text-decoration:none;font-weight:700;font-size:16px;padding:0 6px;white-space:nowrap}
+.bar b{flex:1;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+main{max-width:720px;margin:0 auto;padding:22px 18px calc(env(safe-area-inset-bottom,0px) + 70px)}
+h1{font-size:27px;line-height:1.4;font-weight:900}h2{font-size:19px;line-height:1.5;margin:32px 0 10px}
+.mu{color:var(--mu);font-size:15px;line-height:1.75}
+.meter{height:8px;background:#2b2b2b;border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--or)}
+.go{display:block;width:100%;background:var(--or);color:#111;font-weight:900;text-align:center;border-radius:12px;padding:13px 16px;min-height:52px}
+.sub{display:block;width:100%;border:1px solid #555;font-weight:700;text-align:center;border-radius:12px;padding:12px 16px;min-height:50px}
+.go[disabled],.sub[disabled]{opacity:.4;cursor:default}
+.stack{display:grid;gap:10px;margin-top:18px}
+.row{display:grid;grid-template-columns:2.2em 1fr auto;gap:0 8px;align-items:center;width:100%;padding:14px 2px;border-bottom:1px solid var(--line);min-height:60px}
+.row .n{color:var(--or2);font-weight:900}.row .t{font-weight:700;line-height:1.5}.row .s{color:var(--mu);font-size:15px;white-space:nowrap}
+.row .meter{grid-column:2/4;height:4px;margin-top:7px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 6px;border-bottom:1px solid var(--line)}
+.tabs button{text-align:center;font-weight:700;padding:11px;color:var(--mu);border-bottom:3px solid transparent}
+.tabs [aria-selected=true]{color:var(--tx);border-color:var(--or)}
+.part{margin-top:26px}.part h3{font-size:16px;color:var(--or2);margin-bottom:4px}
+.tx ul,.tx ol{padding-left:1.25em}.tx li{margin:.35em 0}.tx p+p,.tx div+div{margin-top:.55em}.tx li::marker{color:var(--or)}
+.tx .sub{all:unset;display:block;font-weight:700}.tx .box{border-left:3px solid #666;padding-left:12px;margin:.6em 0}
+.scroll{overflow-x:auto}.tx table{border-collapse:collapse;font-size:15px;line-height:1.65;margin:.6em 0;min-width:100%}.tx td,.tx th{border:1px solid #4a4a4a;padding:7px 9px;text-align:left;vertical-align:top;min-width:5.5em}
+.tx .fig{background:#fff;border-radius:8px;padding:6px}.tx svg{max-width:100%;height:auto;display:block}
+.un{display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:44px;color:var(--mu);font-size:15px}
+.un i{font-style:normal;font-weight:900;width:28px;height:28px;border:1.5px solid currentColor;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.un[aria-pressed=true]{color:var(--or2)}.un[aria-pressed=true] i{background:var(--or);border-color:var(--or);color:#111}
+.yk{display:inline-block;margin:0 .25em;padding:3px 9px;border:1.5px solid var(--or2);border-radius:6px;color:var(--or2);font-weight:700;font-size:14px;line-height:1.5}
+.ykn{display:block;margin:6px 0 10px;border-left:3px solid var(--or2);padding:8px 12px;background:#231c10;font-size:15.5px;line-height:1.8}
+.warn{border:1px solid #666;border-radius:12px;padding:12px 14px;margin-top:18px;font-size:15px;line-height:1.8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
+.q{font-size:18.5px;font-weight:700;line-height:1.75;margin:10px 0 16px}
+.ch{display:grid;grid-template-columns:1.7em 1fr auto;gap:4px;width:100%;border:1.5px solid #4a4a4a;border-radius:12px;padding:12px 14px;margin-top:10px;line-height:1.7;min-height:52px}
+.ch b{color:var(--or2)}.ch em{font-style:normal;font-weight:900;white-space:nowrap}
+.ch.ok{border-color:var(--or);background:#2a1f0a}.ch.ng{border-style:dashed;border-color:#aaa}.ch[disabled]{cursor:default}
+.res{font-size:20px;font-weight:900;margin:22px 0 4px}
+.msg{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);max-width:560px;margin:auto;background:#333;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.7;z-index:50}
+select{font:inherit;font-size:16px;background:var(--card);color:var(--tx);border:1px solid #555;border-radius:10px;padding:10px;width:100%;min-height:48px}
+</style>
+</head>
+<body>
+<div class="bar"><button id="back" aria-label="戻る">‹ 戻る</button><b id="ttl">POCUS-LOOP</b><a href="manabu.html">閉じる</a></div>
+<main id="m" aria-live="off"><p class="mu">読み込んでいます…</p></main>
+<script src="auth-guard.js"></script>
+<script>
+(function(){
+'use strict';
+const DATA = (window.POCUS_LOOP_DATA || '../pocus-loop/data/');   // 教材の文章は pocus-loop リポジトリにある
+const M = document.getElementById('m'), TT = document.getElementById('ttl');
+let IDX = null, SUP = null; const CH = {};
+let ans = {}, un = {}, cnt = {}, saving = true, uid = '';
+let quizSet = null;                      // いま解いている問題の並び
+const E = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const two = n => String(n).padStart(2,'0');
+const no = id => id.replace(/b$/,'');
+
+// 教材の文章：使ってよいタグだけを残して表示する
+const OK = new Set('STRONG B EM BR UL OL LI P DIV SPAN TABLE THEAD TBODY TR TD TH SUB SUP CODE SVG RECT TEXT'.split(' '));
+const AT = new Set('class colspan rowspan viewbox width height x y rx fill stroke stroke-width text-anchor font-size'.split(' '));
+function rich(s){
+  s = s.replace(/\[\[要確認:([^\[\]]+)\]\]/g, (_, n) => '<span class="ykx">' + n + '</span>');
+  const d = new DOMParser().parseFromString('<div>' + s + '</div>', 'text/html').body.firstChild;
+  d.querySelectorAll('*').forEach(e => {
+    if (!OK.has(e.tagName.toUpperCase())) { e.replaceWith(...e.childNodes); return; }
+    [...e.attributes].forEach(a => { if (!AT.has(a.name.toLowerCase())) e.removeAttribute(a.name); });
+  });
+  d.querySelectorAll('.ykx').forEach(e => { const b = document.createElement('button'); b.type = 'button'; b.className = 'yk'; b.textContent = '要確認'; b.setAttribute('aria-expanded','false'); b.dataset.note = e.textContent; e.replaceWith(b); });
+  d.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'scroll'; t.replaceWith(w); w.append(t); });
+  return '<div class="tx">' + d.innerHTML + '</div>';
+}
+function toast(t){ document.querySelectorAll('.msg').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'msg'; d.setAttribute('role','status'); d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 4500); }
+
+// ---- 記録 ----
+const LK = k => 'kp_loop_' + k + '_' + uid;
+function loc(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem(LK(k)) || 'null'); localStorage.setItem(LK(k), JSON.stringify(v)); } catch(e){} return null; }
+async function all(q){ let r = [], n = 0; for(;;){ const x = await q().range(n, n + 999); if (x.error) throw x.error; r = r.concat(x.data); if (x.data.length < 1000) return r; n += 1000; } }
+async function loadMine(){
+  ans = loc('ans') || {}; un = loc('un') || {};
+  try {
+    const [a, u, c] = await Promise.all([
+      all(() => _supabase.from('loop_answers').select('question_id,choice,correct').order('question_id')),
+      all(() => _supabase.from('loop_unclear').select('target_id').eq('user_id', uid).order('target_id')),
+      _supabase.rpc('loop_unclear_counts')]);
+    if (c.error) throw c.error;
+    // 保存できていなかった分（この端末にだけある記録）を送り直す
+    const have = new Set(a.map(x => x.question_id));
+    const left = Object.entries(ans).filter(([k, v]) => v.p && !have.has(k)).map(([k, v]) => ({ user_id: uid, question_id: k, choice: v.c, correct: v.ok }));
+    const newer = Object.entries(ans).filter(([k, v]) => v.p && have.has(k)).map(([k, v]) => ({ user_id: uid, question_id: k, choice: v.c, correct: v.ok }));
+    const send = left.concat(newer);
+    let sent = true;
+    if (send.length) { const r = await _supabase.from('loop_answers').upsert(send); sent = !r.error; }
+    const keep = ans; ans = {};
+    a.forEach(x => ans[x.question_id] = { c: x.choice, ok: x.correct });
+    send.forEach(x => ans[x.question_id] = { c: x.choice, ok: x.correct, p: sent ? 0 : 1 });
+    un = {}; u.forEach(x => un[x.target_id] = 1);
+    cnt = {}; c.data.forEach(x => cnt[x.target_id] = Number(x.n));
+    loc('ans', ans); loc('un', un); saving = true;
+  } catch(e){ saving = false; }
+}
+async function putAns(id, c, ok){
+  ans[id] = { c, ok, p: 1 }; loc('ans', ans);
+  if (!saving) return;
+  const r = await _supabase.from('loop_answers').upsert({ user_id: uid, question_id: id, choice: c, correct: ok, answered_at: new Date().toISOString() });
+  if (r.error) toast('記録を送れませんでした。この端末に残し、次に開いたときに送り直します。');
+  else { delete ans[id].p; loc('ans', ans); }
+}
+async function flip(id, btn){
+  if (!saving) { toast('「？」は、まだ保存の準備ができていません。通信状態を確認して、開き直してください。'); return; }
+  btn.disabled = true;
+  const on = !un[id];
+  const r = on ? await _supabase.from('loop_unclear').upsert({ user_id: uid, target_id: id })
+               : await _supabase.from('loop_unclear').delete().eq('user_id', uid).eq('target_id', id);
+  btn.disabled = false;
+  if (r.error) { toast('保存できませんでした。通信状態を確認してください。'); return; }
+  if (on) un[id] = 1; else delete un[id];
+  cnt[id] = Math.max(0, (cnt[id] || 0) + (on ? 1 : -1)); loc('un', un);
+  btn.outerHTML = unBtn(id); const b = M.querySelector('[data-un="' + CSS.escape(id) + '"]'); if (b) b.focus();
+}
+function unBtn(id){ const n = cnt[id] || 0; return '<button type="button" class="un" data-un="' + E(id) + '" aria-pressed="' + !!un[id] + '"><i>?</i><span>分かりにくい' + (n ? '　' + n + '人' : '') + '</span></button>'; }
+
+// ---- 教材 ----
+async function getJ(f){ const r = await fetch(DATA + f + '?d=' + Math.floor(Date.now() / 600000)); if (!r.ok) throw 0; return r.json(); }
+async function ch(n){ return CH[n] || (CH[n] = await getJ('ch' + two(n) + '.json')); }
+const solved = c => c.quiz.filter(id => ans[id]).length;
+const wrong = () => IDX.flatMap(c => c.quiz.filter(id => ans[id] && !ans[id].ok));
+const meter = (a, b) => '<div class="meter" role="img" aria-label="' + b + '問中' + a + '問解いた"><i style="width:' + (b ? a / b * 100 : 0) + '%"></i></div>';
+function supLine(){ return SUP ? '指導医監修済み：' + E(SUP.doctor_name) + ' 先生（' + E(String(SUP.supervised_on).replace(/-/g,'/')) + '）' : '⚠️ 指導医の監修は、まだ受けていません。'; }
+
+function home(){
+  const tot = IDX.reduce((s, c) => s + c.quiz.length, 0), sv = IDX.reduce((s, c) => s + solved(c), 0), w = wrong().length;
+  const nx = IDX.find(c => solved(c) && solved(c) < c.quiz.length) || IDX.find(c => !solved(c));
+  let h = '<h1>POCUS-LOOP</h1><p class="mu">用語の解説とクイズで、エコーの知識を身につける</p>' +
+    '<div style="margin-top:20px">' + meter(sv, tot) + '<p class="mu" style="margin-top:6px">' + tot + '問中 ' + sv + '問を解いた</p></div><div class="stack">' +
+    (nx ? '<button class="go" data-go="' + (sv ? '#/' + nx.ch + '/quiz' : '#/' + nx.ch) + '">' + (sv ? '続きを解く' : 'はじめる') + '：第' + nx.ch + '章</button>' : '') +
+    (w ? '<button class="sub" data-go="#/wrong">まちがえた問題を解き直す（' + w + '問）</button>' : '') + '</div>';
+  if (!saving) h += '<p class="warn">今は、記録をこの端末にだけ保存しています。</p>';
+  let p = '';
+  IDX.forEach(c => { if (c.part !== p) { p = c.part; h += '<h2>' + E(p) + '</h2>'; }
+    h += '<button class="row" data-go="#/' + c.ch + '"><span class="n">' + c.ch + '</span><span class="t">' + E(c.title) + '</span><span class="s">' + solved(c) + ' / ' + c.quiz.length + '問</span>' + meter(solved(c), c.quiz.length) + '</button>'; });
+  const k = IDX.filter(c => c.checked).length;
+  h += '<h2>この教材の作り方</h2><div class="tx"><ol><li>参考資料2冊をNotebookLM（資料をもとに答えるAI）に読み込ませ、用語の説明を作成</li><li>Claude（AI）が補足を加え、クイズを作成</li><li>Claudeがガイドラインや論文などと照合して修正（24章中' + k + '章が完了）。食い違いや未確認の所には「要確認」をつける</li></ol></div><p class="warn">' + supLine() + '</p>' +
+    '<p class="mu" style="margin-top:16px">D4.xxは、Hoppmannら（2022）の学習項目の番号です。日本ポイントオブケア超音波学会 学生教育推進委員会による改変版（2026年3月16日）をもとにしています。</p>';
+  show('POCUS-LOOP', h);
+}
+async function chapter(n, tab){
+  const c = await ch(n), ix = IDX[n - 1];
+  let h = '<p class="mu">第' + n + '章　' + E(c.range) + '</p><h1>' + E(c.title) + '</h1><div class="tabs" role="tablist"><button role="tab" aria-selected="' + (tab !== 'quiz') + '" data-go="#/' + n + '">解説</button><button role="tab" aria-selected="' + (tab === 'quiz') + '" data-go="#/' + n + '/quiz">クイズ</button></div>';
+  if (tab === 'quiz') {
+    const s = solved(ix), w = ix.quiz.filter(id => ans[id] && !ans[id].ok).length, t = ix.quiz.length;
+    h += '<div style="margin-top:20px">' + meter(s, t) + '<p class="mu" style="margin-top:6px">' + t + '問中 ' + s + '問を解いた' + (s ? '（まちがい' + w + '問）' : '') + '</p></div>' +
+      '<label class="mu" for="lv" style="display:block;margin:18px 0 6px">難しさ</label><select id="lv"><option value="">すべて</option><option>初級</option><option>中級</option><option>上級</option></select><div class="stack">' +
+      '<button class="go" data-quiz="' + (s && s < t ? 'left' : 'all') + '" data-n="' + n + '">' + (s && s < t ? 'まだの問題を解く' : s ? '最初から解き直す' : 'はじめる') + '</button>' +
+      (s && s < t ? '<button class="sub" data-quiz="all" data-n="' + n + '">最初から解く</button>' : '') +
+      (w ? '<button class="sub" data-quiz="wrong" data-n="' + n + '">まちがえた問題だけ（' + w + '問）</button>' : '') + '</div>';
+  } else {
+    if (c.lead) h += '<div class="mu" style="margin-top:14px">' + rich(c.lead) + '</div>';
+    if (!c.checked && !SUP) h += '<p class="warn">この章は、資料との照合がまだ終わっていません。</p>';
+    let g = '';
+    c.items.forEach((it, i) => { if (it.group && it.group !== g) { g = it.group; h += '<h2>' + E(g) + '</h2>'; }
+      h += '<button class="row" data-go="#/' + n + '/t/' + i + '"><span class="n">' + (i + 1) + '</span><span class="t">' + E(it.title) + '</span><span class="s" aria-hidden="true">›</span></button>'; });
+    if (c.notes.length) h += '<button class="row" data-go="#/' + n + '/t/' + c.items.length + '"><span class="n">＋</span><span class="t">この章の補足</span><span class="s" aria-hidden="true">›</span></button>';
+  }
+  show('第' + n + '章', h);
+}
+async function term(n, i){
+  const c = await ch(n), it = c.items[i]; let h;
+  if (it) { h = '<p class="mu">' + E(no(it.id)) + (it.sub ? '　' + E(it.sub) : '') + '</p><h1>' + E(it.title) + '</h1>';
+    it.parts.forEach(p => h += '<section class="part"><h3>' + E(p.label) + '</h3>' + rich(p.html) + unBtn(p.id) + '</section>');
+  } else h = '<h1>この章の補足</h1>' + c.notes.map((x, k) => '<section class="part">' + rich(x) + unBtn('n' + two(n) + '-' + (k + 1)) + '</section>').join('');
+  const last = c.items.length - (c.notes.length ? 0 : 1);
+  h += '<div class="two"><button class="sub" ' + (i > 0 ? 'data-go="#/' + n + '/t/' + (i - 1) + '"' : 'disabled') + '>前へ</button>' +
+    (i < last ? '<button class="go" data-go="#/' + n + '/t/' + (i + 1) + '">次へ</button>' : '<button class="go" data-go="#/' + n + '/quiz">クイズへ</button>') + '</div>';
+  show('第' + n + '章　' + (i + 1) + ' / ' + (last + 1), h);
+}
+function start(ids, back){ if (!ids.length) { toast('当てはまる問題がありません。'); return; } quizSet = { ids, k: 0, ok: 0, done: {}, back }; if (location.hash === '#/play') play(); else location.hash = '#/play'; }
+async function play(){
+  if (!quizSet) { location.replace('#/'); return; }
+  const S = quizSet;
+  if (S.k >= S.ids.length) {
+    const ng = S.ids.filter(id => S.done[id] === false);
+    show('結果', '<h1>' + S.ids.length + '問中 ' + S.ok + '問 正解</h1><div class="stack">' + (ng.length ? '<button class="go" id="again">まちがえた' + ng.length + '問を解き直す</button>' : '') + '<button class="' + (ng.length ? 'sub' : 'go') + '" data-go="' + S.back + '">終わる</button></div>');
+    const a = document.getElementById('again'); if (a) a.onclick = () => start(ng, S.back); return;
+  }
+  const id = S.ids[S.k], n = +id.slice(0, 2), c = await ch(n), q = c.quiz.find(x => x.id === id);
+  if (!q) { S.ids.splice(S.k, 1); return play(); }
+  show((S.k + 1) + ' / ' + S.ids.length + '問', '<p class="mu">第' + n + '章　' + E(q.level) + '</p><div class="q">' + rich(q.q) + '</div><div id="cs">' +
+    q.choices.map((x, k) => '<button type="button" class="ch" data-c="' + k + '"><b>' + 'ABCD'[k] + '</b>' + rich(x) + '<em></em></button>').join('') + '</div><div id="ex" aria-live="polite"></div>');
+  document.getElementById('cs').onclick = ev => {
+    const b = ev.target.closest('.ch'); if (!b || b.disabled) return;
+    const k = +b.dataset.c, ok = k === q.answer; S.done[id] = ok; if (ok) S.ok++;
+    M.querySelectorAll('.ch').forEach((x, j) => { x.disabled = true; if (j === q.answer) { x.classList.add('ok'); x.querySelector('em').textContent = '正解'; } else if (j === k) { x.classList.add('ng'); x.querySelector('em').textContent = 'あなたの答え'; } });
+    putAns(id, k, ok);
+    document.getElementById('ex').innerHTML = '<p class="res">' + (ok ? '○ 正解' : '× 正解は ' + 'ABCD'[q.answer]) + '</p>' + rich(q.exp) + unBtn('q' + id) + '<div class="stack"><button class="go" id="nx">' + (S.k + 1 < S.ids.length ? '次の問題' : '結果を見る') + '</button></div>';
+    document.getElementById('nx').onclick = () => { S.k++; play(); };
+  };
+}
+function show(t, h){ TT.textContent = t; M.innerHTML = h; window.scrollTo(0, 0); document.getElementById('back').style.visibility = location.hash.replace('#/', '') ? 'visible' : 'hidden'; }
+async function route(){
+  const p = location.hash.replace(/^#\/?/, '').split('/');
+  try {
+    if (!p[0]) return home();
+    if (p[0] === 'play') return await play();
+    if (p[0] === 'wrong') { const w = wrong(); location.replace('#/'); return setTimeout(() => start(w, '#/'), 0); }
+    const n = +p[0]; if (!(n >= 1 && n <= 24)) return location.replace('#/');
+    if (p[1] === 't') return await term(n, +p[2] || 0);
+    await chapter(n, p[1]);
+  } catch(e){ show('POCUS-LOOP', '<p class="warn">読み込めませんでした。通信状態を確認して、もう一度開いてください。</p>'); }
+}
+document.addEventListener('click', e => {
+  const y = e.target.closest('.yk'), g = e.target.closest('[data-go]'), u = e.target.closest('[data-un]'), z = e.target.closest('[data-quiz]');
+  if (y) { const n = y.nextElementSibling; if (n && n.className === 'ykn') { n.remove(); y.setAttribute('aria-expanded','false'); } else { const s = document.createElement('span'); s.className = 'ykn'; s.textContent = y.dataset.note; y.after(s); y.setAttribute('aria-expanded','true'); } }
+  else if (u) flip(u.dataset.un, u);
+  else if (g) location.hash = g.dataset.go;
+  else if (z) (async () => { const n = +z.dataset.n, lv = document.getElementById('lv').value, c = await ch(n); start(c.quiz.filter(q => (!lv || q.level === lv) && (z.dataset.quiz === 'all' || (z.dataset.quiz === 'left' ? !ans[q.id] : ans[q.id] && !ans[q.id].ok))).map(q => q.id), '#/' + n + '/quiz'); })();
+});
+document.getElementById('back').onclick = () => {
+  const p = location.hash.replace(/^#\/?/, '').split('/');
+  location.hash = p[0] === 'play' ? (quizSet ? quizSet.back : '#/') : p[1] ? (p[1] === 't' ? '#/' + p[0] : '#/') : '#/';
+};
+window.addEventListener('hashchange', route);
+(async function boot(){
+  for (let i = 0; i < 60 && !window.CURRENT_UID; i++) await new Promise(r => setTimeout(r, 150));
+  uid = window.CURRENT_UID || ''; if (!uid) return;
+  try {
+    const [ix] = await Promise.all([getJ('index.json'), loadMine(),
+      _supabase.from('content_supervisions').select('doctor_name,supervised_on').eq('target_key', 'page:pocus-loop').maybeSingle().then(r => { SUP = r.data || null; }, () => {})]);
+    IDX = ix.chapters; route();
+  } catch(e){ M.innerHTML = '<p class="warn">教材を読み込めませんでした。通信状態を確認して、開き直してください。</p>'; }
+})();
+})();
+</script>
+</body>
+</html>
