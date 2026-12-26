@@ -110,6 +110,111 @@
    "file": "quiz/ch08_quiz.html",
    "before": "Q1の採点の正解がA",
    "after": "B（解説と一致）"
+  },
+  {
+   "where": "D4.157 S4C",
+   "before": "マーカーは患者の左",
+   "after": "心エコーの表示設定なら左、腹部の表示設定なら右",
+   "why": "表示設定で向きが逆になる",
+   "source": "MSDマニュアル E-FAST https://www.msdmanuals.com/en-au/professional/critical-care-medicine/how-to-do-other-emergency-medicine-procedures/how-to-do-e-fast-examination"
+  },
+  {
+   "where": "D4.157 AAAの計測",
+   "before": "外壁間径で測ることが推奨される",
+   "after": "測り方で最大5mmほど変わる。同じ測り方で比べる",
+   "why": "統一された測り方はないとする資料がある",
+   "source": "PMC7921236"
+  },
+  {
+   "where": "D4.157 AAA・18-17",
+   "before": "治療決定には造影CTが不可欠",
+   "after": "循環が保たれていればCT、不安定なら治療を遅らせない",
+   "why": "不安定な患者でCTを待つと危険",
+   "source": "MSDマニュアル日本語版 腹部大動脈瘤（不安定な破裂疑いではベッドサイド超音波、破裂なら直ちに修復）"
+  },
+  {
+   "where": "D4.158 肋間",
+   "before": "第8〜10肋間",
+   "after": "第8〜11肋間を目安",
+   "why": "資料に合わせた",
+   "source": "StatPearls FAST https://www.ncbi.nlm.nih.gov/books/NBK470479/ ／ MSDマニュアル E-FAST https://www.msdmanuals.com/en-au/professional/critical-care-medicine/how-to-do-other-emergency-medicine-procedures/how-to-do-e-fast-examination"
+  },
+  {
+   "where": "D4.158 胆嚢壁",
+   "before": "3mm超",
+   "after": "4mm超（要確認つき）",
+   "why": "ガイドラインの値に合わせ、第19章ともそろえた",
+   "source": "Tokyo Guidelines 2007 https://pmc.ncbi.nlm.nih.gov/articles/PMC2784516"
+  },
+  {
+   "where": "D4.159 肋間",
+   "before": "第6〜9肋間",
+   "after": "第6〜10肋間を目安",
+   "why": "資料により第6〜9、第9〜10と幅がある",
+   "source": "StatPearls FAST https://www.ncbi.nlm.nih.gov/books/NBK470479/ ／ MSDマニュアル E-FAST https://www.msdmanuals.com/en-au/professional/critical-care-medicine/how-to-do-other-emergency-medicine-procedures/how-to-do-e-fast-examination"
+  },
+  {
+   "where": "D4.159 脾腫",
+   "before": "12cmを超える場合は精査が必要",
+   "after": "12cm超は目安。健康な男性の26%、女性の6%が超える",
+   "why": "長さだけで病気とはいえない",
+   "source": "Radiology 2015（要旨） https://pubs.rsna.org/doi/full/10.1148/radiol.2015150887"
+  },
+  {
+   "where": "D4.160 膀胱が空のとき",
+   "before": "生理食塩水の補液やカテーテル注入で窓を確保",
+   "after": "足側に傾けて探し、尿がたまってから見直す",
+   "why": "注入の根拠を確認できず、資料の方法に替えた",
+   "source": "StatPearls FAST https://www.ncbi.nlm.nih.gov/books/NBK470479/"
+  },
+  {
+   "where": "D4.160 虫垂炎",
+   "before": "6mm以上",
+   "after": "6mm超",
+   "why": "資料に合わせた",
+   "source": "ACEP Sonoguide https://www.acep.org/sonoguide/advanced/appendicitis"
+  },
+  {
+   "where": "D4.160 小腸閉塞",
+   "before": "2.5cm以上、感度85〜95%",
+   "after": "2.5cm超、感度約92%・特異度約97%",
+   "why": "資料に合わせた",
+   "source": "PMC5904810 ／ https://www.aafp.org/pubs/afp/issues/2021/0800/p135.html"
+  },
+  {
+   "where": "D4.160 Douglas窩の液体",
+   "before": "排卵前後に5〜10mL",
+   "after": "量の数字を削除。外傷後や妊娠中はすぐ生理的と決めない",
+   "why": "量の根拠を確認できなかった",
+   "source": "PubMed 3514940、21817979（要旨）"
+  },
+  {
+   "where": "D4.159 左胸水",
+   "before": "心臓は押し上げられる",
+   "after": "削除し、横隔膜との位置で見分ける説明にした",
+   "why": "根拠を確認できなかった",
+   "source": "出典なしのため削除"
+  },
+  {
+   "where": "LUQの描出率",
+   "before": "約70〜80% vs 90%以上",
+   "after": "数字を削除",
+   "why": "根拠を確認できなかった",
+   "source": "出典なしのため削除"
+  },
+  {
+   "where": "虫垂炎の感度",
+   "before": "70〜80%",
+   "after": "数字を削除",
+   "why": "根拠を確認できなかった",
+   "source": "出典なしのため削除"
+  },
+  {
+   "where": "18-13 残尿",
+   "before": "300mL以上は尿閉の目安",
+   "after": "この章から削除（第20章で扱う）",
+   "why": "確認した資料の残尿の異常値は50mL超（65歳以上は100mL超）で、300mLの根拠は未確認",
+   "source": "MSDマニュアル日本語版 尿閉"
   }
  ],
  "sources": [
@@ -128,12 +233,141 @@
   "PMC4101358",
   "PubMed 29137910"
  ],
- "note": "多くは要旨での確認。日本循環器学会の大動脈瘤ガイドラインは原文を開けなかった。",
+ "note": "多くは要旨での確認。日本循環器学会の大動脈瘤ガイドラインは原文を開けなかった。 質の改善も2026-12-26に実施。",
  "not_checked": [
-  "肋間の番号",
-  "脾臓長径12cm",
-  "残尿300mL",
-  "Douglas窩の生理的液体量",
-  "左胸水で心臓が押し上げられるという説明"
- ]
+  "脾臓と腎臓の明るさの比較",
+  "keyboard signという名前の出典",
+  "AAAの原著ガイドライン（日本循環器学会）の本文"
+ ],
+ "flagged": [
+  {
+   "where": "D4.158 Morison窩",
+   "why": "最初にたまる場所の説明と研究が合わない",
+   "source": "PMC5305137"
+  },
+  {
+   "where": "D4.158 胆嚢壁",
+   "why": "3mm超と4mm超で分かれる",
+   "source": "Tokyo Guidelines 2007 https://pmc.ncbi.nlm.nih.gov/articles/PMC2784516"
+  },
+  {
+   "where": "D4.159 液体がたまる場所",
+   "why": "研究で結果が違う",
+   "source": "PMC5305137、PMC4101358"
+  },
+  {
+   "where": "D4.160 膀胱容量の係数",
+   "why": "0.52〜0.75と幅がある",
+   "source": "PubMed 9862299（要旨）"
+  }
+ ],
+ "quiz_changed": [
+  {
+   "old": "18-01",
+   "new": "18-21",
+   "why": "臓器名の暗記から、理由を問う問題へ"
+  },
+  {
+   "old": "18-02",
+   "new": "18-22",
+   "why": "名前の暗記から、次に見る場所を問う問題へ"
+  },
+  {
+   "old": "18-03",
+   "new": "18-23",
+   "why": "暗記から、見えないときの動かし方へ"
+  },
+  {
+   "old": "18-04",
+   "new": "18-24",
+   "why": "理由の暗記から、膀胱が空のときの判断へ"
+  },
+  {
+   "old": "18-05",
+   "new": "18-29",
+   "why": "部位名の暗記から、陰性後の判断へ"
+  },
+  {
+   "old": "18-06",
+   "new": "18-33",
+   "why": "正解が目立つため、見えないときの解釈へ"
+  },
+  {
+   "old": "18-07",
+   "new": "18-26",
+   "why": "表示設定で正解が変わるため差し替え"
+  },
+  {
+   "old": "18-08",
+   "new": "18-25",
+   "why": "正解だけ長いため作り直し"
+  },
+  {
+   "old": "18-09",
+   "new": "18-27",
+   "why": "組み合わせの暗記から、偽陽性の見分けへ"
+  },
+  {
+   "old": "18-10",
+   "new": "18-28",
+   "why": "研究で正解が分かれるため差し替え"
+  },
+  {
+   "old": "18-11",
+   "new": "",
+   "why": "本文と18-15で学べるため削除"
+  },
+  {
+   "old": "18-12",
+   "new": "18-31",
+   "why": "所見から見分ける問題へ"
+  },
+  {
+   "old": "18-13",
+   "new": "18-34",
+   "why": "係数が資料で違うため、式の違いに気づく問題へ"
+  },
+  {
+   "old": "18-14",
+   "new": "18-35",
+   "why": "暗記から、脾臓の大きさの解釈へ"
+  },
+  {
+   "old": "18-18",
+   "new": "18-30",
+   "why": "向きの暗記から、理由を問う問題へ"
+  },
+  {
+   "old": "18-20",
+   "new": "18-32",
+   "why": "鑑別の選択肢を見直し"
+  },
+  {
+   "old": "18-15",
+   "new": "18-15",
+   "why": "同じ内容で設定と選択肢を改善"
+  },
+  {
+   "old": "18-16",
+   "new": "18-16",
+   "why": "同じ内容で設定と選択肢を改善"
+  },
+  {
+   "old": "18-17",
+   "new": "18-17",
+   "why": "同じ内容で設定と選択肢を改善"
+  },
+  {
+   "old": "18-19",
+   "new": "18-19",
+   "why": "同じ所見の解釈を、横隔膜との位置で答えが1つに決まる形に改善"
+  }
+ ],
+ "last_ids": {
+  "D4.157": "D4.157-12",
+  "D4.158": "D4.158-12",
+  "D4.159": "D4.159-12",
+  "D4.160": "D4.160-12",
+  "quiz": "18-35"
+ }
 }
