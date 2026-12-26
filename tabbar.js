@@ -7,6 +7,7 @@
 //   ② iPad／広い画面での見た目の調整（画面最上部の見切れ対策・タブバーの幅）
 //   ③ 追加スクリプトの読み込み
 //        index.html / manabu.html  → kpics-docs-extra.js （資料の保存ボタン・投稿者名）
+//        index.html / manabu.html  → kpics-supervision.js （指導医監修の記録）
 //        questions.html            → questions-extra.js  （通知ベル・リアクション）
 //   ④ 表示診断パネル（タブバーを素早く3回タップ）
 (function(){
@@ -202,6 +203,7 @@
   function loadExtras(){
     if(pageFile === 'questions.html') loadExtra('questions-extra.js');
     if(pageFile === 'index.html' || pageFile === '' || pageFile === 'manabu.html') loadExtra('kpics-docs-extra.js');
+    if(pageFile === 'index.html' || pageFile === '' || pageFile === 'manabu.html') loadExtra('kpics-supervision.js');
   }
 
   // ---------- 表示診断（タブバーを素早く3回タップ） ----------
