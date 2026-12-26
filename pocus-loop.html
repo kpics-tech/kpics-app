@@ -71,7 +71,7 @@ select{font:inherit;font-size:16px;background:var(--card);color:var(--tx);border
 <script>
 (function(){
 'use strict';
-const DATA = (window.POCUS_LOOP_DATA || '../pocus-loop/data/');   // 教材の文章は pocus-loop リポジトリにある
+const DATA = (window.POCUS_LOOP_DATA || 'loop/data/');   // 教材の文章は loop/data/ にある
 const M = document.getElementById('m'), TT = document.getElementById('ttl');
 let IDX = null, SUP = null; const CH = {};
 let ans = {}, un = {}, cnt = {}, saving = true, uid = '';
