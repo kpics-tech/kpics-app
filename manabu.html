@@ -490,6 +490,9 @@ body.side-emg .flip-btn:active{border-color:var(--emg);background:rgba(239,107,8
 .acc.open .kosh-btn .acc-arrow{color:var(--orange-light);transform:none;}
 .acc.open .kosh-btn[aria-expanded="true"] .acc-arrow{transform:rotate(180deg);}
 #koshien{margin-top:12px;}
+/* ショック：4つのタイプのボタン（押すと、その下にPDFとコメントが開く） */
+.shock-btn{margin-top:10px;}
+.shock-panel{padding:12px 4px 6px;}
 .subrow-empty{font-size:12px;color:var(--text-muted);text-align:center;line-height:1.8;padding:16px 10px;border:1px dashed var(--border-light);border-radius:12px;}
 .dyn-add-btn{width:100%;padding:11px;border-radius:12px;background:transparent;border:1px dashed rgba(232,160,32,.45);color:var(--orange-light);font-size:12px;font-weight:700;cursor:pointer;}
 .dyn-add-btn:active{background:var(--orange-bg);}
@@ -631,6 +634,18 @@ body.side-emg .flip-btn:active{border-color:var(--emg);background:rgba(239,107,8
 <div class="subrow wide"><span class="subrow-idx">02</span><div class="subrow-name">練習問題と解説集<span class="subrow-desc">1問15分。大会に出ない人の練習にも</span></div><span class="tbadge soon pdf-soon">準備中</span><div class="subrow-acts"><div class="docbtn" data-doc="koshien-cases" data-doc-title="臨床推論甲子園 ｜ 練習問題と解説集"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> PDF <span class="cnt zero">0</span></div></div></div>
 </div></div>
 <div class="acc-note">「準備中」のPDFは、できあがりしだい追加します。指導医の監修がすんでいるかは、PDFごとに表示されます。まちがいや質問は「コメント」へどうぞ。</div>
+</div></div></div></div>
+<div class="acc" id="etc-shock"><div class="acc-head"><div class="acc-ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="acc-ttl"><div class="acc-title">ショック</div><div class="acc-meta"><span>SHOCK ・ 4 TYPES</span><span class="m-doc" hidden></span></div></div><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="acc-wrap"><div class="acc-body"><div class="acc-inner">
+<p><strong>ショックについて、詳しく深掘りしよう。</strong><br>ショックは、原因によって大きく4つに分けられます。気になるタイプを押してください。</p>
+<button type="button" class="kosh-btn shock-btn" aria-expanded="false" aria-controls="shock-hypovolemic"><span><b>循環血液量減少性ショック</b><small>出血・脱水など</small></span><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="shock-panel" id="shock-hypovolemic" hidden><p>血管の中を流れる血液の量が足りなくなるタイプ。</p><div class="docbar"><div class="docbtn" data-doc="shock-hypovolemic" data-doc-title="ショック ｜ 循環血液量減少性ショック"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> PDF <span class="cnt zero">0</span></div></div></div>
+<button type="button" class="kosh-btn shock-btn" aria-expanded="false" aria-controls="shock-cardiogenic"><span><b>心原性ショック</b><small>心筋梗塞・心筋炎・重い不整脈など</small></span><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="shock-panel" id="shock-cardiogenic" hidden><p>心臓のポンプの力が落ちて、血液を送り出せなくなるタイプ。</p><div class="docbar"><div class="docbtn" data-doc="shock-cardiogenic" data-doc-title="ショック ｜ 心原性ショック"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> PDF <span class="cnt zero">0</span></div></div></div>
+<button type="button" class="kosh-btn shock-btn" aria-expanded="false" aria-controls="shock-obstructive"><span><b>閉塞性ショック</b><small>心タンポナーデ・緊張性気胸・肺塞栓など</small></span><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="shock-panel" id="shock-obstructive" hidden><p>心臓の外からの圧迫や血管のつまりで、血液の流れがさまたげられるタイプ。</p><div class="docbar"><div class="docbtn" data-doc="shock-obstructive" data-doc-title="ショック ｜ 閉塞性ショック"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> PDF <span class="cnt zero">0</span></div></div></div>
+<button type="button" class="kosh-btn shock-btn" aria-expanded="false" aria-controls="shock-distributive"><span><b>血液分布異常性ショック</b><small>敗血症・アナフィラキシー・神経原性など</small></span><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="shock-panel" id="shock-distributive" hidden><p>血管が広がって、血液が全身にうまく行き渡らなくなるタイプ。</p><div class="docbar"><div class="docbtn" data-doc="shock-distributive" data-doc-title="ショック ｜ 血液分布異常性ショック"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> PDF <span class="cnt zero">0</span></div></div></div>
+<div class="acc-note">指導医の監修がすんでいるかは、「PDF」を開くと資料ごとに表示されます。まちがいや質問は「コメント」へどうぞ。</div>
 </div></div></div></div>
   </div>
 
@@ -1049,6 +1064,12 @@ function openAcc(acc){ if(acc && acc.querySelector('.acc-body')) acc.classList.a
     kp.hidden = !kp.hidden;
     kb.setAttribute('aria-expanded', String(!kp.hidden));
   });
+  // ショック → 4つのタイプのボタン（押すと、そのタイプのPDFとコメントが開く）
+  document.querySelectorAll('.shock-btn').forEach(b => b.addEventListener('click', () => {
+    const p = document.getElementById(b.getAttribute('aria-controls'));
+    p.hidden = !p.hidden;
+    b.setAttribute('aria-expanded', String(!p.hidden));
+  }));
   // 中のリンクや資料ボタンを押しても閉じない
   document.querySelectorAll('.acc-inner a, .acc-inner .subrow').forEach(el => {
     el.addEventListener('click', ev => ev.stopPropagation());
