@@ -150,7 +150,7 @@ async function ch(n){ return CH[n] || (CH[n] = await getJ('ch' + two(n) + '.json
 const solved = c => c.quiz.filter(id => ans[id]).length;
 const wrong = () => IDX.flatMap(c => c.quiz.filter(id => ans[id] && !ans[id].ok));
 const meter = (a, b) => '<div class="meter" role="img" aria-label="' + b + '問中' + a + '問解いた"><i style="width:' + (b ? a / b * 100 : 0) + '%"></i></div>';
-function supLine(){ return SUP ? '指導医監修済み：' + E(SUP.doctor_name) + ' 先生（' + E(String(SUP.supervised_on).replace(/-/g,'/')) + '）' : '⚠️ 指導医の監修は、まだ受けていません。'; }
+function supLine(){ return SUP ? '指導医監修済み' : '⚠️ 指導医の監修は、まだ受けていません。'; }
 
 function home(){
   const tot = IDX.reduce((s, c) => s + c.quiz.length, 0), sv = IDX.reduce((s, c) => s + solved(c), 0), w = wrong().length;
@@ -249,7 +249,7 @@ window.addEventListener('hashchange', route);
   uid = window.CURRENT_UID || ''; if (!uid) return;
   try {
     const [ix] = await Promise.all([getJ('index.json'), loadMine(),
-      _supabase.from('content_supervisions').select('doctor_name,supervised_on').eq('target_key', 'page:pocus-loop').maybeSingle().then(r => { SUP = r.data || null; }, () => {})]);
+      _supabase.from('content_supervisions').select('target_key').eq('target_key', 'page:pocus-loop').maybeSingle().then(r => { SUP = r.data || null; }, () => {})]);
     IDX = ix.chapters; route();
   } catch(e){ M.innerHTML = '<p class="warn">教材を読み込めませんでした。通信状態を確認して、開き直してください。</p>'; }
 })();

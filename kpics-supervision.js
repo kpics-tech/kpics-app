@@ -25,24 +25,14 @@
     '.kp-sup{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:7px;font-size:12px;line-height:1.5}' +
     '.kp-sup-state{border:1px solid currentColor;border-radius:6px;padding:2px 8px;font-weight:700;color:#A8A8A8}' +
     '.kp-sup-state.ok{color:#141414;background:#E8A020;border-color:#E8A020}' +
-    '.kp-sup-who{color:#B8B8B8}' +
     '.kp-sup-btn{border:0;background:none;color:#F5B84A;text-decoration:underline;font:inherit;font-weight:700;padding:8px 4px;cursor:pointer}' +
-    '.kp-sup-page{margin:8px 2px 0}' +
-    '.kp-sup-ov{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px}' +
-    '.kp-sup-box{width:100%;max-width:360px;background:#1A1A1A;color:#F0F0F0;border:1px solid #333;border-radius:14px;padding:20px;font-size:14px;line-height:1.7}' +
-    '.kp-sup-box h3{margin:0 0 6px;font-size:16px}.kp-sup-box p{margin:0 0 12px;color:#B8B8B8;font-size:13px;overflow-wrap:anywhere}' +
-    '.kp-sup-box label{display:block;font-weight:700;margin:10px 0 4px}' +
-    '.kp-sup-box input{width:100%;box-sizing:border-box;font-size:16px;padding:10px;border-radius:8px;border:1px solid #444;background:#0C0C0C;color:#F0F0F0;color-scheme:dark}' +
-    '.kp-sup-err{color:#FF8A7A;min-height:1.6em;margin-top:8px;font-size:13px}' +
-    '.kp-sup-acts{display:flex;gap:10px;margin-top:8px}.kp-sup-acts button{flex:1;padding:12px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;border:1px solid #444;background:none;color:#F0F0F0}' +
-    '.kp-sup-acts .go{background:#E8A020;color:#141414;border-color:#E8A020}.kp-sup-acts button[disabled]{opacity:.5}';
+    '.kp-sup-page{margin:8px 2px 0}';
   document.head.appendChild(css);
 
   function client(){
     try { if (typeof _supabase !== 'undefined' && _supabase) return _supabase; } catch(e){}
     return window._supabase || null;
   }
-  function fmt(s){ return String(s || '').slice(0, 10).replace(/-/g, '/'); }
   function today(){ var d = new Date(); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
   function canMark(key){
     if (!me) return false;
@@ -80,45 +70,26 @@
     st.className = 'kp-sup-state' + (s ? ' ok' : '');
     st.textContent = s ? '指導医監修済み' : '指導医 未監修';
     w.appendChild(st);
-    if (s) {
-      var who = document.createElement('span'); who.className = 'kp-sup-who';
-      who.textContent = s.doctor_name + ' 先生・' + fmt(s.supervised_on) + '（記録：' + (s.marked_by_name || '不明') + '）';
-      w.appendChild(who);
-    }
     if (canMark(key)) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'kp-sup-btn';
       b.textContent = s ? '監修を取り消す' : '監修済みにする';
-      b.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); s ? undo(key, title) : ask(key, title); });
+      b.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); s ? undo(key, title) : mark(key, title); });
       w.appendChild(b);
     }
     return w;
   }
 
-  function ask(key, title){
-    var ov = document.createElement('div'); ov.className = 'kp-sup-ov';
-    ov.innerHTML = '<div class="kp-sup-box" role="dialog" aria-modal="true" aria-label="指導医監修を記録"><h3>指導医監修を記録</h3><p></p>' +
-      '<label for="kp-sup-dr">監修した先生の名前</label><input id="kp-sup-dr" maxlength="40" placeholder="例：山田" autocomplete="off">' +
-      '<label for="kp-sup-dt">監修した日</label><input id="kp-sup-dt" type="date">' +
-      '<div class="kp-sup-err" role="alert"></div><div class="kp-sup-acts"><button type="button" class="no">やめる</button><button type="button" class="go">記録する</button></div></div>';
-    ov.querySelector('p').textContent = '「' + title + '」を、先生が実際に確認した場合だけ記録してください。';
-    var dr = ov.querySelector('#kp-sup-dr'), dt = ov.querySelector('#kp-sup-dt'), er = ov.querySelector('.kp-sup-err'), go = ov.querySelector('.go');
-    dt.value = today(); dt.max = today();
-    function close(){ ov.remove(); }
-    ov.addEventListener('click', function(e){ e.stopPropagation(); if (e.target === ov) close(); });
-    ov.querySelector('.no').addEventListener('click', close);
-    go.addEventListener('click', async function(){
-      var name = dr.value.trim().replace(/\s*先生$/, '');
-      if (!name) { er.textContent = '先生の名前を入力してください。'; dr.focus(); return; }
-      if (!dt.value || dt.value > today()) { er.textContent = '監修した日を確認してください。'; return; }
-      go.disabled = true; er.textContent = '';
-      var rec = { target_key: key, doctor_name: name, supervised_on: dt.value, marked_by: me.id, marked_by_name: me.name };
-      try {
-        var r = await client().from(TABLE).insert(rec);
-        if (r.error) throw r.error;
-        sups[key] = rec; close(); redraw();
-      } catch(e){ go.disabled = false; er.textContent = '記録できませんでした。権限と通信状態を確認してください。'; }
-    });
-    document.body.appendChild(ov); dr.focus();
+  // 先生の名前や日付の入力はなし。確認で「OK」を押すだけで監修済みになる。
+  // 表には名前と日付の欄が必須で残っているので、名前は「記入なし」、日付は押した日を自動で入れる（画面には出さない）。
+  // 誰が押したか（marked_by）も裏で残るので、押し間違いがあれば Supabase で確かめられる。
+  async function mark(key, title){
+    if (!window.confirm('「' + title + '」を監修済みにします。先生に内容を確認してもらいましたか？')) return;
+    var rec = { target_key: key, doctor_name: '記入なし', supervised_on: today(), marked_by: me.id, marked_by_name: me.name };
+    try {
+      var r = await client().from(TABLE).insert(rec);
+      if (r.error) throw r.error;
+      sups[key] = rec; redraw();
+    } catch(e){ window.alert('記録できませんでした。権限と通信状態を確認してください。'); }
   }
 
   async function undo(key, title){
