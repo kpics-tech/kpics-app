@@ -481,6 +481,15 @@ body.side-emg .flip-btn:active{border-color:var(--emg);background:rgba(239,107,8
 .subrow.wide .dyn-btn{width:36px;height:36px;}
 .subrow.wide .subrow-acts{flex:0 0 100%;display:flex;flex-wrap:wrap;gap:8px;}
 .subrow.wide .docbtn,.subrow.wide .cmtbtn{padding:9px 12px;}
+/* 臨床推論：PDFがまだ無い行だけ「準備中」を出す／甲子園のボタン */
+.pdf-soon{display:none;flex-shrink:0;}
+.subrow:has(.docbtn .cnt.zero) .pdf-soon{display:inline-block;}
+.kosh-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:14px 15px;text-align:left;font-family:inherit;color:var(--text);background:var(--orange-bg);border:1px solid var(--orange);border-radius:12px;cursor:pointer;}
+.kosh-btn b{display:block;font-size:15px;}
+.kosh-btn small{display:block;font-size:11.5px;color:var(--text-muted);line-height:1.6;margin-top:2px;}
+.acc.open .kosh-btn .acc-arrow{color:var(--orange-light);transform:none;}
+.acc.open .kosh-btn[aria-expanded="true"] .acc-arrow{transform:rotate(180deg);}
+#koshien{margin-top:12px;}
 .subrow-empty{font-size:12px;color:var(--text-muted);text-align:center;line-height:1.8;padding:16px 10px;border:1px dashed var(--border-light);border-radius:12px;}
 .dyn-add-btn{width:100%;padding:11px;border-radius:12px;background:transparent;border:1px dashed rgba(232,160,32,.45);color:var(--orange-light);font-size:12px;font-weight:700;cursor:pointer;}
 .dyn-add-btn:active{background:var(--orange-bg);}
@@ -609,6 +618,20 @@ body.side-emg .flip-btn:active{border-color:var(--emg);background:rgba(239,107,8
   <div class="adv-list">
 <div class="acc" id="etc-fastjourney"><div class="acc-head"><div class="acc-ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div><div class="acc-ttl"><div class="acc-title">FAST Journey</div><div class="acc-meta"><span>FAST ・ FOR BEGINNERS</span><span class="m-doc" hidden></span></div></div><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="acc-wrap"><div class="acc-body"><div class="acc-inner"><p>はじめてFASTにふれる人でも、<strong>FASTの基礎</strong>をひととおり身につけられることを目指してつくられたアプリです。手順を追いながら、迷わず最後までたどり着けるようになっています。</p><div class="acc-note">🏆 学会での受賞歴多数。</div><a class="acc-link" id="fastjourney-link" href="#" target="_blank" rel="noopener"><span class="acc-link-l"><svg class="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>FAST Journeyを開く</span></span><span class="ext">外部 ↗</span></a><div class="acc-note" id="fastjourney-note" style="display:none;">リンクは準備中です。公開まで、もう少しだけお待ちください。</div></div></div></div></div>
 <div class="acc" id="etc-presentation"><div class="acc-head"><div class="acc-ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21h8M12 16v5M7 11l2.5-3 2 2.2L15 7"/></svg></div><div class="acc-ttl"><div class="acc-title">セミナー/学会発表ノウハウ</div><div class="acc-meta"><span>SLIDE ・ PRESENTATION</span><span class="m-doc" hidden></span></div></div><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="acc-wrap"><div class="acc-body"><div class="acc-inner"><p>スライド作成のコツ、話の組み立て方、質疑応答の備え方など。<strong>セミナーで教える側に立つとき</strong>にも、<strong>学会で発表するとき</strong>にも使えるノウハウを、ここにためていきます。</p><p><strong>下のボタンから、スライド作成・発表ノウハウの本編が読めます。</strong></p><a class="acc-link" href="presentation-guide.html"><span class="acc-link-l"><svg class="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21h8M12 16v5M7 11l2.5-3 2 2.2L15 7"/></svg><span>スライド作成・発表ノウハウを読む</span></span><svg class="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a><div class="acc-note">コアメンバー・先生は、下の「資料」から自由に追加できます。<br>作ったスライドのテンプレート、参考になった発表資料、失敗から学んだメモ —— どんなものでも大歓迎です。</div><div class="docbar"><div class="docbtn" data-doc="etc-presentation" data-doc-title="セミナー/学会発表ノウハウ"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> 資料 <span class="cnt zero">0</span></div></div></div></div></div></div>
+<div class="acc" id="etc-reasoning"><div class="acc-head"><div class="acc-ic"><svg class="" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 7.500v9M8.300 6l7.500 4.800M8.300 18l7.500-4.800"/></svg></div><div class="acc-ttl"><div class="acc-title">臨床推論</div><div class="acc-meta"><span>CLINICAL REASONING</span><span class="m-doc" hidden></span></div></div><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="acc-wrap"><div class="acc-body"><div class="acc-inner">
+<p>症状や検査値から、病気と<strong>その原因</strong>にたどり着く力をつけるための資料です。上から順に読むのがおすすめ。</p>
+<div id="reason-general" data-title="臨床推論"><div class="subrows">
+<div class="subrow wide"><span class="subrow-idx">01</span><div class="subrow-name">見落としを防ぐコツ集<span class="subrow-desc">まずはこれ。考え方の型</span></div><span class="tbadge soon pdf-soon">準備中</span><div class="subrow-acts"><div class="docbtn" data-doc="reason-tips" data-doc-title="臨床推論 ｜ 見落としを防ぐコツ集"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> PDF <span class="cnt zero">0</span></div></div></div>
+<div class="subrow wide"><span class="subrow-idx">02</span><div class="subrow-name">検査の読み方ノート<span class="subrow-desc">検査値・血液ガス・尿・心電図など</span></div><span class="tbadge soon pdf-soon">準備中</span><div class="subrow-acts"><div class="docbtn" data-doc="reason-labs" data-doc-title="臨床推論 ｜ 検査の読み方ノート"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> PDF <span class="cnt zero">0</span></div></div></div>
+<div class="subrow wide"><span class="subrow-idx">03</span><div class="subrow-name">疾患と症候の整理ノート<span class="subrow-desc">病気・症状・薬から引く辞書</span></div><span class="tbadge soon pdf-soon">準備中</span><div class="subrow-acts"><div class="docbtn" data-doc="reason-notes" data-doc-title="臨床推論 ｜ 疾患と症候の整理ノート"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> PDF <span class="cnt zero">0</span></div></div></div>
+</div></div>
+<button type="button" class="kosh-btn" id="kosh-btn" aria-expanded="false" aria-controls="koshien"><span><b>臨床推論甲子園</b><small>全国の医学生が3人1組で競う大会の対策</small></span><svg class="acc-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<div id="koshien" data-title="臨床推論甲子園" hidden><p>症例が15分で提示され、終わって3分以内に診断名を答える、オンラインの大会です。</p><div class="subrows">
+<div class="subrow wide"><span class="subrow-idx">01</span><div class="subrow-name">大会ガイド<span class="subrow-desc">ルール・過去問の傾向・準備・振り返り</span></div><span class="tbadge soon pdf-soon">準備中</span><div class="subrow-acts"><div class="docbtn" data-doc="koshien-guide" data-doc-title="臨床推論甲子園 ｜ 大会ガイド"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> PDF <span class="cnt zero">0</span></div></div></div>
+<div class="subrow wide"><span class="subrow-idx">02</span><div class="subrow-name">練習問題と解説集<span class="subrow-desc">1問15分。大会に出ない人の練習にも</span></div><span class="tbadge soon pdf-soon">準備中</span><div class="subrow-acts"><div class="docbtn" data-doc="koshien-cases" data-doc-title="臨床推論甲子園 ｜ 練習問題と解説集"><svg class="" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg> PDF <span class="cnt zero">0</span></div></div></div>
+</div></div>
+<div class="acc-note">「準備中」のPDFは、できあがりしだい追加します。指導医の監修がすんでいるかは、PDFごとに表示されます。まちがいや質問は「コメント」へどうぞ。</div>
+</div></div></div></div>
   </div>
 
   <!-- ===== 最後の呼びかけ ===== -->
@@ -1019,6 +1042,12 @@ function openAcc(acc){ if(acc && acc.querySelector('.acc-body')) acc.classList.a
         }, 80);
       }
     });
+  });
+  // 臨床推論 → 「臨床推論甲子園」ボタン（押すと中の資料が開く）
+  const kb = document.getElementById('kosh-btn'), kp = document.getElementById('koshien');
+  if(kb && kp) kb.addEventListener('click', () => {
+    kp.hidden = !kp.hidden;
+    kb.setAttribute('aria-expanded', String(!kp.hidden));
   });
   // 中のリンクや資料ボタンを押しても閉じない
   document.querySelectorAll('.acc-inner a, .acc-inner .subrow').forEach(el => {
@@ -1832,7 +1861,7 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
 
 
 /* ===== 項目の追加（コアメンバー・先生・認定試験合格者） =====
-   ・頸部エコー／腹部エコー／運動器／救急・災害コース／POCUS特化臨床推論（症候） の中に、アプリ上で小項目を足せる
+   ・頸部エコー／腹部エコー／運動器／救急・災害コース／POCUS特化臨床推論（症候）／臨床推論／臨床推論甲子園 の中に、アプリ上で小項目を足せる
    ・足した項目にも「資料」「コメント」ボタンが自動でつく
    ・項目は Supabase の content_items テーブルに保存（SQLは content_items.sql）
    ・対象の分野を増やしたいときは、下の PARENTS にカードの id を足すだけ
@@ -1840,11 +1869,13 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
 */
 (function(){
   const ITEM_TABLE = 'content_items';
-  const PARENTS    = ['adv-neck', 'adv-abdomen', 'adv-msk', 'emg-courses', 'emg-rally', 'emg-other', 'spl-reasoning'];
+  const PARENTS    = ['adv-neck', 'adv-abdomen', 'adv-msk', 'emg-courses', 'emg-rally', 'emg-other', 'spl-reasoning', 'reason-general', 'koshien'];
   // 「項目」以外の呼び方をするカード（wide：名前の下に、文字つきのボタンを並べる）
   const LABELS = {
     'spl-reasoning': { noun:'症候', ph:'症候名（例：呼吸困難）', wide:true, doc:'問題PDF',
-                       note:'PDFの順番：問題 → 答え → 解説 → 作問する中で勉強になったこと' }
+                       note:'PDFの順番：問題 → 答え → 解説 → 作問する中で勉強になったこと' },
+    'reason-general': { noun:'資料', ph:'資料名（例：発熱の考え方）', wide:true, doc:'PDF' },
+    'koshien':        { noun:'資料', ph:'資料名（例：第10回の振り返り）', wide:true, doc:'PDF' }
   };
   const DEFAULT_LABEL = { noun:'項目', ph:'項目名（例：頸部リンパ節）' };
   function label(pid){ return LABELS[pid] || DEFAULT_LABEL; }
@@ -1866,7 +1897,8 @@ document.getElementById('member-guide-open').addEventListener('click', openGuide
   function pad(n){ return ('0' + n).slice(-2); }
   function parentTitle(id){
     const t = document.querySelector('#' + id + ' .acc-title');
-    return t ? t.textContent.trim() : '';
+    const box = document.getElementById(id);
+    return t ? t.textContent.trim() : ((box && box.dataset.title) || '');
   }
 
   function friendly(raw){
