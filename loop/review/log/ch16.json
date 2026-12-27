@@ -1,0 +1,323 @@
+{
+ "date": "2026-12-27",
+ "fixed": [
+  {
+   "where": "D4.120 EPSSの精度・旧16-02",
+   "before": "感度・特異度ともに良好、7mm以上でEF30%以下を強く示唆",
+   "after": "7mm超で感度100%・特異度52%。7mm以下なら高度低下は考えにくい",
+   "why": "特異度は高くない",
+   "source": "McKaigney 2014 https://pubmed.ncbi.nlm.nih.gov/24630604/"
+  },
+  {
+   "where": "D4.121 MAPSEの目安・旧16-11",
+   "before": "7mm未満でEF30%未満（感度92%、特異度67%）",
+   "after": "6mm未満で高度低下、正常は女性11mm以上・男性13mm以上",
+   "why": "元の値の出典を確認できず、確認できた研究の値に替えた",
+   "source": "Matos 2012（要約） https://em-consulte.com/article/745807/mitral-annular-plane-systolic-excursion-as-a-surro"
+  },
+  {
+   "where": "D4.126 左房径の正常値",
+   "before": "男性3.1±0.5cm、女性2.8±0.5cm",
+   "after": "数字を削除",
+   "why": "確認した要約には左房径がなく、根拠を確認できない",
+   "source": "JAMP study 2008（要約） https://www.jstage.jst.go.jp/article/circj/72/11/72_CJ-08-0171/_article"
+  },
+  {
+   "where": "D4.127 D4.137 PEの三徴・旧16-17",
+   "before": "RV/LV 1超＋D-shape＋McConnellサイン＝PEの三徴",
+   "after": "「三徴」を削除し、所見を並べた",
+   "why": "定まった三徴とする資料がなく、ほかの病気でも見える",
+   "source": "UMEM Educational Pearl（Casazza 2005を引用） https://www.medschool.umaryland.edu/em/cme/umem-educational-pearls/?id=1338"
+  },
+  {
+   "where": "D4.129 右室梗塞との鑑別",
+   "before": "右室梗塞では心尖部も動かないので鑑別に有用",
+   "after": "右室梗塞や重い肺高血圧症でも見える",
+   "why": "元の文の中でも食い違っており、特異度33%とする研究がある",
+   "source": "UMEM Educational Pearl（Casazza 2005を引用） https://www.medschool.umaryland.edu/em/cme/umem-educational-pearls/?id=1338"
+  },
+  {
+   "where": "D4.130 心嚢液の正常量",
+   "before": "約20mL",
+   "after": "10〜50mL",
+   "why": "資料に合わせた。第15章の15〜50mLとも近い",
+   "source": "ABC Imagem Cardiovasc 2026;39(1) https://new.scielo.br/j/abcic/a/Gpq8HHm7KKzNFwpdtV46jFC/?lang=en"
+  },
+  {
+   "where": "D4.130 心臓の表面の脂肪",
+   "before": "低エコー",
+   "after": "真っ黒ではなく中にエコーがあり、心臓と一緒に動く",
+   "why": "脂肪は心筋よりエコーが強いとされる",
+   "source": "ABC Imagem Cardiovasc 2026;39(1) https://new.scielo.br/j/abcic/a/Gpq8HHm7KKzNFwpdtV46jFC/?lang=en"
+  },
+  {
+   "where": "D4.131 右房の収縮期虚脱・旧16-13",
+   "before": "感度・特異度が高い",
+   "after": "早く出やすいが、短時間ならタンポナーデでなくても見える。右室48〜60/75〜90%、IVC 95〜97/約40%を記載",
+   "why": "特異度が高いのは右室の拡張期虚脱",
+   "source": "Cureus 2023;15:e41913 https://pmc.ncbi.nlm.nih.gov/articles/PMC10349541 ／ Am J Emerg Med 2019;37:321（要約） https://pubmed.ncbi.nlm.nih.gov/30471929/"
+  },
+  {
+   "where": "D4.131 右室がつぶれない例",
+   "before": "記載なし",
+   "after": "右室の圧が高いとつぶれないことがある",
+   "why": "見逃しを防ぐため",
+   "source": "ABC Imagem Cardiovasc 2026;39(1) https://new.scielo.br/j/abcic/a/Gpq8HHm7KKzNFwpdtV46jFC/?lang=en"
+  },
+  {
+   "where": "D4.131 心嚢穿刺",
+   "before": "緊急心嚢穿刺の適応判断に直結",
+   "after": "液体が厚く近く間に臓器がない所を刺す。大動脈解離では原則避け、外科へ連絡",
+   "why": "安全上の条件が抜けていた",
+   "source": "ESC e-Journal 2017 Vol15 No19（第23章で要約を確認） https://www.escardio.org/Journals/E-Journal-of-Cardiology-Practice/Volume-15/Pericardiocentesis-in-cardiac-tamponade-indications-and-practical-aspects"
+  },
+  {
+   "where": "D4.133 産後出血",
+   "before": "IVC 10mm未満で重症出血、5mm未満で重篤",
+   "after": "削除",
+   "why": "確認した研究の要約に、この境の値はない",
+   "source": "PubMed 29621917 https://www.pubmed.gov/29621917/"
+  },
+  {
+   "where": "D4.133 IVC虚脱・旧16-08",
+   "before": "1cm未満かつ50%以上虚脱",
+   "after": "2.1cm以下・50%超で右房圧は低い〜正常。細いだけで出血とは決めない",
+   "why": "第18・24章とそろえた",
+   "source": "Seif 2012 https://pmc.ncbi.nlm.nih.gov/articles/PMC3485910 ／ 第18章 D4.157"
+  },
+  {
+   "where": "D4.133 輸液反応性",
+   "before": "虚脱が強ければ輸液で改善する可能性が高い",
+   "after": "輸液で必ずよくなるとは言えない",
+   "why": "言いすぎ",
+   "source": "第24章 D4.301 ／ Huang 2018 https://pmc.ncbi.nlm.nih.gov/articles/PMC6102872"
+  },
+  {
+   "where": "D4.134 斜め断面",
+   "before": "斜め断面では過小評価",
+   "after": "斜めに切ると断面が楕円になり、大きく測る",
+   "why": "向きが逆。同じ章のD4.125とも食い違う",
+   "source": "円筒を斜めに切った断面の形による（文献は未確認）"
+  },
+  {
+   "where": "D4.134 AAAの治療",
+   "before": "5cm以上で破裂危険性が著明、3cm超で破裂を考慮",
+   "after": "予定手術の目安と、痛み・ショックがあれば大きさによらず破裂を疑うことに分けた",
+   "why": "第18・24章とそろえた",
+   "source": "第18章 D4.157 とその記録"
+  },
+  {
+   "where": "D4.135 カラードプラ",
+   "before": "動脈は明るい色、静脈は暗い色",
+   "after": "赤と青は向きを示し、動静脈の区別ではない",
+   "why": "色は向き・速さ・設定で変わる",
+   "source": "ドプラの原理（文献は今回未確認）"
+  },
+  {
+   "where": "D4.136 2点法",
+   "before": "陰性のときの対応の記載なし",
+   "after": "Dダイマー、脚全体の超音波、1週間後の再検査",
+   "why": "見逃しを防ぐため",
+   "source": "ACCP 第9版 DVTの診断 2012 https://pmc.ncbi.nlm.nih.gov/articles/PMC3278048"
+  },
+  {
+   "where": "D4.136 新型コロナ・D4.124",
+   "before": "高DVT率に注意、COVID-19心筋炎",
+   "after": "削除",
+   "why": "本題に必要な要点ではない",
+   "source": "出典なしのため削除"
+  },
+  {
+   "where": "D4.137 治療・旧16-17",
+   "before": "エコー所見を緊急治療のトリガーとする",
+   "after": "強く疑えば抗凝固を早く始め、低血圧が続けば血栓溶解療法などを検討。大量輸液に注意",
+   "why": "条件と安全の注意が抜けていた",
+   "source": "MSDマニュアル日本語版 肺塞栓症 https://www.msdmanuals.com/ja-jp/professional/05-肺疾患/肺塞栓症/肺塞栓症-pe ／ CareNet 2025年改訂版ガイドラインの記事（二次資料） https://www.carenet.com/news/general/carenet/60588"
+  },
+  {
+   "where": "D4.137 正常のとき",
+   "before": "記載なし",
+   "after": "右室が正常でも肺塞栓は否定できない",
+   "why": "心エコーの感度は低い",
+   "source": "Clin Case Rep 2021;9:e04994 https://pmc.ncbi.nlm.nih.gov/articles/PMC8552222"
+  }
+ ],
+ "flagged": [
+  {
+   "where": "D4.121 MAPSEの境の値",
+   "why": "資料によって違い、元の7mm（92/67%）の出典を確認できない",
+   "source": "Matos 2012（要約） https://em-consulte.com/article/745807/mitral-annular-plane-systolic-excursion-as-a-surro"
+  },
+  {
+   "where": "D4.122 TAPSE 17mm",
+   "why": "16mm未満とする資料もある",
+   "source": "Clin Case Rep 2021;9:e04994 https://pmc.ncbi.nlm.nih.gov/articles/PMC8552222 ／ Sawada 2023 Circ Rep 5:424 https://knowledge.uchicago.edu/record/9772/files/Normal-Values-of-Echocardiographic-Right-Ventricular-Size-and-Systolic-Function-Measurements-in-a-Healthy-Japanese-Population.pdf"
+  },
+  {
+   "where": "D4.129 McConnellサインの精度",
+   "why": "研究によって特異度が94%と33%に分かれ、原著は未確認",
+   "source": "UMEM Educational Pearl（Casazza 2005を引用） https://www.medschool.umaryland.edu/em/cme/umem-educational-pearls/?id=1338"
+  }
+ ],
+ "quiz_changed": [
+  {
+   "old": "16-01",
+   "new": "16-23",
+   "why": "数字の暗記"
+  },
+  {
+   "old": "16-02",
+   "new": "16-24",
+   "why": "数字の暗記。特異度の誤解も招く"
+  },
+  {
+   "old": "16-03",
+   "new": "16-26",
+   "why": "略語の暗記"
+  },
+  {
+   "old": "16-04",
+   "new": "16-38",
+   "why": "定義の暗記"
+  },
+  {
+   "old": "16-05",
+   "new": "16-33",
+   "why": "不正解が明らか"
+  },
+  {
+   "old": "16-06",
+   "new": "16-41",
+   "why": "操作名の暗記。所見の判断に変更"
+  },
+  {
+   "old": "16-07",
+   "new": "16-36",
+   "why": "名前の暗記。所見の判断に変更"
+  },
+  {
+   "old": "16-08",
+   "new": "16-27",
+   "why": "数字の暗記"
+  },
+  {
+   "old": "16-09",
+   "new": "16-30",
+   "why": "1つの所見だけでは病名が決まらない"
+  },
+  {
+   "old": "16-10",
+   "new": "16-32",
+   "why": "定義の暗記"
+  },
+  {
+   "old": "16-11",
+   "new": "16-25",
+   "why": "正解だけ長い"
+  },
+  {
+   "old": "16-12",
+   "new": "16-29",
+   "why": "語の組み合わせの暗記。起こる変化を問う形に変更"
+  },
+  {
+   "old": "16-13",
+   "new": "16-35",
+   "why": "右房の虚脱の精度が不正確"
+  },
+  {
+   "old": "16-14",
+   "new": "16-42",
+   "why": "名前の暗記。陰性のときの対応に変更"
+  },
+  {
+   "old": "16-15",
+   "new": "16-31",
+   "why": "判断の根拠を拡張期だけの場合に変更"
+  },
+  {
+   "old": "16-16",
+   "new": "16-40",
+   "why": "原理の暗記。次の行動を問う形に変更"
+  },
+  {
+   "old": "16-17",
+   "new": "16-43",
+   "why": "根拠のない三徴を使っていた"
+  },
+  {
+   "old": "16-18",
+   "new": "16-38",
+   "why": "7cmでは大きさだけで解けるため、4.5cmに変更"
+  },
+  {
+   "old": "16-19",
+   "new": "16-24",
+   "why": "解説の弁の動きが不正確"
+  },
+  {
+   "old": "16-20",
+   "new": "16-37",
+   "why": "「完全に不可能」など明らかな不正解"
+  },
+  {
+   "old": "16-21",
+   "new": "16-33",
+   "why": "不正解が明らか"
+  },
+  {
+   "old": "16-22",
+   "new": "16-23",
+   "why": "理由の暗記。次の行動に変更"
+  },
+  {
+   "old": "",
+   "new": "16-28",
+   "why": "局所壁運動異常と冠動脈の対応"
+  },
+  {
+   "old": "",
+   "new": "16-34",
+   "why": "少量でも起こる心タンポナーデ"
+  },
+  {
+   "old": "",
+   "new": "16-39",
+   "why": "径の測り方の誤り"
+  },
+  {
+   "old": "",
+   "new": "16-44",
+   "why": "心エコー正常でも肺塞栓を否定できないこと"
+  }
+ ],
+ "last_ids": {
+  "D4.119": 12,
+  "D4.120": 12,
+  "D4.121": 12,
+  "D4.122": 12,
+  "D4.123": 11,
+  "D4.124": 11,
+  "D4.125": 12,
+  "D4.126": 11,
+  "D4.127": 12,
+  "D4.128": 12,
+  "D4.129": 12,
+  "D4.130": 12,
+  "D4.131": 12,
+  "D4.132": 12,
+  "D4.133": 12,
+  "D4.134": 12,
+  "D4.135": 11,
+  "D4.136": 12,
+  "D4.137": 12,
+  "quiz": "16-44"
+ },
+ "not_checked": [
+  "D4.123・D4.124・D4.128・D4.132の見え方と原因の一般的な説明は、今回は個別の文献を開いていない",
+  "EFの段階分け（30・50・70%）と右室壁厚5mmは元の教材の値のまま",
+  "PubMed 15664548（Casazza原著）とPMC11396218（MAPSE総説）は開けなかった",
+  "2025年改訂版の国内ガイドライン本文は未確認（記事で確認）",
+  "心嚢液の総説と心タンポナーデの総説は、長いため途中までの確認"
+ ]
+}
