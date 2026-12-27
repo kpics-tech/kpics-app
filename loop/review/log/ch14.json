@@ -1,0 +1,294 @@
+{
+ "date": "2026-12-28",
+ "fixed": [
+  {
+   "where": "D4.95・旧14-04",
+   "before": "心尖四腔像のマーカーは右肩（または左腋窩）",
+   "after": "患者の左へ向ける",
+   "why": "右肩は長軸像の向き",
+   "source": "NYSORA https://www.nysora.com/ja/%E3%83%9D%E3%83%BC%E3%82%AB%E3%82%B9/%E5%BF%85%E9%A0%88%E5%BF%83%E8%87%93%E8%B6%85%E9%9F%B3%E6%B3%A2%E6%A4%9C%E6%9F%BB/ ／ LITFL https://litfl.com/echo-basics-apical-and-subcostal-views/"
+  },
+  {
+   "where": "D4.95",
+   "before": "第5肋間前腋窩線",
+   "after": "心尖拍動の触れる所。第5〜6肋間が目安",
+   "why": "位置は人により違い、資料でも幅がある",
+   "source": "NYSORA https://www.nysora.com/ja/%E3%83%9D%E3%83%BC%E3%82%AB%E3%82%B9/%E5%BF%85%E9%A0%88%E5%BF%83%E8%87%93%E8%B6%85%E9%9F%B3%E6%B3%A2%E6%A4%9C%E6%9F%BB/"
+  },
+  {
+   "where": "D4.95",
+   "before": "後傾すると二腔像",
+   "after": "反時計回りに約60度回す",
+   "why": "傾けるのではなく回す",
+   "source": "LITFL https://litfl.com/echo-basics-apical-and-subcostal-views/"
+  },
+  {
+   "where": "D4.95",
+   "before": "RV/LV比1.0超で肺塞栓を強く疑う",
+   "after": "明らかな拡大。右室梗塞、肺高血圧症なども考える",
+   "why": "肺塞栓だけの所見ではない。第15・16章とそろえた",
+   "source": "第16章 D4.127 ／ ASE 2025 右心ガイドライン https://www.asecho.org/wp-content/uploads/2025/03/PIIS0894731725000379.pdf"
+  },
+  {
+   "where": "D4.95 補足・旧14-17",
+   "before": "McConnellサインは側壁が動き心尖部が動かない",
+   "after": "右室の壁の中ほどが動かず、心尖部は動く",
+   "why": "動く場所が逆",
+   "source": "第16章 D4.129の記録"
+  },
+  {
+   "where": "D4.95",
+   "before": "心尖部から外れた断面の注意なし",
+   "after": "左室が短く丸く映り、右室を大きく見誤る",
+   "why": "誤った判断を防ぐため",
+   "source": "NYSORA https://www.nysora.com/ja/%E3%83%9D%E3%83%BC%E3%82%AB%E3%82%B9/%E5%BF%85%E9%A0%88%E5%BF%83%E8%87%93%E8%B6%85%E9%9F%B3%E6%B3%A2%E6%A4%9C%E6%9F%BB/ ／ Zimmerman 2020（要約） https://pmc.ncbi.nlm.nih.gov/articles/PMC7489477"
+  },
+  {
+   "where": "D4.94・旧14-14",
+   "before": "大動脈弁が魚口様",
+   "after": "魚の口は僧帽弁。大動脈弁は閉じた時にY字",
+   "why": "弁の取り違え",
+   "source": "NYSORA https://www.nysora.com/ja/%E3%83%9D%E3%83%BC%E3%82%AB%E3%82%B9/%E5%BF%85%E9%A0%88%E5%BF%83%E8%87%93%E8%B6%85%E9%9F%B3%E6%B3%A2%E6%A4%9C%E6%9F%BB/"
+  },
+  {
+   "where": "D4.94",
+   "before": "D-shapeは圧の負担",
+   "after": "圧は収縮の終わり、容量は拡張の終わりに目立つ",
+   "why": "容量の負担でも見られる",
+   "source": "ASE 2025 右心ガイドライン https://www.asecho.org/wp-content/uploads/2025/03/PIIS0894731725000379.pdf"
+  },
+  {
+   "where": "D4.93",
+   "before": "右室が左室より大きければ肺塞栓を疑う",
+   "after": "長軸像だけで右室の大きさを決めない",
+   "why": "右室は一部しか映らない",
+   "source": "NYSORA https://www.nysora.com/ja/%E3%83%9D%E3%83%BC%E3%82%AB%E3%82%B9/%E5%BF%85%E9%A0%88%E5%BF%83%E8%87%93%E8%B6%85%E9%9F%B3%E6%B3%A2%E6%A4%9C%E6%9F%BB/"
+  },
+  {
+   "where": "D4.96",
+   "before": "S4Cは見る方向が頭側→尾側、右心系が画面の右側",
+   "after": "肝臓に近い右室・右房が手前",
+   "why": "方向と位置の説明が不正確",
+   "source": "一般的な解剖・原理による（文献は今回未確認）"
+  },
+  {
+   "where": "D4.96",
+   "before": "皮膚面に対し30〜45度",
+   "after": "皮膚とほぼ平行に寝かせる",
+   "why": "角度の数字に根拠がない",
+   "source": "NYSORA https://www.nysora.com/ja/%E3%83%9D%E3%83%BC%E3%82%AB%E3%82%B9/%E5%BF%85%E9%A0%88%E5%BF%83%E8%87%93%E8%B6%85%E9%9F%B3%E6%B3%A2%E6%A4%9C%E6%9F%BB/ ／ LITFL https://litfl.com/echo-basics-apical-and-subcostal-views/"
+  },
+  {
+   "where": "D4.96",
+   "before": "右室の大きさの注意なし",
+   "after": "実際より小さく映ることがある",
+   "why": "見逃しを防ぐため",
+   "source": "Zimmerman 2020（要約） https://pmc.ncbi.nlm.nih.gov/articles/PMC7489477"
+  },
+  {
+   "where": "D4.96・旧14-20",
+   "before": "CPR中に使える。AHAがS4C優先を推奨",
+   "after": "圧迫中に場所を決め、10秒以内の中断中に記録し、再開後に読む。AHAの記述は削除",
+   "why": "AHA 2025の読めた範囲に断面の推奨はなく、圧迫を中断しないことが条件。10秒はACEPの資料による",
+   "source": "AHA 2025 Part 9 https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support ／ ACEP 2022 https://www.acep.org/emultrasound/newsroom/january-2022/use-of-ultrasound-in-cardiac-arrest2 ／ ACEP Now 2023 https://acepnow.com/article/how-to-safely-incorporate-ultrasound-into-cardiac-arrest-resuscitation"
+  },
+  {
+   "where": "D4.97",
+   "before": "2.1cm以下・50%以上は「容量不足の可能性」、中間なし",
+   "after": "低い〜正常。中間（約8mmHg）を追加",
+   "why": "正常でも見られる。第15章とそろえた",
+   "source": "第15章 D4.111 ／ ASE 2025 右心ガイドライン https://www.asecho.org/wp-content/uploads/2025/03/PIIS0894731725000379.pdf"
+  },
+  {
+   "where": "D4.97・旧14-12",
+   "before": "肝静脈の合流部より末梢で測る。合流直前は乱流で不正確",
+   "after": "右房の入口から0.5〜3cm。乱流の説明は削除",
+   "why": "同じ項の中で食い違い、乱流の根拠もない",
+   "source": "ASE 2025 右心ガイドライン https://www.asecho.org/wp-content/uploads/2025/03/PIIS0894731725000379.pdf"
+  },
+  {
+   "where": "D4.97",
+   "before": "点滴が必要か瞬時に判断できる",
+   "after": "輸液が必ず効くとは言えない",
+   "why": "言いすぎ",
+   "source": "第15章 D4.111"
+  },
+  {
+   "where": "D4.97・補足",
+   "before": "陽圧換気では虚脱率は低下、径単独で評価",
+   "after": "自発呼吸の表は使わない。吸気でIVCが太くなる",
+   "why": "径だけでも決められない",
+   "source": "ASE 2025 右心ガイドライン https://www.asecho.org/wp-content/uploads/2025/03/PIIS0894731725000379.pdf ／ 第15章 D4.111"
+  },
+  {
+   "where": "D4.98・旧14-18",
+   "before": "マーカーは患者の右（画面左）とだけ記載",
+   "after": "腹部は患者の右、心エコーは患者の左。どちらもIVCは画面の左側",
+   "why": "設定により向きが変わる。設定が違うだけで必ず逆に映るわけではない",
+   "source": "第18章 D4.157 ／ 画面とプローブの向きの原理による"
+  },
+  {
+   "where": "D4.98",
+   "before": "拍動・呼吸で見分ける",
+   "after": "いくつかの特徴で決める。拍動は伝わることがある",
+   "why": "1つの特徴では誤る",
+   "source": "OpenAnesthesia https://www.openanesthesia.org/keywords/inferior-vena-cava-point-of-care-ultrasound/"
+  },
+  {
+   "where": "旧14-08",
+   "before": "上行大動脈5cm以上で手術適応を考慮",
+   "after": "削除",
+   "why": "MSDマニュアルでは上行は5.5cm超、マルファン症候群は4.5〜5cm以上が大型とされ、条件なしの5cmは不正確",
+   "source": "MSDマニュアル 胸部大動脈瘤 https://www.msdmanuals.com/ja-jp/professional/04-心血管疾患/大動脈とその分枝の疾患/胸部大動脈瘤"
+  }
+ ],
+ "flagged": [
+  {
+   "where": "D4.93 上行大動脈4cm",
+   "why": "体格で変わり、一律4cmの根拠を確認できない",
+   "source": "ASE/EACVI 2015 日本語版 https://www.asecho.org/wp-content/uploads/2018/01/ChamberQuant_Japanese.pdf"
+  }
+ ],
+ "quiz_changed": [
+  {
+   "old": "14-01",
+   "new": "",
+   "why": "向きの暗記。D4.93で説明"
+  },
+  {
+   "old": "14-02",
+   "new": "14-24",
+   "why": "形の暗記。斜めの断面の判断に変更"
+  },
+  {
+   "old": "14-03",
+   "new": "14-28",
+   "why": "操作の暗記。二腔像の操作に変更"
+  },
+  {
+   "old": "14-04",
+   "new": "14-26",
+   "why": "位置の暗記。位置がずれたときの判断に変更"
+  },
+  {
+   "old": "14-05",
+   "new": "14-29",
+   "why": "臓器名の暗記。見えないときの行動に変更"
+  },
+  {
+   "old": "14-06",
+   "new": "14-35",
+   "why": "数字の暗記。2条件がそろわない例に変更"
+  },
+  {
+   "old": "14-07",
+   "new": "14-38",
+   "why": "位置の暗記"
+  },
+  {
+   "old": "14-08",
+   "new": "",
+   "why": "数字の暗記で、根拠も要確認"
+  },
+  {
+   "old": "14-09",
+   "new": "14-25",
+   "why": "暗記。圧と容量の負担の見分けに変更"
+  },
+  {
+   "old": "14-10",
+   "new": "14-22",
+   "why": "1つの所見から病名を選ぶ形"
+  },
+  {
+   "old": "14-11",
+   "new": "14-29",
+   "why": "不正解が明らか"
+  },
+  {
+   "old": "14-12",
+   "new": "14-33",
+   "why": "場所の暗記。解説にも誤り"
+  },
+  {
+   "old": "14-13",
+   "new": "14-34",
+   "why": "不正解が明らか"
+  },
+  {
+   "old": "14-14",
+   "new": "14-23",
+   "why": "暗記。解説の弁も取り違え"
+  },
+  {
+   "old": "14-15",
+   "new": "14-22",
+   "why": "長軸像の限界を問う形に変更"
+  },
+  {
+   "old": "14-16",
+   "new": "14-36",
+   "why": "正解だけ長く「完全に」など不正解が明らか"
+  },
+  {
+   "old": "14-17",
+   "new": "",
+   "why": "記載が逆。第16章で扱う"
+  },
+  {
+   "old": "14-18",
+   "new": "14-38",
+   "why": "正解が2つある"
+  },
+  {
+   "old": "14-19",
+   "new": "",
+   "why": "第16・24章と重なる"
+  },
+  {
+   "old": "14-20",
+   "new": "14-32",
+   "why": "AHAの推奨という根拠を確認できない。進め方を問う形に変更"
+  },
+  {
+   "old": "",
+   "new": "14-21",
+   "why": "長軸像に映らない場所"
+  },
+  {
+   "old": "",
+   "new": "14-27",
+   "why": "左右の設定によらない右室の見分け方"
+  },
+  {
+   "old": "",
+   "new": "14-30",
+   "why": "心窩部での体位"
+  },
+  {
+   "old": "",
+   "new": "14-31",
+   "why": "心窩部四腔像で右室を小さく見誤ること"
+  },
+  {
+   "old": "",
+   "new": "14-37",
+   "why": "IVCが断面から外れた見かけの虚脱"
+  }
+ ],
+ "last_ids": {
+  "D4.93": 11,
+  "D4.94": 11,
+  "D4.95": 11,
+  "D4.96": 12,
+  "D4.97": 11,
+  "D4.98": 11,
+  "quiz": "14-38"
+ },
+ "not_checked": [
+  "ASE 2025・2015、AHA 2025、Zimmerman 2020は長く、一部は要約での確認。AHAの末尾は未読",
+  "IVCの横断像のマーカーの向き、心窩部四腔像の手前・奥は原理と解剖による",
+  "IVCが断面から外れる誤差は、OpenAnesthesiaの要約だけで確認",
+  "JCSの大動脈ガイドライン本文は未確認"
+ ]
+}
