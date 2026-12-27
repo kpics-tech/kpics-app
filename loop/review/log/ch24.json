@@ -1,0 +1,215 @@
+{
+ "date": "2026-12-27",
+ "fixed": [
+  {
+   "where": "D4.300 所要時間・旧24-04",
+   "before": "1〜2分以内",
+   "after": "5分以内",
+   "why": "資料に合わせた",
+   "source": "MSDマニュアル日本語版 E-FAST（2023年12月更新） https://www.msdmanuals.com/ja-jp/professional/21-救命医療/その他の緊急医療処置/e-fast"
+  },
+  {
+   "where": "D4.300・補足 感度と特異度",
+   "before": "腹腔内出血42〜98%、気胸78〜86%（X線46〜58%）",
+   "after": "気胸69/99%、心嚢液91/94%、腹腔内の液体74/98%。X線の数字は削除",
+   "why": "出典の分かるまとめの研究に替えた。X線の数字は根拠を確認していない",
+   "source": "Netherton 2019 https://www.cambridge.org/core/product/06E27D34E443D284F3ACAA4F6B6BA3F3/core-reader"
+  },
+  {
+   "where": "D4.300 目的",
+   "before": "外傷性ショックの3大原因は心タンポナーデ・大量血胸・腹腔内出血",
+   "after": "「3大原因」を削除し、探すものを書いた",
+   "why": "根拠を確認できず、緊張性気胸も抜けていた",
+   "source": "MSDマニュアル日本語版 E-FAST（2023年12月更新） https://www.msdmanuals.com/ja-jp/professional/21-救命医療/その他の緊急医療処置/e-fast"
+  },
+  {
+   "where": "D4.300 陽性のとき",
+   "before": "今すぐ手術が必要かを判断",
+   "after": "不安定なら緊急開腹などを急いで検討、安定ならCT",
+   "why": "条件が抜けていた",
+   "source": "MSDマニュアル日本語版 E-FAST（2023年12月更新） https://www.msdmanuals.com/ja-jp/professional/21-救命医療/その他の緊急医療処置/e-fast ／ 第18章 D4.158"
+  },
+  {
+   "where": "D4.300 災害医療",
+   "before": "CAVEATの第1ステップとして組み込まれている",
+   "after": "削除",
+   "why": "根拠を確認できず、本題からも外れる",
+   "source": "出典なしのため削除"
+  },
+  {
+   "where": "D4.300 見逃す量・旧24-15",
+   "before": "250mL未満、200〜250mL未満",
+   "after": "約200mL未満（第18章とそろえた）",
+   "why": "資料は150〜200mLを超える液体が必要とする",
+   "source": "StatPearls FAST https://www.ncbi.nlm.nih.gov/books/NBK470479/"
+  },
+  {
+   "where": "旧24-16 lung pointの感度",
+   "before": "50〜80%程度",
+   "after": "約3分の2（66%）",
+   "why": "元の研究の値に合わせた",
+   "source": "Lichtenstein 2000 https://link.springer.com/doi/10.1007/s001340000627"
+  },
+  {
+   "where": "旧24-06 解説",
+   "before": "Comet tail artifactはBラインの別名",
+   "after": "削除",
+   "why": "同じものではなく、正常な肺でも見える",
+   "source": "MSDマニュアル日本語版 E-FAST（2023年12月更新） https://www.msdmanuals.com/ja-jp/professional/21-救命医療/その他の緊急医療処置/e-fast"
+  },
+  {
+   "where": "D4.301 右室の拡大・旧24-08",
+   "before": "右室/左室比0.9超",
+   "after": "左室と同じかそれ以上（正常は6割より小さい）",
+   "why": "心エコーの基準に合わせ、第14章ともそろえた",
+   "source": "ACEP Sonoguide RUSH https://www.acep.org/sonoguide/advanced/rush ／ ACCによるESC 2019肺塞栓ガイドラインの要約 https://www.acc.org/Latest-in-Cardiology/Articles/2020/07/10/08/44/2019-ESC-Guidelines-for-the-Diagnosis-and-Management-of-Acute-PE"
+  },
+  {
+   "where": "D4.301・旧24-07 IVC",
+   "before": "2cm未満",
+   "after": "2.1cm以下かつ50%を超える虚脱（自発呼吸の仰臥位）",
+   "why": "第18章とそろえた",
+   "source": "Seif 2012 https://pmc.ncbi.nlm.nih.gov/articles/PMC3485910"
+  },
+  {
+   "where": "D4.301 大動脈",
+   "before": "3cm超",
+   "after": "3cm以上。症状とショックがあれば大きさにかかわらず破裂を疑う",
+   "why": "第16・18章とそろえた。破裂の注意が抜けていた",
+   "source": "Seif 2012 https://pmc.ncbi.nlm.nih.gov/articles/PMC3485910 ／ 第18章 D4.157"
+  },
+  {
+   "where": "補足 HI-MAP",
+   "before": "Pump/Tank/Pipesと同一のプロトコル",
+   "after": "HI-MAPに脚の静脈やBラインを加えてまとめたのがPump・Tank・Pipes",
+   "why": "見る範囲が違う",
+   "source": "ACEP Sonoguide RUSH https://www.acep.org/sonoguide/advanced/rush"
+  },
+  {
+   "where": "D4.301・旧24-14 IVCの膨張指数",
+   "before": "呼気末と吸気末のIVC径の比",
+   "after": "（最大径−最小径）÷最小径",
+   "why": "比ではなく変化率。第15章とそろえた",
+   "source": "Huang 2018 Crit Care 22:204 https://pmc.ncbi.nlm.nih.gov/articles/PMC6102872"
+  },
+  {
+   "where": "旧24-12 肺塞栓の治療",
+   "before": "血栓溶解療法または抗凝固療法",
+   "after": "抗凝固薬を始め、血栓溶解療法を急いで検討",
+   "why": "不安定な肺塞栓では両方を行う",
+   "source": "ACCによるESC 2019肺塞栓ガイドラインの要約 https://www.acc.org/Latest-in-Cardiology/Articles/2020/07/10/08/44/2019-ESC-Guidelines-for-the-Diagnosis-and-Management-of-Acute-PE"
+  },
+  {
+   "where": "D4.300 緊張性気胸",
+   "before": "本文に記載なし（クイズのみ）",
+   "after": "画像を待たずに脱気し、続けて胸腔ドレナージ",
+   "why": "安全上重要なので本文に加えた",
+   "source": "MSDマニュアル日本語版 気胸（緊張性）（2024年4月更新） https://www.msdmanuals.com/ja-jp/professional/22-外傷と中毒/胸部外傷/気胸-緊張性"
+  }
+ ],
+ "flagged": [
+  {
+   "where": "D4.300 緊張性気胸の針を刺す場所",
+   "why": "第2肋間鎖骨中線と第4・5肋間中腋窩線の2つがある。日本の指針の本文は未確認",
+   "source": "MSDマニュアル日本語版 気胸（緊張性）（2024年4月更新） https://www.msdmanuals.com/ja-jp/professional/22-外傷と中毒/胸部外傷/気胸-緊張性"
+  },
+  {
+   "where": "D4.301 陽圧換気のIVC 18%",
+   "why": "目安の値が8〜21%と幅があり、計算式も2通り",
+   "source": "Huang 2018 Crit Care 22:204 https://pmc.ncbi.nlm.nih.gov/articles/PMC6102872"
+  }
+ ],
+ "quiz_changed": [
+  {
+   "old": "24-01",
+   "new": "24-17",
+   "why": "仰臥位で当てる場所を考える問題に"
+  },
+  {
+   "old": "24-03",
+   "new": "24-18",
+   "why": "胸腔と腹腔の液体を見分ける問題に"
+  },
+  {
+   "old": "24-04",
+   "new": "24-19",
+   "why": "（目標時間の暗記から）陽性で不安定なときの対応に"
+  },
+  {
+   "old": "24-05",
+   "new": "24-20",
+   "why": "（適応の暗記から）陽性で安定しているときの対応に"
+  },
+  {
+   "old": "24-09",
+   "new": "24-21",
+   "why": "陰性の解釈を場面で問う"
+  },
+  {
+   "old": "24-06",
+   "new": "24-22",
+   "why": "sliding消失の偽陽性を問う"
+  },
+  {
+   "old": "24-13",
+   "new": "24-23",
+   "why": "lung pointがないときの対応を問う"
+  },
+  {
+   "old": "24-02",
+   "new": "24-24",
+   "why": "（3つの名前の暗記から）Tankを見る目的に"
+  },
+  {
+   "old": "24-07",
+   "new": "24-25",
+   "why": "IVCが細い原因の見分けに"
+  },
+  {
+   "old": "24-12",
+   "new": "24-26",
+   "why": "PEの場面を書き直し、急速輸液の誤解を入れた"
+  },
+  {
+   "old": "24-14",
+   "new": "24-27",
+   "why": "計測値の読み方を問う"
+  },
+  {
+   "old": "24-10",
+   "new": "24-28",
+   "why": "（圧迫法の目的の暗記から）心タンポナーデの対応に"
+  },
+  {
+   "old": "24-11",
+   "new": "24-29",
+   "why": "（適応の比較から）動脈瘤破裂の見落としを問う"
+  },
+  {
+   "old": "24-08",
+   "new": "24-30",
+   "why": "（右室負荷の暗記から）心原性ショックの対応に"
+  },
+  {
+   "old": "24-15",
+   "new": "",
+   "why": "限界の問題を24-21にまとめた"
+  },
+  {
+   "old": "24-16",
+   "new": "",
+   "why": "lung pointの問題を24-23にまとめた"
+  }
+ ],
+ "last_ids": {
+  "D4.300": "D4.300-12",
+  "D4.301": "D4.301-12",
+  "quiz": "24-30"
+ },
+ "not_checked": [
+  "外傷初期診療ガイドライン（JATEC）と日本の肺塞栓の指針の本文",
+  "くり返しFASTで感度がどれだけ上がるか（論文を開けなかった）",
+  "気胸でのX線と超音波の感度の比較（数字は削除した）",
+  "敗血症で心臓の動きが弱ることとRUSHの表は、Seif 2012の要約での確認"
+ ]
+}
