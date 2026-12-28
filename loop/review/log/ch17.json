@@ -1,0 +1,344 @@
+{
+ "date": "2026-12-28",
+ "fixed": [
+  {
+   "where": "D4.144・145・149・155、旧17-12",
+   "before": "Bプロファイルの感度94%・特異度92%",
+   "after": "感度97%・特異度95%",
+   "why": "原著の値と違う",
+   "source": "BLUEプロトコル 2008 https://pubmed.ncbi.nlm.nih.gov/18403664/"
+  },
+  {
+   "where": "D4.145、旧17-12",
+   "before": "slidingの条件なし。C/B′以外の型の説明が不足",
+   "after": "Bはslidingあり。B′とA/Bは肺炎。A′はlung pointで確定",
+   "why": "slidingの有無で考える病気が変わる",
+   "source": "BLUEプロトコル 2008 https://pubmed.ncbi.nlm.nih.gov/18403664/ ／ Lichtenstein 2014 https://annalsofintensivecare.springeropen.com/track/pdf/10.1186/2110-5820-4-1"
+  },
+  {
+   "where": "D4.145",
+   "before": "B-profileの約90%が肺水腫",
+   "after": "削除し、感度・特異度と対象を記載",
+   "why": "割合は対象の集団で変わる",
+   "source": "BLUEプロトコル 2008 https://pubmed.ncbi.nlm.nih.gov/18403664/"
+  },
+  {
+   "where": "D4.144 補足",
+   "before": "両側8ゾーン合計で3ゾーン以上",
+   "after": "左右それぞれ2か所以上",
+   "why": "国際推奨の定義と違う",
+   "source": "国際推奨 2012 https://www.med.upenn.edu/pennultrasound/assets/user-content/documents/internationalevidence-basedrec.pdf"
+  },
+  {
+   "where": "D4.144",
+   "before": "多発Bライン＝肺に水",
+   "after": "肺線維症など、水以外でも出る",
+   "why": "水だけの所見ではない",
+   "source": "国際推奨 2012 https://www.med.upenn.edu/pennultrasound/assets/user-content/documents/internationalevidence-basedrec.pdf ／ Kameda 2022 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8870861/"
+  },
+  {
+   "where": "D4.141",
+   "before": "前・側・後の3領域を左右各4か所・計8か所",
+   "after": "8か所法は前胸部と側胸部の上下。後胸部を加えると12か所",
+   "why": "8か所法に後胸部は含まれない",
+   "source": "国際推奨 2012 https://www.med.upenn.edu/pennultrasound/assets/user-content/documents/internationalevidence-basedrec.pdf ／ 国際指針 2022（要約で確認） https://iris.unife.it/retrieve/ce126e80-9be3-4db0-921d-1dafa709f7bf/2022_New%20International%20Guidelines.pdf"
+  },
+  {
+   "where": "D4.146、旧17-04",
+   "before": "lung sliding消失の感度95〜100%",
+   "after": "数字を本文から外し、要確認に研究ごとの値を記載",
+   "why": "外傷のまとめでは69%と低い",
+   "source": "Lichtenstein 2014 https://annalsofintensivecare.springeropen.com/track/pdf/10.1186/2110-5820-4-1 ／ 米国病院医学会 2018 https://cdn.mdedge.com/files/s3fs-public/Document/January-2018/jhm013020126.pdf ／ 第24章の記録（Netherton 2019）"
+  },
+  {
+   "where": "D4.146",
+   "before": "その場所の気胸を否定できる所見の説明なし",
+   "after": "sliding、Bライン、lung pulseがあれば、その場所に気胸はない",
+   "why": "除外に使う要点が抜けていた",
+   "source": "国際推奨 2012 https://www.med.upenn.edu/pennultrasound/assets/user-content/documents/internationalevidence-basedrec.pdf"
+  },
+  {
+   "where": "D4.146、旧17-22",
+   "before": "確定にはlung pointが必要。緊張性気胸の注意は旧17-22の解説だけ",
+   "after": "緊張性気胸を疑えば、X線やlung pointを待たず脱気し、続けて胸腔ドレナージ",
+   "why": "治療の遅れを防ぐ",
+   "source": "MSDマニュアル 緊張性気胸 https://www.msdmanuals.com/ja-jp/professional/22-外傷と中毒/胸部外傷/気胸-緊張性"
+  },
+  {
+   "where": "D4.148、旧17-09",
+   "before": "感度66〜79%。ない＝重症のサイン",
+   "after": "感度66%。見つからなくても気胸は否定できない",
+   "why": "79%は胸部X線で分からない気胸での値。見つからない理由は重症だけではない",
+   "source": "Lichtenstein 2014 https://annalsofintensivecare.springeropen.com/track/pdf/10.1186/2110-5820-4-1"
+  },
+  {
+   "where": "D4.148",
+   "before": "lung pointの位置から治療方針を決定",
+   "after": "広がりの目安。症状や陽圧換気の予定も合わせる",
+   "why": "大きさだけで治療は決まらない",
+   "source": "Volpicelli 2014（要約） https://read.qxmd.com/read/25056671/semi-quantification-of-pneumothorax-volume-by-lung-ultrasound ／ MSDマニュアル 外傷性気胸 https://www.msdmanuals.com/ja-jp/professional/22-外傷と中毒/胸部外傷/気胸-外傷性"
+  },
+  {
+   "where": "D4.150",
+   "before": "正常では胸膜腔に空気がなく超音波は胸水を透過",
+   "after": "胸水が音を通すので、横隔膜の頭側に脊椎が見える",
+   "why": "正常の説明と胸水の説明が混ざっていた",
+   "source": "超音波の原理による ／ Walsh 2021 https://pmc.ncbi.nlm.nih.gov/articles/PMC8421481"
+  },
+  {
+   "where": "D4.150、旧17-27",
+   "before": "ミラーは角度を変えると消えることで胸水と区別",
+   "after": "黒い液体か肝臓に似た模様か、spine signの有無で区別",
+   "why": "第18章とそろえた。ミラーは肝臓に似た模様で、胸水は黒い",
+   "source": "第18章 D4.158 ／ 超音波の原理による（文献は今回未確認）"
+  },
+  {
+   "where": "D4.150",
+   "before": "穿刺に必要な厚さの記載なし",
+   "after": "両胸膜の間が10mm以上",
+   "why": "安全の目安。第23章とそろえた",
+   "source": "米国病院医学会 2018 https://cdn.mdedge.com/files/s3fs-public/Document/January-2018/jhm013020126.pdf"
+  },
+  {
+   "where": "D4.152",
+   "before": "感度・特異度が高い",
+   "after": "感度98%・特異度94%と、対象が少ないこと",
+   "why": "条件を明記",
+   "source": "Walsh 2021 https://pmc.ncbi.nlm.nih.gov/articles/PMC8421481"
+  },
+  {
+   "where": "D4.153、旧17-07",
+   "before": "curtain signがあれば胸水なし",
+   "after": "カーテンが動いても、外側の横隔膜が見えれば少量の胸水を疑う。大きな気胸の偽のカーテンも追記",
+   "why": "少量の胸水や気胸を見逃す",
+   "source": "Lee 2017 https://pmc.ncbi.nlm.nih.gov/articles/PMC6029316"
+  },
+  {
+   "where": "D4.154・補足、旧17-24",
+   "before": "評価には自発呼吸が必要で、人工呼吸中は困難",
+   "after": "人工呼吸中でも評価できる",
+   "why": "もとの研究の対象は全員が人工呼吸中",
+   "source": "Lichtenstein 2009（要約） https://read.qxmd.com/read/19225063/the-dynamic-air-bronchogram-a-lung-ultrasound-sign-of-alveolar-consolidation-ruling-out-atelectasis"
+  },
+  {
+   "where": "D4.151・D4.154、旧17-13",
+   "before": "動かなければ無気肺。感度・特異度が高い",
+   "after": "動かなくても肺炎は否定できない（感度61%・特異度94%）",
+   "why": "肺炎の52人中20人は動かなかった",
+   "source": "Lichtenstein 2009（要約） https://read.qxmd.com/read/19225063/the-dynamic-air-bronchogram-a-lung-ultrasound-sign-of-alveolar-consolidation-ruling-out-atelectasis"
+  },
+  {
+   "where": "D4.155、旧17-16・17-18",
+   "before": "lung slidingは両者で保たれる。IVC虚脱は敗血症、拡張は心原性",
+   "after": "ARDSでは弱まることがある。IVCの太さだけで決めない",
+   "why": "国際推奨と違う。IVCは多くの原因で変わる",
+   "source": "国際推奨 2012 https://www.med.upenn.edu/pennultrasound/assets/user-content/documents/internationalevidence-basedrec.pdf ／ 第15・16章"
+  },
+  {
+   "where": "D4.149",
+   "before": "左室の収縮低下を伴う（正常の場合の注意なし）",
+   "after": "収縮がよくても心原性肺水腫は否定できない",
+   "why": "見逃しを防ぐため",
+   "source": "一般的な病態による（文献は今回未確認）"
+  }
+ ],
+ "flagged": [
+  {
+   "where": "D4.146 感度",
+   "why": "研究により69〜95%と差がある",
+   "source": "Lichtenstein 2014 https://annalsofintensivecare.springeropen.com/track/pdf/10.1186/2110-5820-4-1 ／ 米国病院医学会 2018 https://cdn.mdedge.com/files/s3fs-public/Document/January-2018/jhm013020126.pdf"
+  },
+  {
+   "where": "D4.148 位置と大きさ",
+   "why": "目安の精度は中くらいで、総説と意見が分かれる",
+   "source": "Volpicelli 2014（要約） https://read.qxmd.com/read/25056671/semi-quantification-of-pneumothorax-volume-by-lung-ultrasound ／ Gargani 2014 https://pmc.ncbi.nlm.nih.gov/articles/PMC4098927"
+  }
+ ],
+ "quiz_changed": [
+  {
+   "old": "17-01",
+   "new": "17-29",
+   "why": "第24章24-17と重複。背中側の見逃しに変更"
+  },
+  {
+   "old": "17-02",
+   "new": "17-32",
+   "why": "名前の暗記。胸膜ラインとAラインの区別に変更"
+  },
+  {
+   "old": "17-03",
+   "new": "17-34",
+   "why": "定義の暗記。条件に合わない縦線の判断に変更"
+  },
+  {
+   "old": "17-04",
+   "new": "17-40",
+   "why": "定義の暗記。lung pulseの読み方に変更"
+  },
+  {
+   "old": "17-05",
+   "new": "17-42",
+   "why": "名前の暗記。息止めで出るbarcode signに変更"
+  },
+  {
+   "old": "17-06",
+   "new": "17-50",
+   "why": "定義の暗記。正常な見え方との区別に変更"
+  },
+  {
+   "old": "17-07",
+   "new": "17-51",
+   "why": "正解が不正確。少量の胸水を疑う所見に変更"
+  },
+  {
+   "old": "17-08",
+   "new": "17-49",
+   "why": "用語の意味だけを問う"
+  },
+  {
+   "old": "17-09",
+   "new": "17-43",
+   "why": "数字の暗記。見え方の意味に変更"
+  },
+  {
+   "old": "17-10",
+   "new": "17-31",
+   "why": "当て方の暗記。見えないときの工夫に変更"
+  },
+  {
+   "old": "17-11",
+   "new": "17-41",
+   "why": "正解だけ長い。安定した患者の対応に変更"
+  },
+  {
+   "old": "17-12",
+   "new": "17-37",
+   "why": "暗記で、数値も誤り。slidingの有無で考える形に変更"
+  },
+  {
+   "old": "17-13",
+   "new": "17-54",
+   "why": "暗記。人工呼吸中の患者の判断に変更"
+  },
+  {
+   "old": "17-14",
+   "new": "",
+   "why": "第16章16-36と重複"
+  },
+  {
+   "old": "17-15",
+   "new": "17-36",
+   "why": "不正解が明らか。設定を直す行動に変更"
+  },
+  {
+   "old": "17-16",
+   "new": "17-55",
+   "why": "正解だけ長い。症例に変更"
+  },
+  {
+   "old": "17-17",
+   "new": "17-30",
+   "why": "数の暗記。陽性の場所の数え方に変更"
+  },
+  {
+   "old": "17-18",
+   "new": "17-45",
+   "why": "正解だけ長い。収縮がよい肺水腫に変更"
+  },
+  {
+   "old": "17-19",
+   "new": "17-47",
+   "why": "不正解が明らか。薄い胸水での判断に変更"
+  },
+  {
+   "old": "17-20",
+   "new": "17-48",
+   "why": "そのまま問う形。症例に変更"
+  },
+  {
+   "old": "17-21",
+   "new": "17-33",
+   "why": "場所の暗記。次の行動に変更"
+  },
+  {
+   "old": "17-22",
+   "new": "17-41",
+   "why": "SpO₂低下のある外傷で確認を優先させ、危険な読み方ができる。条件を明記"
+  },
+  {
+   "old": "17-23",
+   "new": "17-55",
+   "why": "所見が多すぎ、IVCで決める形"
+  },
+  {
+   "old": "17-24",
+   "new": "17-53",
+   "why": "正解が誤り。動かない像の読み方に変更"
+  },
+  {
+   "old": "17-25",
+   "new": "17-44",
+   "why": "正解だけ長い。治療の決め方まで問う形に変更"
+  },
+  {
+   "old": "17-26",
+   "new": "17-39",
+   "why": "正解だけ長い"
+  },
+  {
+   "old": "17-27",
+   "new": "17-46",
+   "why": "胸水とミラーの見分け方が不正確"
+  },
+  {
+   "old": "17-28",
+   "new": "",
+   "why": "長すぎ、第24章24-25と重なる"
+  },
+  {
+   "old": "",
+   "new": "17-35",
+   "why": "1本だけのBラインの意味"
+  },
+  {
+   "old": "",
+   "new": "17-38",
+   "why": "Aプロファイルでも肺塞栓がありうること"
+  },
+  {
+   "old": "",
+   "new": "17-52",
+   "why": "気胸による偽のカーテン"
+  },
+  {
+   "old": "",
+   "new": "17-56",
+   "why": "肺線維症のBライン"
+  }
+ ],
+ "last_ids": {
+  "D4.141": 10,
+  "D4.142": 10,
+  "D4.143": 10,
+  "D4.144": 12,
+  "D4.145": 10,
+  "D4.146": 12,
+  "D4.147": 10,
+  "D4.148": 11,
+  "D4.149": 11,
+  "D4.150": 11,
+  "D4.151": 11,
+  "D4.152": 11,
+  "D4.153": 11,
+  "D4.154": 10,
+  "D4.155": 11,
+  "quiz": "17-56"
+ },
+ "not_checked": [
+  "国際推奨2012は胸水の節の途中まで、国際指針2022は最初の約2割だけを原文で確認。残りは要約",
+  "BLUE 2008、Volpicelli 2014、Lichtenstein 2009は要約だけで確認。Netherton 2019は第24章の記録による",
+  "LUSスコアの0〜3点、肋軟骨の見え方、皮下気腫の影響、コンソリデーションでのspine sign、肋骨骨折の見方は一般的な知識と原理による",
+  "心臓や横隔膜との境目がlung pointに似て見えることは、文献を確認できず本文に入れていない",
+  "日本のガイドラインで肺エコーを扱うものは探せていない"
+ ]
+}
