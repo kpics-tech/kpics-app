@@ -1,0 +1,199 @@
+{
+ "date": "2026-12-28",
+ "fixed": [
+  {
+   "where": "D4.173・176、旧19-21",
+   "before": "液体の厚さ0.5cm→1,000mL、2.0cm→3,000mLをモリソン窩に当てはめる",
+   "after": "右横隔膜の下の液体の目安と明記し、モリソン窩には当てはめない",
+   "why": "測る場所の取り違え",
+   "source": "済生会超音波研究会 2018 https://saiseikai-echo.jp/wp-content/uploads/79f3ec49d4c9f1ca14ae117785696772.pdf"
+  },
+  {
+   "where": "D4.173",
+   "before": "モリソン窩は右傍結腸溝の一部",
+   "after": "肝臓と右腎の間のくぼみ。右傍結腸溝と通じる",
+   "why": "解剖の誤り",
+   "source": "ACEP Sonoguide E-FAST https://www.acep.org/sonoguide/FAST.html"
+  },
+  {
+   "where": "D4.173・174・176",
+   "before": "約100mL・約150mLから検出可能",
+   "after": "約200mL未満は見逃すことがある",
+   "why": "章どうしの食い違いをそろえた",
+   "source": "ACEP Sonoguide E-FAST https://www.acep.org/sonoguide/FAST.html"
+  },
+  {
+   "where": "D4.173",
+   "before": "腎周囲脂肪は高エコー",
+   "after": "暗く見えて液体と間違えることがある。左右を比べる",
+   "why": "間違えやすい向きが逆だった",
+   "source": "ACEP Sonoguide E-FAST https://www.acep.org/sonoguide/FAST.html"
+  },
+  {
+   "where": "D4.170・172・174、旧19-18・19-27",
+   "before": "左腎は脾臓より背側かつ頭側／脾臓は左腎より背側かつ頭側",
+   "after": "左腎は脾臓の内側・後ろ。左は後腋窩線、第6〜10肋間から後ろ・頭側へ",
+   "why": "互いに矛盾し、左腎と右腎の高さの話との取り違え",
+   "source": "ACEP Sonoguide E-FAST https://www.acep.org/sonoguide/FAST.html（当てる位置）、第18章"
+  },
+  {
+   "where": "D4.168",
+   "before": "多重反射は縦縞模様",
+   "after": "壁と平行な線",
+   "why": "向きの誤り",
+   "source": "多重反射の原理による。個別の資料は未閲覧"
+  },
+  {
+   "where": "D4.171、旧19-17",
+   "before": "twinkleサインは感度を高める",
+   "after": "偽陽性も偽陰性もある。小さな研究で感度56%・特異度74%",
+   "why": "言いすぎ",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3573723"
+  },
+  {
+   "where": "D4.175、旧19-07",
+   "before": "腹水の約84%が肝硬変（自発性細菌性腹膜炎を含む）",
+   "after": "最も多いのは肝硬変",
+   "why": "数値の根拠を確認できず、腹膜炎は原因ではなく合併症",
+   "source": "数値を削除"
+  },
+  {
+   "where": "D4.176",
+   "before": "FASTの感度60〜100%",
+   "after": "くり返しFASTは1回目31.1%、24時間以内の2回目72.1%",
+   "why": "幅の根拠が不明。残した値に対象と時期を明記",
+   "source": "Blackbourne 2004 https://www.qxmd.com/r/15580013"
+  },
+  {
+   "where": "D4.176",
+   "before": "（記載なし）",
+   "after": "FASTは後腹膜の出血が苦手",
+   "why": "骨盤骨折と大動脈瘤破裂の見逃しを防ぐ",
+   "source": "ACEP Sonoguide E-FAST https://www.acep.org/sonoguide/FAST.html"
+  },
+  {
+   "where": "D4.177",
+   "before": "尿が腎臓に逆流して膨らむ",
+   "after": "上流に尿がたまる",
+   "why": "しくみの誤り",
+   "source": "閉塞の定義による。個別の資料は未閲覧"
+  },
+  {
+   "where": "D4.177",
+   "before": "妊婦の水腎症は病的意義なし",
+   "after": "症状がなければ生理的なことが多い。痛み・発熱・血尿があれば調べる",
+   "why": "危険な断定",
+   "source": "Hosny 2024 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10784716/"
+  },
+  {
+   "where": "D4.177",
+   "before": "高度水腎症で緊急ドレナージを評価",
+   "after": "程度によらず、発熱や悪寒があれば急いで相談しドレナージを検討",
+   "why": "感染の合併が抜けていた",
+   "source": "Hosny 2024 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10784716/"
+  },
+  {
+   "where": "D4.177",
+   "before": "水腎症の精度の記載なし",
+   "after": "感度約77%・特異度約72%",
+   "why": "陰性で除外しないため",
+   "source": "Sibley 2020 https://pmc.ncbi.nlm.nih.gov/articles/PMC7276462"
+  },
+  {
+   "where": "D4.180",
+   "before": "感度85〜95%・特異度80〜95%",
+   "after": "救急のベッドサイドエコーで感度87%・特異度82%",
+   "why": "出典のある値に変更",
+   "source": "Summers 2010 https://pubmed.ncbi.nlm.nih.gov/20138397/"
+  },
+  {
+   "where": "D4.180",
+   "before": "壁肥厚の原因はMurphy signの有無で区別",
+   "after": "腫大・圧痛・発熱を合わせて見分ける",
+   "why": "1つの所見で区別できない",
+   "source": "Tokyo Guidelines 2007 https://pmc.ncbi.nlm.nih.gov/articles/PMC2784516"
+  },
+  {
+   "where": "D4.169、旧19-04",
+   "before": "9cm未満は腎萎縮。日本人平均は男性11.2cm・女性10.7cm",
+   "after": "検診の基準は両側とも8cm未満が萎縮、12cm以上が腫大。平均値は削除",
+   "why": "根拠のない値",
+   "source": "腹部超音波検診判定マニュアル2021 https://www.ningen-dock.jp/ningendock/pdf/manual2021.pdf"
+  },
+  {
+   "where": "D4.179",
+   "before": "（記載なし）",
+   "after": "ポリープは10mm以上または付け根が広いものは精密検査",
+   "why": "危険な所見の追加",
+   "source": "腹部超音波検診判定マニュアル2021 https://www.ningen-dock.jp/ningendock/pdf/manual2021.pdf"
+  }
+ ],
+ "flagged": [
+  {
+   "where": "D4.166・180",
+   "why": "胆嚢壁肥厚の境目が資料で違う",
+   "source": "Tokyo Guidelines 2007 https://pmc.ncbi.nlm.nih.gov/articles/PMC2784516 ／ 腹部超音波検診判定マニュアル2021 https://www.ningen-dock.jp/ningendock/pdf/manual2021.pdf"
+  },
+  {
+   "where": "D4.172",
+   "why": "脾腫の基準が10cm以上と12cm超で違う",
+   "source": "腹部超音波検診判定マニュアル2021 https://www.ningen-dock.jp/ningendock/pdf/manual2021.pdf"
+  },
+  {
+   "where": "D4.173",
+   "why": "最初にたまる場所は研究で違う",
+   "source": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5305137/"
+  },
+  {
+   "where": "D4.174",
+   "why": "左側でたまりやすい場所は研究で違う",
+   "source": "PMC5305137、PMC4101358（第18章の確認結果）"
+  },
+  {
+   "where": "D4.176",
+   "why": "液体の厚さと出血量の目安は、もとの研究を確認できない",
+   "source": "済生会超音波研究会 2018 https://saiseikai-echo.jp/wp-content/uploads/79f3ec49d4c9f1ca14ae117785696772.pdf"
+  },
+  {
+   "where": "D4.177",
+   "why": "水腎症の程度の区分が資料で違う",
+   "source": "腹部超音波検診判定マニュアル2021 https://www.ningen-dock.jp/ningendock/pdf/manual2021.pdf"
+  },
+  {
+   "where": "D4.178",
+   "why": "鎮痛薬の影響が決まっていない",
+   "source": "Goldstein 2025 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12700971/"
+  }
+ ],
+ "quiz_changed": [
+  {
+   "old": "19-01〜19-30",
+   "new": "19-31〜19-54",
+   "why": "正常値や定義の暗記、答えが明らかなもの、重複が多いため、見分け方と次の対応を問う24問に差し替え。旧19-21は測る場所の誤り、旧19-18と19-27は位置関係の矛盾、旧19-23は腎結石と尿管結石の取り違え"
+  }
+ ],
+ "last_ids": {
+  "D4.166": 10,
+  "D4.167": 9,
+  "D4.168": 10,
+  "D4.169": 11,
+  "D4.170": 9,
+  "D4.171": 11,
+  "D4.172": 9,
+  "D4.173": 11,
+  "D4.174": 10,
+  "D4.175": 11,
+  "D4.176": 12,
+  "D4.177": 12,
+  "D4.178": 11,
+  "D4.179": 11,
+  "D4.180": 11,
+  "quiz": "19-54"
+ },
+ "not_checked": [
+  "Tokyo Guidelines 2018は閲覧できず、基準は2007年版で確認",
+  "妊婦以外の感染を伴う尿路閉塞は、学会ガイドラインを未閲覧",
+  "腹水の原因、左右の腎臓・脾臓の位置関係、傍腎盂嚢胞、無石胆嚢炎の危険因子は一般的な知識で、個別の資料は未閲覧",
+  "検索と閲覧で上限の25回に達した"
+ ]
+}
