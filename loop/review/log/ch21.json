@@ -1,0 +1,331 @@
+{
+ "date": "2026-12-29",
+ "fixed": [
+  {
+   "where": "D4.217",
+   "before": "甲状腺は周囲の筋肉より低エコー",
+   "after": "前の筋肉より明るく均一",
+   "why": "明るさの関係が逆",
+   "source": "和歌山県立医科大学附属病院 S010 https://www.wakayama-med.ac.jp/hospital/shinryo/inspection/files/S010.pdf"
+  },
+  {
+   "where": "D4.217・D4.221",
+   "before": "幅1.5〜2cm、厚さ1.5〜2cm、長さ4〜5cm",
+   "after": "幅1〜2cm、厚さ1〜2cm、長さ4〜5cm",
+   "why": "確認できた資料の値にそろえた",
+   "source": "和歌山県立医科大学附属病院 S010 https://www.wakayama-med.ac.jp/hospital/shinryo/inspection/files/S010.pdf"
+  },
+  {
+   "where": "D4.218",
+   "before": "峡部を輪状甲状靱帯の刺入の目標のように記載（峡部の直下が穿刺の目標）",
+   "after": "輪状甲状靱帯は峡部より頭側で、間に輪状軟骨がある",
+   "why": "位置の誤り。安全に関わる",
+   "source": "ASRA 2021 https://asra.com/news-publications/asra-newsletter/newsletter-item/asra-news/2021/08/02/pocus-spotlight-airway（軟骨と膜の並び。峡部の高さは一般的な解剖による）"
+  },
+  {
+   "where": "D4.219",
+   "before": "ダブルトラクトサイン消失で挿管を確認",
+   "after": "食道に入ったときに見える所見。カプノグラフィで確かめる",
+   "why": "意味があいまいで危険",
+   "source": "ASRA 2021 https://asra.com/news-publications/asra-newsletter/newsletter-item/asra-news/2021/08/02/pocus-spotlight-airway ／ DAS 2025 手順カード https://das.uk.com/wp-content/uploads/2025/12/2025-CICO-Vertical-Incision-pdf.pdf"
+  },
+  {
+   "where": "D4.219",
+   "before": "気管軟骨は低エコー〜高エコー",
+   "after": "低エコー",
+   "why": "資料と違う",
+   "source": "ASRA 2021 https://asra.com/news-publications/asra-newsletter/newsletter-item/asra-news/2021/08/02/pocus-spotlight-airway"
+  },
+  {
+   "where": "D4.220",
+   "before": "内頸静脈は吸気で拡大、呼気で縮小",
+   "after": "自発呼吸の吸気で細くなる",
+   "why": "向きが逆。第15章とそろえた",
+   "source": "一般的な解剖・生理・原理による（文献は今回未確認）"
+  },
+  {
+   "where": "D4.220",
+   "before": "トレンデレンブルグ体位で見やすくなる",
+   "after": "頭を15〜20°低く。空気塞栓の予防。悪くなる人への注意を追加",
+   "why": "角度と安全の注意を補った",
+   "source": "MSDマニュアル（内頸静脈）https://www.msdmanuals.com/professional/critical-care-medicine/how-to-do-central-vascular-procedures/how-to-do-internal-jugular-vein-cannulation,-ultrasound-guided（悪くなる人への注意は一般的な原理による）"
+  },
+  {
+   "where": "D4.222",
+   "before": "敷石像は甲状腺炎（亜急性、橋本病など）を疑う根拠",
+   "after": "皮下のむくみの所見で、感染にも甲状腺炎にも特異的でない。甲状腺炎は甲状腺の中の低エコーと血流で見る",
+   "why": "所見の場所と意味の誤り",
+   "source": "ACEP Sonoguide https://www.acep.org/sonoguide/basic/soft-tissue-ultrasound ／ Endotext Subacute Thyroiditis https://www.ncbi.nlm.nih.gov/books/NBK279084/"
+  },
+  {
+   "where": "D4.223",
+   "before": "詳しい評価は造影CT・細胞診",
+   "after": "超音波の点数と大きさで細胞診を決める表にした。日本の基準も追加",
+   "why": "しこりの良悪性は超音波と細胞診で評価する",
+   "source": "https://radiopaedia.org/articles/52374 ／ 日本甲状腺学会ポジションペーパー https://plaza.umin.ac.jp/jaes/pdf/news20200518.pdf"
+  },
+  {
+   "where": "D4.226",
+   "before": "峡部の直下、峡部の下端を見てから縦断像",
+   "after": "峡部から輪状軟骨を越えて頭側",
+   "why": "上下の誤り。安全に関わる",
+   "source": "ASRA 2021 https://asra.com/news-publications/asra-newsletter/newsletter-item/asra-news/2021/08/02/pocus-spotlight-airway"
+  },
+  {
+   "where": "D4.226",
+   "before": "甲状軟骨は高エコー",
+   "after": "低エコー。年齢とともに石灰化して白くなる",
+   "why": "資料と違う",
+   "source": "ASRA 2021 https://asra.com/news-publications/asra-newsletter/newsletter-item/asra-news/2021/08/02/pocus-spotlight-airway"
+  },
+  {
+   "where": "D4.226・補足",
+   "before": "TRUSI、STeLLAR法が普及・ガイドライン化",
+   "after": "削除し、TACA法と縦断像の方法にした",
+   "why": "その名の輪状甲状靱帯の同定法を資料で確認できなかった",
+   "source": "ASRA 2021 https://asra.com/news-publications/asra-newsletter/newsletter-item/asra-news/2021/08/02/pocus-spotlight-airway"
+  },
+  {
+   "where": "D4.226",
+   "before": "CICOで超音波を使って膜を探す（旧21-21も）",
+   "after": "超音波の印は麻酔の前。CICOで触れなければ縦に8〜10cm切って指で探す",
+   "why": "緊急時の遅れにつながる",
+   "source": "DAS 2025 手順カード https://das.uk.com/wp-content/uploads/2025/12/2025-CICO-Vertical-Incision-pdf.pdf"
+  },
+  {
+   "where": "D4.227",
+   "before": "病的リンパ節は「無エコー」。乳頭癌の転移の明るさの記載なし",
+   "after": "低エコーが多く、乳頭癌の転移は筋肉より明るいことが多い。門だけで決めない。大きさの境は5〜10mmと幅がある",
+   "why": "資料と違う",
+   "source": "Ying 2014 https://pmc.ncbi.nlm.nih.gov/articles/PMC3894696/"
+  },
+  {
+   "where": "D4.228",
+   "before": "側頸嚢胞は胸鎖乳突筋の内側",
+   "after": "胸鎖乳突筋の前のふち。大人では嚢胞性の転移も考える",
+   "why": "場所をはっきりさせ、見逃しの注意を追加",
+   "source": "Koeller 1999 https://pubs.rsna.org/doi/10.1148/radiographics.19.1.g99ja06121 ／ Ying 2014 https://pmc.ncbi.nlm.nih.gov/articles/PMC3894696/"
+  },
+  {
+   "where": "D4.229",
+   "before": "縦断像は画面の上が先端側、下が尾側",
+   "after": "画面の左が頭側（上下は深さ）",
+   "why": "縦断像の向きの誤り",
+   "source": "第20章と同じ。画面表示の原理による"
+  },
+  {
+   "where": "D4.229",
+   "before": "穿刺時の術者の向きの説明なし",
+   "after": "頭側に立つときはマーカーを自分の左（患者の左）へ",
+   "why": "左右の取り違えを防ぐ",
+   "source": "立つ位置はMSDマニュアル（内頸静脈）https://www.msdmanuals.com/professional/critical-care-medicine/how-to-do-central-vascular-procedures/how-to-do-internal-jugular-vein-cannulation,-ultrasound-guided。マーカーの向きは画面表示の原理による"
+  },
+  {
+   "where": "旧21-22",
+   "before": "低エコー1点、充実性を数えずTR3",
+   "after": "充実性2点＋低エコー2点で4点、TR4（21-41）",
+   "why": "点数と分類の誤り",
+   "source": "https://radiopaedia.org/articles/52374"
+  },
+  {
+   "where": "旧21-27",
+   "before": "左内頸静脈の穿刺で右の総頸動脈を刺した",
+   "after": "立つ位置とマーカーの向きの問題（21-30）に差し替え",
+   "why": "同じ画面に映らず、起こりにくい設定",
+   "source": "画面表示の原理による"
+  }
+ ],
+ "flagged": [
+  {
+   "where": "D4.218",
+   "why": "峡部を厚いとする3〜5mmの根拠が見つからない",
+   "source": "なし"
+  },
+  {
+   "where": "D4.221",
+   "why": "腫大とする境の値が資料によって違う",
+   "source": "和歌山県立医科大学附属病院 S010 https://www.wakayama-med.ac.jp/hospital/shinryo/inspection/files/S010.pdf"
+  },
+  {
+   "where": "D4.222",
+   "why": "敷石像を甲状腺炎の所見とする根拠が見つからない",
+   "source": "Endotext Subacute Thyroiditis https://www.ncbi.nlm.nih.gov/books/NBK279084/"
+  },
+  {
+   "where": "D4.223",
+   "why": "10mmを超えるしこりの日本の細胞診の基準は、元の指針の本文を未確認",
+   "source": "日本甲状腺学会ポジションペーパー https://plaza.umin.ac.jp/jaes/pdf/news20200518.pdf"
+  }
+ ],
+ "quiz_changed": [
+  {
+   "old": "21-01",
+   "new": "21-29",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-02",
+   "new": "21-31",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-03",
+   "new": "21-32",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-04",
+   "new": "21-36",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-05",
+   "new": "21-38",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-06",
+   "new": "21-43",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-07",
+   "new": "21-40",
+   "why": "所見の意味の誤り"
+  },
+  {
+   "old": "21-08",
+   "new": "21-46",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-09",
+   "new": "21-34",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-10",
+   "new": "21-45",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-11",
+   "new": "21-32",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-12",
+   "new": "21-42",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-13",
+   "new": "21-38",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-14",
+   "new": "21-44",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-15",
+   "new": "21-36",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-16",
+   "new": "21-43",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-17",
+   "new": "21-49",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-18",
+   "new": "21-29",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-19",
+   "new": "21-31",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-20",
+   "new": "21-47",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-21",
+   "new": "21-35",
+   "why": "CICOの最中に超音波を使う正解で、安全でなかった"
+  },
+  {
+   "old": "21-22",
+   "new": "21-41",
+   "why": "点数の誤り"
+  },
+  {
+   "old": "21-23",
+   "new": "21-50",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-24",
+   "new": "21-37",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-25",
+   "new": "21-51",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-26",
+   "new": "21-48",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "21-27",
+   "new": "21-30",
+   "why": "設定に無理があった"
+  },
+  {
+   "old": "21-28",
+   "new": "21-39",
+   "why": "暗記だけ、または正解だけ長い問いをやめ、場面での判断や見分け方を問う形にした"
+  },
+  {
+   "old": "",
+   "new": "21-33",
+   "why": "縦断像で輪状甲状靱帯の場所を読む問いを加えた"
+  }
+ ],
+ "last_ids": {
+  "D4.216": 10,
+  "D4.217": 10,
+  "D4.218": 10,
+  "D4.219": 12,
+  "D4.220": 11,
+  "D4.221": 11,
+  "D4.222": 11,
+  "D4.223": 11,
+  "D4.224": 11,
+  "D4.225": 11,
+  "D4.226": 11,
+  "D4.227": 11,
+  "D4.228": 11,
+  "D4.229": 11,
+  "quiz": "21-51"
+ },
+ "not_checked": [
+  "D4.218の峡部の高さ（第2〜3気管軟骨）と、峡部の欠如は元の教材を残した",
+  "D4.221・D4.217の橋本病の超音波所見、D4.225の偏位の原因、D4.224の出血の見え方は一般的な知識による",
+  "D4.228の甲状舌管嚢胞の動きと、気道の危険があるときの体位は一般的な原理による。頸部の膿瘍の指針の本文は未確認",
+  "PMC10177245（気道エコーの総説）は開けなかった。検索と閲覧は上限の25回に達した",
+  "D4.222の題は学習項目に対応するため変えていない（敷石像は皮下のむくみの所見と本文で説明）"
+ ]
+}
