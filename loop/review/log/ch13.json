@@ -1,0 +1,271 @@
+{
+ "date": "2026-12-29",
+ "fixed": [
+  {
+   "where": "D4.89",
+   "before": "心嚢穿刺でTrendelenburg（頭低位）",
+   "after": "上半身を約30°起こす方法がある",
+   "why": "向きが逆。頭を下げると液体は穿刺する側に集まらない",
+   "source": "ESC e-Journal 2017（第16・23章の照合時に確認。今回は再閲覧していない）"
+  },
+  {
+   "where": "D4.89・旧13-13",
+   "before": "DVTは下肢下垂位が適切",
+   "after": "股を軽く外に開き、膝を軽く曲げる。足を下げる方法は要確認",
+   "why": "資料にある標準の体位は股を開き膝を曲げる形",
+   "source": "ACEP Sonoguide DVT https://www.acep.org/sonoguide/basic/dvt"
+  },
+  {
+   "where": "D4.89・旧13-18",
+   "before": "体位変換で液体を穿刺部位に誘導する",
+   "after": "印をつけたら体位を変えない。少なくて安全に刺せないなら刺さない",
+   "why": "安全に関わる原則の追加",
+   "source": "SHM 2019 https://pmc.ncbi.nlm.nih.gov/articles/PMC8021127"
+  },
+  {
+   "where": "D4.89",
+   "before": "FASTは仰臥位のみ",
+   "after": "約5°の頭低位で、より少ない液体が見えた小さな研究を追加",
+   "why": "補足。必須ではない",
+   "source": "Abrams 1999 https://researchexperts.utmb.edu/en/publications/ultrasound-for-the-detection-of-intraperitoneal-fluid-the-role-of/"
+  },
+  {
+   "where": "D4.88",
+   "before": "接触皮膚炎のみ記載。滅菌ゲルの記載なし",
+   "after": "針を刺す手技では準備の段階から使い切りの滅菌ゲル",
+   "why": "感染の予防に必要",
+   "source": "CDC https://cdc.gov/healthcare-associated-infections/bulletins/outbreak-ultrasound-gel.html"
+  },
+  {
+   "where": "D4.88",
+   "before": "遅延型で数時間〜48時間後",
+   "after": "多くは遅れて出るアレルギー。36時間後の報告がある。すぐ拭き取ると予防になる",
+   "why": "確認できた数値にした",
+   "source": "Chasset 2015の紹介記事 https://medicalxpress.com/news/2015-09-case-contact-dermatitis-ultrasound-gel.amp ／ Sugino 2022 https://www.jstage.jst.go.jp/article/juoeh/44/4/44_379/_article/-char/en"
+  },
+  {
+   "where": "D4.91",
+   "before": "胎児ではMモード・ドプラを必要時のみ",
+   "after": "ドプラを妊娠初期に決まった手順として使わない。心拍はBモードかMモード",
+   "why": "Mモードをドプラと同じに扱うのは不適切",
+   "source": "ドプラ：EFSUMB 2019 https://thieme-connect.de/products/ejournals/html/10.1055/a-1010-6018 ／Mモードの使用は一般的な知識による（文献は今回未確認）"
+  },
+  {
+   "where": "D4.91",
+   "before": "眼球はTI 1.0未満、MI 0.23以下（出典なし）",
+   "after": "同じ値。眼科用の設定を使うと明記",
+   "why": "2つの資料で確認",
+   "source": "EFSUMB 2019 https://thieme-connect.de/products/ejournals/html/10.1055/a-1010-6018 ／ カナダ保健省 https://www.canada.ca/en/health-canada/services/environmental-workplace-health/reports-publications/radiation/guidelines-safe-use-diagnostic-ultrasound.html"
+  },
+  {
+   "where": "D4.91",
+   "before": "妊娠中のTIの目安なし。練習の目安なし",
+   "after": "TIが0.7を超えたら時間を短く。練習でTIかMIが1を超えるときは相手に伝える",
+   "why": "実際に使う場面の基準を追加",
+   "source": "EFSUMB 2019 https://thieme-connect.de/products/ejournals/html/10.1055/a-1010-6018 ／ カナダ保健省 https://www.canada.ca/en/health-canada/services/environmental-workplace-health/reports-publications/radiation/guidelines-safe-use-diagnostic-ultrasound.html"
+  },
+  {
+   "where": "D4.86",
+   "before": "目的、方法、所要時間、合併症",
+   "after": "ほかの方法と、行わない場合の見通しを加えた",
+   "why": "指針が求める説明の項目が抜けていた",
+   "source": "厚生労働省 診療情報の提供等に関する指針 https://www.pref.nagasaki.jp/shared/uploads/2015/06/1433738786.doc"
+  },
+  {
+   "where": "D4.87",
+   "before": "関係者以外に開示しない",
+   "after": "家族や知人に話す前にも本人の同意",
+   "why": "患者以外の人への提供には原則として同意がいる",
+   "source": "厚生労働省 診療情報の提供等に関する指針 https://www.pref.nagasaki.jp/shared/uploads/2015/06/1433738786.doc"
+  },
+  {
+   "where": "D4.92",
+   "before": "FAST陽性で安定ならCT のみ",
+   "after": "陽性・陰性と、循環の安定・不安定の4通りを表にした",
+   "why": "不安定なときと、陰性で疑いが強いときの行動が抜けていた",
+   "source": "EAST 2002 https://www.east.org/education-career-development/practice-management-guidelines/archived/blunt-abdominal-trauma-evaluation-of ／陰性で不安定のときの行動は一般的な知識による（文献は今回未確認）"
+  },
+  {
+   "where": "D4.92・旧13-05",
+   "before": "第6の身体診察。5つに問診を含める",
+   "after": "削除",
+   "why": "数え方が資料で分かれ、問診は身体診察ではない",
+   "source": "一般的な知識による（文献は今回未確認）"
+  },
+  {
+   "where": "D4.92",
+   "before": "I-AIMの説明",
+   "after": "A（画像を得る）に体位、プローブ、画像、手順を明記",
+   "why": "原著に合わせた",
+   "source": "Bahner 2012 https://aium.s3.amazonaws.com/accreditation/toolKit/I_AIM.pdf"
+  },
+  {
+   "where": "D4.90・旧13-20",
+   "before": "記録のない検査は実施していないと見なされる",
+   "after": "削除し、書く内容と、見えなかった場所を記録することを中心にした",
+   "why": "法的な扱いの根拠を確認していない",
+   "source": "一般的な知識による（文献は今回未確認）"
+  }
+ ],
+ "flagged": [
+  {
+   "where": "D4.86・13-23",
+   "why": "緊急時の同意の扱いについて、国内の指針の該当文を確かめられていない",
+   "source": "厚生労働省 診療情報の提供等に関する指針 https://www.pref.nagasaki.jp/shared/uploads/2015/06/1433738786.doc（緊急時の記載は確認できず）"
+  },
+  {
+   "where": "D4.89",
+   "why": "DVTの検査で足を心臓より低くする方法の根拠を確かめられていない",
+   "source": "ACEP Sonoguide DVT https://www.acep.org/sonoguide/basic/dvt"
+  }
+ ],
+ "quiz_changed": [
+  {
+   "old": "13-01",
+   "new": "13-35",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-02",
+   "new": "",
+   "why": "暗記だけの問題、または根拠の弱い問題なので削除"
+  },
+  {
+   "old": "13-03",
+   "new": "",
+   "why": "暗記だけの問題、または根拠の弱い問題なので削除"
+  },
+  {
+   "old": "13-04",
+   "new": "13-33",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-05",
+   "new": "",
+   "why": "暗記だけの問題、または根拠の弱い問題なので削除"
+  },
+  {
+   "old": "13-06",
+   "new": "13-22",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-07",
+   "new": "13-36",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-08",
+   "new": "13-29",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-09",
+   "new": "13-34",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-10",
+   "new": "13-28",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-11",
+   "new": "13-40",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-12",
+   "new": "13-26",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-13",
+   "new": "",
+   "why": "暗記だけの問題、または根拠の弱い問題なので削除"
+  },
+  {
+   "old": "13-14",
+   "new": "13-36",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-15",
+   "new": "13-38",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-16",
+   "new": "13-27",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-17",
+   "new": "13-23",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-18",
+   "new": "13-32",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-19",
+   "new": "13-39",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "13-20",
+   "new": "13-33",
+   "why": "暗記や見え透いた不正解をやめ、場面で判断する問題にした"
+  },
+  {
+   "old": "",
+   "new": "13-21",
+   "why": "間違えやすい場面の問題を追加"
+  },
+  {
+   "old": "",
+   "new": "13-24",
+   "why": "間違えやすい場面の問題を追加"
+  },
+  {
+   "old": "",
+   "new": "13-25",
+   "why": "間違えやすい場面の問題を追加"
+  },
+  {
+   "old": "",
+   "new": "13-30",
+   "why": "間違えやすい場面の問題を追加"
+  },
+  {
+   "old": "",
+   "new": "13-31",
+   "why": "間違えやすい場面の問題を追加"
+  },
+  {
+   "old": "",
+   "new": "13-37",
+   "why": "間違えやすい場面の問題を追加"
+  }
+ ],
+ "last_ids": {
+  "D4.85": "D4.85-10",
+  "D4.86": "D4.86-10",
+  "D4.87": "D4.87-10",
+  "D4.88": "D4.88-10",
+  "D4.89": "D4.89-11",
+  "D4.90": "D4.90-10",
+  "D4.91": "D4.91-11",
+  "D4.92": "D4.92-11",
+  "quiz": "13-40"
+ },
+ "not_checked": [
+  "緊急時の同意の国内の指針",
+  "頸部の圧迫による迷走神経反射の頻度（一般的な知識による）",
+  "診療情報の指針は2003年の通知で、改正の有無は未確認",
+  "頭低位を避ける条件（息苦しさ、頭部外傷）は一般的な知識による"
+ ]
+}
