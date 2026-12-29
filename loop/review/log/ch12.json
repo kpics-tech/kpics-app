@@ -1,0 +1,323 @@
+{
+ "date": "2026-12-30",
+ "fixed": [
+  {
+   "where": "D4.76・D4.77・旧12-21",
+   "before": "後方エコー増強の有無で、心外膜下脂肪と心嚢液を鑑別",
+   "after": "場所（右室の前か、左室の後ろにも及ぶか）、中のエコー、心臓と一緒に動くかで見る。心窩部像だけで決めず傍胸骨長軸像も見る",
+   "why": "確認した資料に後方エコー増強で見分けるとの記載がない。心窩部像だけでは見分けにくい",
+   "source": "Bronshteyn 2024 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11049036/ ／ MSDマニュアル https://www.msdmanuals.com/en-sg/professional/critical-care-medicine/how-to-do-other-emergency-medicine-procedures/how-to-do-e-fast-examination"
+  },
+  {
+   "where": "D4.77",
+   "before": "脂肪は一般的に高エコー",
+   "after": "明るさは場所で違う。皮下脂肪は黒っぽく、細い白い線が走る",
+   "why": "言いすぎ。皮下脂肪は低エコー",
+   "source": "ACEP Sonoguide https://www.acep.org/sonoguide/basic/soft-tissue-ultrasound ／ https://acep.org/sonoguide/basic/msk"
+  },
+  {
+   "where": "D4.76",
+   "before": "液体の鑑別に腎周囲の脂肪がない",
+   "after": "白い線にはさまれた暗い帯は、腎臓のまわりの脂肪を考える",
+   "why": "FASTの偽陽性の代表",
+   "source": "double-line sign の解説 https://www.sbhny.org/EMResidency/?p=4299"
+  },
+  {
+   "where": "旧12-24",
+   "before": "正常でも右結腸旁溝に生理的液体がある",
+   "after": "削除し、腎臓のまわりの脂肪の問題へ",
+   "why": "根拠が見つからず、出血の見落としにつながる",
+   "source": "なし（根拠未確認のため削除）／ https://www.sbhny.org/EMResidency/?p=4299"
+  },
+  {
+   "where": "D4.78・旧12-08",
+   "before": "脂肪小葉が低エコーになり、隔壁が高エコーのまま残って敷石状に見える",
+   "after": "白い脂肪のかたまりを、黒いすき間が囲む",
+   "why": "明るさが逆",
+   "source": "ACEP Sonoguide https://www.acep.org/sonoguide/basic/soft-tissue-ultrasound"
+  },
+  {
+   "where": "D4.78",
+   "before": "敷石像は蜂窩織炎の所見",
+   "after": "むくみの所見で、心不全などでも見える",
+   "why": "感染だけの所見ではない",
+   "source": "ACEP Sonoguide https://www.acep.org/sonoguide/basic/soft-tissue-ultrasound"
+  },
+  {
+   "where": "D4.78・旧12-18",
+   "before": "swirl signと周囲の充血で膿瘍を診断",
+   "after": "動かなくても否定できない。切る前にカラードプラで血管を除く",
+   "why": "安全に関わる追加。第22章とそろえた",
+   "source": "第22章 D4.265（ACEP Sonoguide MSK https://acep.org/sonoguide/basic/msk）"
+  },
+  {
+   "where": "D4.78",
+   "before": "感染拡大の懸念から圧迫を最小限に",
+   "after": "押すと痛むので軽く押す",
+   "why": "感染が広がるという根拠が見つからない",
+   "source": "ACEP Sonoguide（圧迫の警告の記載なし） https://www.acep.org/sonoguide/basic/soft-tissue-ultrasound"
+  },
+  {
+   "where": "D4.79・旧12-02",
+   "before": "骨の表面でほぼ全反射、中へは一切入らない",
+   "after": "強くはね返り、入った音もすぐ弱まる",
+   "why": "言いすぎ。第22章とそろえた",
+   "source": "Wu 2020（骨は減衰の大きい構造） https://pmc.ncbi.nlm.nih.gov/articles/PMC7555047"
+  },
+  {
+   "where": "D4.79",
+   "before": "骨折の否定についての注意なし",
+   "after": "段差がなくても骨折は否定できない",
+   "why": "安全に関わる追加",
+   "source": "第22章 D4.247"
+  },
+  {
+   "where": "D4.80・旧12-09",
+   "before": "筋肉の長軸像はfibrillar pattern",
+   "after": "黒っぽい中に白いすじ。フィブリラパターンの語は腱だけに使う",
+   "why": "腱と混同しやすい",
+   "source": "ACEP Sonoguide https://acep.org/sonoguide/basic/msk"
+  },
+  {
+   "where": "D4.81・旧12-19",
+   "before": "輪状甲状膜を超音波で探す時期の注意なし",
+   "after": "印をつけるのは麻酔の前。酸素化できなくなってから探さない",
+   "why": "安全に関わる追加",
+   "source": "DAS 2025（第21章で確認）"
+  },
+  {
+   "where": "D4.81",
+   "before": "軟骨は後方増強を示すことも。表面がやや高エコー",
+   "after": "後方増強を削除し、骨に沿う同じ厚さの層で、押しても逃げないことで液体と見分ける",
+   "why": "液体との見分けに役立たない",
+   "source": "ACEP Sonoguide https://acep.org/sonoguide/basic/msk ／ Zhang 2024 https://pmc.ncbi.nlm.nih.gov/articles/PMC11358554"
+  },
+  {
+   "where": "D4.82・旧12-10・旧12-22",
+   "before": "角度補正はheel-toe。ゲルを足して補正",
+   "after": "長軸像はロッキング（ヒールトー）、短軸像はチルト",
+   "why": "操作の名前と向きをそろえた",
+   "source": "第22章 D4.254 ／ 垂直に当てる：ACEP Sonoguide https://acep.org/sonoguide/basic/msk"
+  },
+  {
+   "where": "D4.82・旧12-27",
+   "before": "石灰化は高エコー＋後方陰影。特に高齢者に多い",
+   "after": "30〜60歳に多い。吸収される時期は影が弱い、またはない",
+   "why": "年齢の誤り。影がなくても石灰は否定できない",
+   "source": "Radiopaedia https://radiopaedia.org/articles/calcific-tendinitis?lang=us ／ Ricci 2022 https://pmc.ncbi.nlm.nih.gov/articles/PMC9776939"
+  },
+  {
+   "where": "D4.83・旧12-12",
+   "before": "神経は傾けても変化しない",
+   "after": "神経にも異方性はあるが腱より弱い。上下にたどって確かめる",
+   "why": "言い切りの誤り",
+   "source": "Wu 2020 https://pmc.ncbi.nlm.nih.gov/articles/PMC7555047 ／ 腱より弱い：第22章 D4.254"
+  },
+  {
+   "where": "D4.83・旧12-15",
+   "before": "神経内に入ると高抵抗感と激痛が生じる",
+   "after": "痛み・しびれ・抵抗があれば画像で外に見えても止める。痛みがなくても安全とは言い切れない",
+   "why": "超音波を使っても意図しない神経内注入が最大17%と報告",
+   "source": "Paśnicki 2024 https://pmc.ncbi.nlm.nih.gov/articles/PMC11011500"
+  },
+  {
+   "where": "D4.84・補足",
+   "before": "部分的な虚脱は、DVTとして確定的でない",
+   "after": "途中までしかつぶれない静脈は正常ではなく、血栓を疑う",
+   "why": "見落としにつながる表現",
+   "source": "ACEP Sonoguide DVT https://www.acep.org/sonoguide/basic/dvt （第5章で確認）"
+  },
+  {
+   "where": "D4.84",
+   "before": "圧迫は軽く行い、虚脱の有無のみ確認",
+   "after": "まっすぐ、動脈が少しへこむまで押す。必要以上に強く押さず、血栓が見えたらくり返さない",
+   "why": "弱い圧迫は偽陽性になる。第5章とそろえた",
+   "source": "ACEP Sonoguide DVT https://www.acep.org/sonoguide/basic/dvt （第5章で確認） ／ 圧迫中の肺塞栓：Ann Emerg Med 2026;87:374-376（第5章）"
+  },
+  {
+   "where": "D4.84",
+   "before": "リンパ管は圧迫でより容易に虚脱する",
+   "after": "削除",
+   "why": "根拠を確認できず、初学者に不要",
+   "source": "なし（根拠未確認のため削除）"
+  }
+ ],
+ "flagged": [
+  {
+   "where": "D4.77 間違えやすい点",
+   "why": "心臓の表面の脂肪の明るさが資料で分かれる",
+   "source": "Bronshteyn 2024 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11049036/ ／ MSDマニュアル https://www.msdmanuals.com/en-sg/professional/critical-care-medicine/how-to-do-other-emergency-medicine-procedures/how-to-do-e-fast-examination"
+  }
+ ],
+ "quiz_changed": [
+  {
+   "old": "12-01",
+   "new": "12-28",
+   "why": "暗記。12-13と重複"
+  },
+  {
+   "old": "12-02",
+   "new": "12-36",
+   "why": "現象名の暗記から理由へ"
+  },
+  {
+   "old": "12-03",
+   "new": "12-38",
+   "why": "パターン名の暗記から見分けへ"
+  },
+  {
+   "old": "12-04",
+   "new": "12-46",
+   "why": "パターン名の暗記から見分けへ"
+  },
+  {
+   "old": "12-05",
+   "new": "12-49",
+   "why": "定義の暗記から、部分的な虚脱の解釈へ"
+  },
+  {
+   "old": "12-06",
+   "new": "12-40",
+   "why": "暗記から関節液との見分けへ"
+  },
+  {
+   "old": "12-07",
+   "new": "",
+   "why": "暗記。12-10と重複。削除"
+  },
+  {
+   "old": "12-08",
+   "new": "12-34",
+   "why": "暗記から、敷石像の解釈へ"
+  },
+  {
+   "old": "12-09",
+   "new": "",
+   "why": "パターン名の暗記。削除"
+  },
+  {
+   "old": "12-10",
+   "new": "12-44",
+   "why": "定義の暗記から、所見の解釈へ"
+  },
+  {
+   "old": "12-11",
+   "new": "12-48",
+   "why": "正解だけ具体的。言えることの範囲を問う形へ"
+  },
+  {
+   "old": "12-12",
+   "new": "12-46",
+   "why": "12-04と合わせた"
+  },
+  {
+   "old": "12-13",
+   "new": "12-28",
+   "why": "不正解が明らか。場面のある問題へ"
+  },
+  {
+   "old": "12-14",
+   "new": "",
+   "why": "本文の暗記で、正解だけ長い。削除"
+  },
+  {
+   "old": "12-15",
+   "new": "12-47",
+   "why": "正解だけ長い。画像と症状が食い違うときの行動へ"
+  },
+  {
+   "old": "12-16",
+   "new": "",
+   "why": "原理の暗記。削除"
+  },
+  {
+   "old": "12-17",
+   "new": "12-37",
+   "why": "暗記から、段差がないときの行動へ"
+  },
+  {
+   "old": "12-18",
+   "new": "12-35",
+   "why": "暗記から、切る前の安全確認へ"
+  },
+  {
+   "old": "12-19",
+   "new": "12-42",
+   "why": "不正解が明らか。印をつける時期へ"
+  },
+  {
+   "old": "12-20",
+   "new": "12-30",
+   "why": "正解だけ長い。設定の直し方へ"
+  },
+  {
+   "old": "12-21",
+   "new": "12-31",
+   "why": "後方エコー増強を根拠にした正解が不正確"
+  },
+  {
+   "old": "12-22",
+   "new": "12-43",
+   "why": "正解だけ長い。操作名を正した"
+  },
+  {
+   "old": "12-23",
+   "new": "",
+   "why": "正常の厚さが示されず条件不足。削除"
+  },
+  {
+   "old": "12-24",
+   "new": "12-29",
+   "why": "根拠のない解説。脂肪との見分けへ"
+  },
+  {
+   "old": "12-25",
+   "new": "",
+   "why": "構造の暗記で12-04と重複。削除"
+  },
+  {
+   "old": "12-26",
+   "new": "12-41",
+   "why": "正解だけ長い。具体的な所見の解釈へ"
+  },
+  {
+   "old": "12-27",
+   "new": "12-45",
+   "why": "年齢の誤り。影が弱い石灰の問題へ"
+  },
+  {
+   "old": "",
+   "new": "12-32",
+   "why": "新規。心窩部像だけで決めない"
+  },
+  {
+   "old": "",
+   "new": "12-33",
+   "why": "新規。正常な皮下脂肪の見え方"
+  },
+  {
+   "old": "",
+   "new": "12-39",
+   "why": "新規。血腫と決めつけない"
+  }
+ ],
+ "last_ids": {
+  "quiz": "12-49",
+  "D4.76": "D4.76-11",
+  "D4.77": "D4.77-11",
+  "D4.78": "D4.78-11",
+  "D4.79": "D4.79-11",
+  "D4.80": "D4.80-12",
+  "D4.81": "D4.81-12",
+  "D4.82": "D4.82-11",
+  "D4.83": "D4.83-12",
+  "D4.84": "D4.84-11"
+ },
+ "not_checked": [
+  "脂肪肝の超音波所見は、日本超音波医学会の基準を検索したが本文を読めていない（元の内容を残した）",
+  "PMC5061638（組織の正常像）と、小児の肘骨折のまとめ（PubMed 31080032）は読めていない",
+  "SRUのDVTの合意文書（2018）は読めていない。圧迫の基準は第5章で確認したACEPによる",
+  "ACEP・CCJM・PMC7555047・PMC9776939・PMC11358554は、一部しか読めていないものがある",
+  "血腫の明るさの時間変化、血腫と腫瘍の見分け、絞扼部の手前での神経の腫大、血圧低下時の動脈の虚脱は、一般的な知識またはほかの章による"
+ ]
+}
