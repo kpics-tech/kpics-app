@@ -1,0 +1,229 @@
+{
+ "date": "2026-12-29",
+ "fixed": [
+  {
+   "where": "D4.24b・旧05-17",
+   "before": "過度な圧迫は動脈を潰し誤判定する（文の意味が通らない）",
+   "after": "まっすぐ、動脈が少しへこむまで押す。静脈の前後の壁がつけば、その場所に血栓はない。弱い・斜めの圧迫は偽陽性になる",
+   "why": "力の目安と、間違いの起こり方を正した",
+   "source": "ACEP Sonoguide DVT https://www.acep.org/sonoguide/basic/dvt"
+  },
+  {
+   "where": "D4.24b・旧notes",
+   "before": "血栓が離れるのは理論上のリスク",
+   "after": "圧迫中に流れた例が、まれに報告されている",
+   "why": "実際の症例報告がある（まとめでは8例とされる）",
+   "source": "Ann Emerg Med 2026;87:374-376の紹介記事 https://journalfeed.org/article-a-day/2026/watching-a-pe-happen-during-pocus/"
+  },
+  {
+   "where": "D4.24b・旧05-07",
+   "before": "チルトは断面の「深さ方向」の角度を変える",
+   "after": "チルトは面と直角に傾け断面が変わる。ロッキングは面に沿い断面は変わらない",
+   "why": "説明が分かりにくく不正確。第22・23章ともそろえた",
+   "source": "POCUS101 https://www.pocus101.com/ultrasound-machine-basics-knobology-probes-and-modes/"
+  },
+  {
+   "where": "D4.24b",
+   "before": "穿刺でチルトとロッキングの混同が特に危険",
+   "after": "刺す前に端に触れて左右を確かめ、逆なら180°回す",
+   "why": "左右の逆転は、マーカーの向きの問題",
+   "source": "AMBOSS https://library.amboss.com/us/knowledge/Point-of-care_ultrasound"
+  },
+  {
+   "where": "D4.25",
+   "before": "点検は先端・ケーブル・コネクタ・発熱の4つ",
+   "after": "画像の異常（縦の黒い帯、暗い）と、落としたあとの点検を加えた",
+   "why": "外から見えない故障がある",
+   "source": "ポータサウンド添付文書 https://www.pmda.go.jp/PmdaSearch/kikiDetail/ResultDataSetPDF/160070_302AIBZX00008000_A_01_12 ／ Radiopaedia https://images.radiopaedia.org/articles/ultrasound-probe-defect?lang=us"
+  },
+  {
+   "where": "D4.25・旧05-12",
+   "before": "通常の使用では熱くならない",
+   "after": "いつもより熱ければ使わない。体に当てたときの上限は43℃とされる",
+   "why": "使用中に表面温度は上がりうるため、規格に上限がある",
+   "source": "Ultrasound Safety 2015（講義資料。規格の原文は未確認） https://kth.se/social/files/55599f8af276547dc1a737b5/Ultrasound%20safety%202015.pdf"
+  },
+  {
+   "where": "D4.25・旧05-14",
+   "before": "漏れ電流は心室細動のリスク",
+   "after": "漏れ電流が患者に流れるおそれ、とだけ書いた",
+   "why": "心室細動の程度は今回確かめていない。レンズが壊れると漏れ電流が増えることは確認",
+   "source": "Ultrasound Safety 2015（講義資料。規格の原文は未確認） https://kth.se/social/files/55599f8af276547dc1a737b5/Ultrasound%20safety%202015.pdf ／ GE HealthCare https://www.gehealthcare.ca/en-CA/products/ultrasound/ultrasound-transducers"
+  },
+  {
+   "where": "D4.26",
+   "before": "損傷皮膚・粘膜は中〜高水準消毒",
+   "after": "高水準消毒",
+   "why": "解説とクイズで食い違っていた。指針は高水準",
+   "source": "AIUM 2025 https://www.aium.org/resources/official-statements/view/guidelines-for-cleaning-and-preparing-external--and-internal-use-ultrasound-transducers-and-equipment-between-patients-as-well-as-safe-handling-and-use-of-ultrasound-coupling-gel ／ ASUM/ACIPC 2017 https://pmc.ncbi.nlm.nih.gov/articles/PMC8409821"
+  },
+  {
+   "where": "D4.26",
+   "before": "洗浄してから消毒、のみ",
+   "after": "カバーを外す、洗浄、水気を取る、消毒、すすいで乾かす、の順",
+   "why": "手順が足りなかった",
+   "source": "AIUM 2025 https://www.aium.org/resources/official-statements/view/guidelines-for-cleaning-and-preparing-external--and-internal-use-ultrasound-transducers-and-equipment-between-patients-as-well-as-safe-handling-and-use-of-ultrasound-coupling-gel ／ 薬の残り：SonoSite https://sonosite.com/support/userdocs/ICT_Transducer_Care_JPN_P22052-01A_e.pdf"
+  },
+  {
+   "where": "旧05-08",
+   "before": "高水準消毒の例に次亜塩素酸製剤",
+   "after": "薬の名前の一覧を削除",
+   "why": "使える薬はプローブごとに違い、説明書で確かめるほうが安全。次亜塩素酸の位置づけは未確認",
+   "source": "AIUM 2025 https://www.aium.org/resources/official-statements/view/guidelines-for-cleaning-and-preparing-external--and-internal-use-ultrasound-transducers-and-equipment-between-patients-as-well-as-safe-handling-and-use-of-ultrasound-coupling-gel"
+  },
+  {
+   "where": "旧05-13",
+   "before": "同じ患者で心臓から腹部へ移るときも低水準消毒が必要",
+   "after": "問題を削除",
+   "why": "指針が求めるのは患者ごとの消毒で、根拠が見つからない",
+   "source": "AIUM 2025 https://www.aium.org/resources/official-statements/view/guidelines-for-cleaning-and-preparing-external--and-internal-use-ultrasound-transducers-and-equipment-between-patients-as-well-as-safe-handling-and-use-of-ultrasound-coupling-gel"
+  },
+  {
+   "where": "旧05-15",
+   "before": "カバーの破損率は約1〜2%",
+   "after": "数字を削除。見えない小さな穴があることもある",
+   "why": "読めた資料に数字がない",
+   "source": "ASUM/ACIPC 2017 https://pmc.ncbi.nlm.nih.gov/articles/PMC8409821"
+  },
+  {
+   "where": "D4.26・旧05-18",
+   "before": "新型コロナはプローブ表面で最大3日間生存",
+   "after": "削除",
+   "why": "根拠を確かめておらず、毎回の消毒という結論は変わらない",
+   "source": "なし（根拠未確認のため削除）"
+  },
+  {
+   "where": "D4.27・旧05-05",
+   "before": "ケーブルの車輪踏みは故障原因の最多。1本数十万〜数百万円",
+   "after": "「最多」と価格を削除し、踏まないという注意は残した",
+   "why": "頻度の根拠が見つからない",
+   "source": "GE HealthCare https://www.gehealthcare.ca/en-CA/products/ultrasound/ultrasound-transducers"
+  },
+  {
+   "where": "D4.27",
+   "before": "高水準消毒後はカバーをかけて保管",
+   "after": "専用の棚が第一。なければ清潔な使い捨てカバー。乾かしてからしまう",
+   "why": "指針の順番に合わせた",
+   "source": "ASUM/ACIPC 2017 https://pmc.ncbi.nlm.nih.gov/articles/PMC8409821"
+  },
+  {
+   "where": "D4.27",
+   "before": "ゲル容器を開けたまま放置しない",
+   "after": "ふたを閉め、使い切ったら捨て、つぎ足さない",
+   "why": "具体的にした",
+   "source": "AIUM 2025 https://www.aium.org/resources/official-statements/view/guidelines-for-cleaning-and-preparing-external--and-internal-use-ultrasound-transducers-and-equipment-between-patients-as-well-as-safe-handling-and-use-of-ultrasound-coupling-gel"
+  }
+ ],
+ "flagged": [
+  {
+   "where": "D4.26 臨床での使い方",
+   "why": "傷のない皮膚から針を刺す手技のあとの消毒レベルと、カバーが破れたときの扱いが資料で分かれる",
+   "source": "AIUM 2025 https://www.aium.org/resources/official-statements/view/guidelines-for-cleaning-and-preparing-external--and-internal-use-ultrasound-transducers-and-equipment-between-patients-as-well-as-safe-handling-and-use-of-ultrasound-coupling-gel ／ ASUM/ACIPC 2017 https://pmc.ncbi.nlm.nih.gov/articles/PMC8409821"
+  }
+ ],
+ "quiz_changed": [
+  {
+   "old": "05-01",
+   "new": "05-19",
+   "why": "名前当てから、目的に合う操作を選ぶ問題へ"
+  },
+  {
+   "old": "05-07",
+   "new": "05-20",
+   "why": "正解だけ長い。断面を保つ操作を選ぶ問題へ"
+  },
+  {
+   "old": "05-02",
+   "new": "05-21",
+   "why": "操作名を問うだけ。結果の読み方へ"
+  },
+  {
+   "old": "05-17",
+   "new": "05-22",
+   "why": "条件があいまい。偽陽性への対応へ"
+  },
+  {
+   "old": "05-10",
+   "new": "05-23",
+   "why": "正解だけ長い。左右が逆のときの対応へ"
+  },
+  {
+   "old": "05-03",
+   "new": "05-24",
+   "why": "05-14と重複。見つけたときの行動へ"
+  },
+  {
+   "old": "05-14",
+   "new": "05-25",
+   "why": "05-03と重複。落としたあとの故障へ"
+  },
+  {
+   "old": "05-12",
+   "new": "05-26",
+   "why": "正解だけ長い。行動を問う形へ"
+  },
+  {
+   "old": "05-04",
+   "new": "05-27",
+   "why": "用語の暗記から、処理の選択へ"
+  },
+  {
+   "old": "05-08",
+   "new": "05-28",
+   "why": "正解の長さをそろえ、カバーの誤解を問う"
+  },
+  {
+   "old": "05-09",
+   "new": "05-29",
+   "why": "理由の暗記から、誤った手順の問題点へ"
+  },
+  {
+   "old": "05-15",
+   "new": "05-30",
+   "why": "資料で分かれる内容。傷に触れた場合へ"
+  },
+  {
+   "old": "05-16",
+   "new": "05-31",
+   "why": "正解だけ長い。防ぐ方法へ"
+  },
+  {
+   "old": "05-11",
+   "new": "05-32",
+   "why": "不正解の選択肢に迷う余地があった。棚がない場合へ"
+  },
+  {
+   "old": "05-05",
+   "new": "05-33",
+   "why": "不正解が明らかにおかしい。移動前の扱いへ"
+  },
+  {
+   "old": "05-06",
+   "new": "",
+   "why": "「誤っているのはどれか」の細かい知識。削除"
+  },
+  {
+   "old": "05-13",
+   "new": "",
+   "why": "根拠のない正解。削除"
+  },
+  {
+   "old": "05-18",
+   "new": "",
+   "why": "正解だけ長く、05-04と重複。削除"
+  }
+ ],
+ "last_ids": {
+  "quiz": "05-33",
+  "D4.24b": "D4.24b-11",
+  "D4.25": "D4.25-12",
+  "D4.26": "D4.26-12",
+  "D4.27": "D4.27-11"
+ },
+ "not_checked": [
+  "国内学会のプローブ消毒の指針は、検索したが該当する文を読めていない",
+  "ACEPの穿刺用プローブ消毒の声明（サインインが必要）と、PMC11671742は読めていない",
+  "43℃の上限は講義資料での確認で、IEC 60601-2-37の原文は未確認",
+  "操作の定義を整理した論文（J Ultrasound Med 2016;35:183-8）は要旨のみ"
+ ]
+}
