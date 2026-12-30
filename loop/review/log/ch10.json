@@ -1,0 +1,331 @@
+{
+ "date": "2026-12-30",
+ "fixed": [
+  {
+   "where": "lead",
+   "before": "ゲイン・深度・フォーカス・TGCの基本から応用まで",
+   "after": "アーチファクトを見分け、診断に生かす",
+   "why": "別の章（画像最適化）の説明が入っていた",
+   "source": "章の内容"
+  },
+  {
+   "where": "D4.58",
+   "before": "Eラインは胸水内で見られる",
+   "after": "皮下気腫から出て、胸膜ラインを隠す。呼吸で動かない",
+   "why": "はっきりした誤り",
+   "source": "https://www.acep.org/sonoguide/basic/lung ／ https://pmc.ncbi.nlm.nih.gov/articles/PMC7293437"
+  },
+  {
+   "where": "D4.58",
+   "before": "肺の中に水分が増えたサイン",
+   "after": "間質の変化のしるし。肺線維症でも出る",
+   "why": "水だけの所見ではない",
+   "source": "https://www.med.upenn.edu/pennultrasound/assets/user-content/documents/internationalevidence-basedrec.pdf ／ https://www.acep.org/sonoguide/basic/lung"
+  },
+  {
+   "where": "D4.58・旧10-14",
+   "before": "音の捕捉（acoustic trap）やring-downと言い切る。論文名「Ludicaら2012年」",
+   "after": "くわしいしくみは決まっていない。論文名は削除",
+   "why": "国際合意が「確実には分かっていない」とする。論文は確認できない",
+   "source": "https://www.med.upenn.edu/pennultrasound/assets/user-content/documents/internationalevidence-basedrec.pdf"
+  },
+  {
+   "where": "D4.58・旧10-02",
+   "before": "両側なら心不全や間質性肺炎。3本以上が間質症候群",
+   "after": "3本以上はその場所の陽性。左右それぞれ2か所以上でびまん性",
+   "why": "1か所の基準と、びまん性の基準が混ざっていた",
+   "source": "https://www.med.upenn.edu/pennultrasound/assets/user-content/documents/internationalevidence-basedrec.pdf ／ https://www.acep.org/sonoguide/basic/lung"
+  },
+  {
+   "where": "notes",
+   "before": "前胸部の心臓直上の2〜3本は生理的",
+   "after": "健康な人でも1〜2本は低い所などに見える",
+   "why": "3本は陽性の基準と矛盾。根拠なし",
+   "source": "https://www.acep.org/sonoguide/basic/lung"
+  },
+  {
+   "where": "D4.57",
+   "before": "slidingの消失で気胸を区別できる",
+   "after": "slidingがないだけでは決められない。lung pointで確定。緊張性気胸を疑い状態が悪ければ画像を待たない",
+   "why": "安全の条件の追加",
+   "source": "https://www.acep.org/sonoguide/basic/lung ／ 第17章"
+  },
+  {
+   "where": "D4.59",
+   "before": "腺筋腫症はコメットテールで造影なしに診断根拠となる",
+   "after": "手がかり。壁が不整、かたまりがある、はっきりしないときはMRIなど",
+   "why": "胆嚢癌の見落としを防ぐ",
+   "source": "https://link.springer.com/article/10.1007/s13244-017-0544-7"
+  },
+  {
+   "where": "D4.59",
+   "before": "ring-downは液体充填の空腔の共鳴で、腺筋腫症はring-down",
+   "after": "気泡などが響き続ける線。腺筋腫症はRASの結晶によるコメットテール",
+   "why": "資料とそろえた",
+   "source": "https://www.acep.org/sonoguide/basic/ultrasound-physics-and-technical-facts-for-the-beginner ／ https://pmc.ncbi.nlm.nih.gov/articles/PMC4851918 ／ https://link.springer.com/article/10.1007/s13244-017-0544-7"
+  },
+  {
+   "where": "D4.60",
+   "before": "5mm以下では影が出にくい",
+   "after": "5mm未満の胆石では出ないことがある。コンパウンドをオフ、周波数を上げる",
+   "why": "条件と対処を資料に合わせた",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4760551"
+  },
+  {
+   "where": "D4.60",
+   "before": "（縁の影の記載なし）",
+   "after": "縁の影を追加",
+   "why": "結石の影とまちがえやすい",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4760551 ／ https://www.acep.org/sonoguide/basic/ultrasound-physics-and-technical-facts-for-the-beginner"
+  },
+  {
+   "where": "D4.62",
+   "before": "ミラーと胸水の違いは角度で消えるか",
+   "after": "肝臓に似た模様か黒い液体か、頭側に脊椎が見えるか。コンソリデーションも加える",
+   "why": "第17・18章とそろえた。角度だけでは確実でない",
+   "source": "https://www.acep.org/sonoguide/basic/lung ／ https://pmc.ncbi.nlm.nih.gov/articles/PMC4851918 ／ 第17章"
+  },
+  {
+   "where": "D4.63",
+   "before": "空気の音響インピーダンスは組織の約3,000分の1",
+   "after": "数字を削除",
+   "why": "確認した資料に見つからない細かい数字",
+   "source": "https://www.ncbi.nlm.nih.gov/books/NBK570593/"
+  },
+  {
+   "where": "D4.64",
+   "before": "結石表面の凹凸による乱反射と言い切る",
+   "after": "表面のざらざら、小さな気泡、機械の時間のずれ。決まっていない",
+   "why": "資料で「完全には分かっていない」とされる",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3573723 ／ https://pmc.ncbi.nlm.nih.gov/articles/PMC8678643 ／ https://www.radiopaedia.org/articles/twinkle-artefacts?lang=us"
+  },
+  {
+   "where": "D4.64・旧10-17・10-22",
+   "before": "陽性は結石の強い根拠",
+   "after": "感度56%、特異度74%（9人、32結石）。石灰化などでも出る。確定ではない",
+   "why": "偽陽性の記載がなかった。第19章とそろえた",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3573723 ／ https://pmc.ncbi.nlm.nih.gov/articles/PMC8678643 ／ https://pmc.ncbi.nlm.nih.gov/articles/PMC6089602"
+  },
+  {
+   "where": "D4.64",
+   "before": "眼球内金属異物の特定に有用",
+   "after": "削除",
+   "why": "根拠を確認できず、眼へのドプラは出力の注意が要る",
+   "source": "第13章"
+  },
+  {
+   "where": "旧10-17",
+   "before": "CT尿路造影（NCCT）で確認",
+   "after": "単純CT（造影剤を使わないCT）",
+   "why": "造影と単純の取り違え",
+   "source": "用語の定義（NCCT＝non-contrast CT）"
+  },
+  {
+   "where": "旧10-05",
+   "before": "パワードプラではtwinkleは典型的にならない",
+   "after": "問題を削除",
+   "why": "根拠を確認できず、正解が2つになりうる",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3573723（引用文献の題に「Color and power Doppler twinkling」）"
+  },
+  {
+   "where": "旧10-06",
+   "before": "屈折による虚像はスピードアーチファクト",
+   "after": "屈折は縁の影や二重像。音の速さの違いは深さのずれ",
+   "why": "2つの現象の取り違え",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4851918 ／ https://www.acep.org/sonoguide/basic/ultrasound-physics-and-technical-facts-for-the-beginner"
+  },
+  {
+   "where": "旧10-21",
+   "before": "COVID-19の進行でAラインからBラインへ",
+   "after": "問題を削除",
+   "why": "病名の暗記で、本文だけでは解けない",
+   "source": "内容の整理"
+  },
+  {
+   "where": "旧10-24",
+   "before": "slidingとBラインの消失だけから胸水またはコンソリデーション",
+   "after": "問題を差し替え（10-40）",
+   "why": "所見が足りず、気胸なども否定できない",
+   "source": "第17章"
+  }
+ ],
+ "flagged": [],
+ "quiz_changed": [
+  {
+   "old": "10-01",
+   "new": "10-26",
+   "why": "定義の暗記から、間隔の計算へ"
+  },
+  {
+   "old": "10-02",
+   "new": "10-30",
+   "why": "数字の暗記から、結果の読み方へ"
+  },
+  {
+   "old": "10-03",
+   "new": "10-33",
+   "why": "易しすぎる。小さい石での判断へ"
+  },
+  {
+   "old": "10-04",
+   "new": "10-37",
+   "why": "定義の暗記。固形の腫瘍との見分けへ"
+  },
+  {
+   "old": "10-05",
+   "new": "10-43",
+   "why": "正解が2つになりうる"
+  },
+  {
+   "old": "10-06",
+   "new": "10-39",
+   "why": "原理の暗記から、像の見分けへ"
+  },
+  {
+   "old": "10-07",
+   "new": "10-42",
+   "why": "目的の暗記から、画面での気づきへ"
+  },
+  {
+   "old": "10-08",
+   "new": "（なし：17章と重複）",
+   "why": "第17章17-36と同じ"
+  },
+  {
+   "old": "10-09",
+   "new": "10-31",
+   "why": "病名の暗記から、像の読み方へ"
+  },
+  {
+   "old": "10-10",
+   "new": "10-35",
+   "why": "用語の比較から、像の見分けへ"
+  },
+  {
+   "old": "10-11",
+   "new": "10-39",
+   "why": "部位の暗記"
+  },
+  {
+   "old": "10-12",
+   "new": "10-27",
+   "why": "所見の暗記から、次の行動へ"
+  },
+  {
+   "old": "10-13",
+   "new": "10-46",
+   "why": "正解だけ長い。例とのつながりへ"
+  },
+  {
+   "old": "10-14",
+   "new": "（なし：しくみが未確定）",
+   "why": "しくみは決まっていない"
+  },
+  {
+   "old": "10-15",
+   "new": "10-37",
+   "why": "正解だけ長い。症例へ"
+  },
+  {
+   "old": "10-16",
+   "new": "（なし：第17章17-30と重複）",
+   "why": "同じことを聞いている"
+  },
+  {
+   "old": "10-17",
+   "new": "10-43・10-44",
+   "why": "用語の誤り。陽性と陰性の2問へ"
+  },
+  {
+   "old": "10-18",
+   "new": "10-28",
+   "why": "組合せの暗記。片肺換気の症例へ"
+  },
+  {
+   "old": "10-19",
+   "new": "10-39・10-40",
+   "why": "易しすぎる不正解"
+  },
+  {
+   "old": "10-20",
+   "new": "（なし：本文に移した）",
+   "why": "「すべて」型で正解だけ長い"
+  },
+  {
+   "old": "10-21",
+   "new": "（なし：削除）",
+   "why": "本文で解けない"
+  },
+  {
+   "old": "10-22",
+   "new": "10-44",
+   "why": "陰性の考え方を症例へ"
+  },
+  {
+   "old": "10-23",
+   "new": "（なし：用語の暗記）",
+   "why": "正解だけ長い"
+  },
+  {
+   "old": "10-24",
+   "new": "10-40",
+   "why": "条件が足りない"
+  },
+  {
+   "old": "10-25",
+   "new": "10-38",
+   "why": "正解だけ長い。画面の調整へ"
+  },
+  {
+   "old": "（新規）",
+   "new": "10-29",
+   "why": "皮下気腫のEライン。元の誤りに対応"
+  },
+  {
+   "old": "（新規）",
+   "new": "10-32",
+   "why": "コメットテールで安心しない"
+  },
+  {
+   "old": "（新規）",
+   "new": "10-34",
+   "why": "縁の影と結石の見分け"
+  },
+  {
+   "old": "（新規）",
+   "new": "10-36",
+   "why": "影の中の扱い"
+  },
+  {
+   "old": "（新規）",
+   "new": "10-41",
+   "why": "ガスで見えないときの記録"
+  },
+  {
+   "old": "（新規）",
+   "new": "10-45",
+   "why": "サイドローブと胆泥の見分け"
+  }
+ ],
+ "last_ids": {
+  "quiz": "10-46",
+  "D4.57": "D4.57-11",
+  "D4.58": "D4.58-11",
+  "D4.59": "D4.59-11",
+  "D4.60": "D4.60-11",
+  "D4.61": "D4.61-10",
+  "D4.62": "D4.62-11",
+  "D4.63": "D4.63-11",
+  "D4.64": "D4.64-11",
+  "D4.65": "D4.65-11"
+ },
+ "not_checked": [
+  "きれいな影と汚い影で結石とガスを確実に分けられるかは、確認した資料に記載がなく、目安とした",
+  "フォーカスを胸膜ラインや結石に合わせること、ゲインの上げすぎで影が隠れることは、元の内容を残した（今回の資料に記載なし）",
+  "充実性腫瘍での後方エコー増強は第22章による。今回の資料には記載なし",
+  "空間コンパウンドをオフにしてBラインを数えることは第17章による",
+  "リングダウンの線が長く続くことは一般的な知識。PMC7555047は、離れるにつれて弱まるとしている",
+  "twinkleとPRFの関係は資料で向きが分かれるため、変わるとだけ書いた",
+  "PMC4851918・PMC7555047・ACEPの肺・国際合意2012は、後半を要約でしか読めていない"
+ ]
+}
