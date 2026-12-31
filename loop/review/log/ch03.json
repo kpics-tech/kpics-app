@@ -1,0 +1,256 @@
+{
+ "date": "2027-01-01",
+ "fixed": [
+  {
+   "where": "D4.20-5、旧03-20",
+   "before": "断線は全信号の消失や広範な不良、素子の破損は局所的な縦縞",
+   "after": "一部の線だけが切れれば一部だけ暗くなり、画像だけでは区別できないことがある",
+   "why": "素子、ケーブル、はがれのどれでも、壊れた所の下が暗くなる",
+   "source": "Lorentsson 2018 https://pmc.ncbi.nlm.nih.gov/articles/PMC5849819"
+  },
+  {
+   "where": "D4.20-6、旧03-18",
+   "before": "ケーブルの故障の最多原因は車輪で踏むこと",
+   "after": "「最多」を削除し、床に垂らさない注意として残した",
+   "why": "最多とする根拠が見つからない。第5章とそろえた",
+   "source": "EFSUMB「Ultrasound probe quality assurance」 https://efsumb.org/wp-content/uploads/2023/07/ECB2nd_-TechnicalQualityUSProbes_FULL.pdf"
+  },
+  {
+   "where": "D4.19-4・5、旧03-14・15",
+   "before": "心臓は画面の右に印を置く",
+   "after": "右に出る装置が多いが、左のまま見る施設もある",
+   "why": "施設と領域で決まりが違う",
+   "source": "Merck Manual https://www.merckmanuals.com/professional/critical-care-medicine/how-to-do-other-emergency-medicine-procedures/how-to-do-ultrasound ／ StatPearls NBK470584 https://www.ncbi.nlm.nih.gov/books/NBK470584/"
+  },
+  {
+   "where": "D4.18-2・5",
+   "before": "MUTは次世代型で、研究・実用化段階",
+   "after": "CMUTは圧電素子を使わず、膜を静電気の力で震わせる。製品がある",
+   "why": "すでに臨床で使われている製品がある。圧電の素子の一種のように読めた",
+   "source": "Sewify 2025 https://pmc.ncbi.nlm.nih.gov/articles/PMC11991037 ／ Lee 2017 https://pmc.ncbi.nlm.nih.gov/articles/PMC6208471/"
+  },
+  {
+   "where": "D4.18-3",
+   "before": "素子の幅0.1〜1mm、約100〜200個",
+   "after": "数十〜数百個。幅の数字は削除",
+   "why": "資料の範囲に合わせた",
+   "source": "Lee 2017 https://pmc.ncbi.nlm.nih.gov/articles/PMC6208471/"
+  },
+  {
+   "where": "D4.18-4、旧03-12",
+   "before": "素子の破損は縦縞として現れる",
+   "after": "リニアとコンベックスでは縦の暗い帯が出ることがある。セクタでは帯になりにくい",
+   "why": "セクタは、ほぼすべての素子が1本の線に加わる",
+   "source": "McLeod 2016 https://pmc.ncbi.nlm.nih.gov/articles/PMC5098705 ／ Lorentsson 2018 https://pmc.ncbi.nlm.nih.gov/articles/PMC5849819"
+  },
+  {
+   "where": "D4.18",
+   "before": "（記載なし）",
+   "after": "空中での確認のしかたと、約4割に異常があった調査",
+   "why": "故障を見つける方法を加えた",
+   "source": "EFSUMB「Ultrasound probe quality assurance」 https://efsumb.org/wp-content/uploads/2023/07/ECB2nd_-TechnicalQualityUSProbes_FULL.pdf"
+  },
+  {
+   "where": "D4.20-6",
+   "before": "外装に損傷があれば使用停止",
+   "after": "中の線が見えるときは、試しに動かすこともしない",
+   "why": "感電のおそれがある",
+   "source": "EFSUMB「Ultrasound probe quality assurance」 https://efsumb.org/wp-content/uploads/2023/07/ECB2nd_-TechnicalQualityUSProbes_FULL.pdf ／ MXR Imaging 取り扱いガイド https://mxrimaging.com/wp-content/uploads/standard-transducer-care-safety-guide.pdf"
+  },
+  {
+   "where": "補足、旧03-05",
+   "before": "体表のプローブは低〜中水準消毒、半侵襲的",
+   "after": "傷のない皮膚は低水準、粘膜に触れるものは高水準",
+   "why": "第5章とそろえた",
+   "source": "第5章 D4.26"
+  },
+  {
+   "where": "D4.17-3",
+   "before": "（レンズとフォーカスの区別がない）",
+   "after": "レンズは厚みの方向、画面のフォーカスは左右の方向",
+   "why": "混同しやすい",
+   "source": "Willson（Royal Brompton）講義資料 https://rbht.nhs.uk/sites/nhs/files/2018-11/Willson%3B%20%20Ultrasound%20Physics%20-%201.pdf ／ Liebgott 2012 https://indico.cern.ch/event/326788/contributions/1712881/attachments/634648/873558/Liebgott-Ultrasound_Transducers_2012.pdf"
+  },
+  {
+   "where": "D4.18-3",
+   "before": "バッキング材でパルス幅を短縮",
+   "after": "同じ内容を、ないとどうなるかの表にした",
+   "why": "比べやすくした",
+   "source": "Willson（Royal Brompton）講義資料 https://rbht.nhs.uk/sites/nhs/files/2018-11/Willson%3B%20%20Ultrasound%20Physics%20-%201.pdf"
+  },
+  {
+   "where": "D4.18-3・補足",
+   "before": "共振周波数 fz＝c÷2L",
+   "after": "式はそのまま。cは素子の中の音速、と式のすぐ後に移した",
+   "why": "補足から本文へ移した",
+   "source": "Stanford Rad225 https://web.stanford.edu/class/rad225/subdir/Class5.pdf"
+  },
+  {
+   "where": "D4.18-2・5、旧03-08",
+   "before": "PVDFが主流、広帯域に優れる",
+   "after": "削除",
+   "why": "資料で確かめられず、学習の要点でもない",
+   "source": "なし（削除のみ）"
+  },
+  {
+   "where": "D4.20-3・補足、旧03-19",
+   "before": "漏れ電流の3分類、JIS T 0601-1、BF型・CF型",
+   "after": "漏れ電流の意味だけを残した",
+   "why": "学年に対して細かすぎる",
+   "source": "なし（整理のみ）"
+  }
+ ],
+ "flagged": [],
+ "quiz_changed": [
+  {
+   "old": "03-01",
+   "new": "",
+   "why": "明らかにおかしい選択肢が多く、役目の暗記だけ"
+  },
+  {
+   "old": "03-02",
+   "new": "03-25",
+   "why": "順番の暗記だけ"
+  },
+  {
+   "old": "03-03",
+   "new": "",
+   "why": "第9章などと重なる"
+  },
+  {
+   "old": "03-04",
+   "new": "",
+   "why": "プローブ選びは第4章で扱う"
+  },
+  {
+   "old": "03-05",
+   "new": "",
+   "why": "消毒は第5章で扱う"
+  },
+  {
+   "old": "03-06",
+   "new": "",
+   "why": "正解だけ長く、重大な選択肢が明らか"
+  },
+  {
+   "old": "03-07",
+   "new": "03-27",
+   "why": "用語の暗記だけ"
+  },
+  {
+   "old": "03-08",
+   "new": "",
+   "why": "材料名の暗記だけ"
+  },
+  {
+   "old": "03-09",
+   "new": "03-28",
+   "why": "式の暗記から、厚みと周波数の関係を考える問題へ"
+  },
+  {
+   "old": "03-10",
+   "new": "03-29",
+   "why": "役目の暗記から、画像への影響を問う問題へ"
+  },
+  {
+   "old": "03-11",
+   "new": "03-26",
+   "why": "操作と結びつけて問う問題へ"
+  },
+  {
+   "old": "03-12",
+   "new": "03-31",
+   "why": "見分け方を問う問題へ"
+  },
+  {
+   "old": "03-13",
+   "new": "",
+   "why": "定義の暗記だけ"
+  },
+  {
+   "old": "03-14",
+   "new": "03-36",
+   "why": "向きを自分で考える問題へ"
+  },
+  {
+   "old": "03-15",
+   "new": "03-38",
+   "why": "理由が「慣例」だけで力がつかない"
+  },
+  {
+   "old": "03-16",
+   "new": "03-39",
+   "why": "正解が明らか。具体的な行動を問う問題へ"
+  },
+  {
+   "old": "03-17",
+   "new": "",
+   "why": "定義の暗記だけ"
+  },
+  {
+   "old": "03-18",
+   "new": "",
+   "why": "最多とする根拠がない"
+  },
+  {
+   "old": "03-19",
+   "new": "",
+   "why": "規格の用語の暗記だけ"
+  },
+  {
+   "old": "03-20",
+   "new": "03-33",
+   "why": "正解の内容が誤り"
+  },
+  {
+   "old": "03-21",
+   "new": "03-34",
+   "why": "誤りの選択肢が明らか。試しに動かす誤解を加えた"
+  },
+  {
+   "old": "03-22",
+   "new": "03-30",
+   "why": "正解だけ長い。ゼリーとの違いを問う問題へ"
+  },
+  {
+   "old": "03-23",
+   "new": "03-37",
+   "why": "選択肢の頭側・足側が明らかに違う"
+  },
+  {
+   "old": "03-24",
+   "new": "",
+   "why": "画像の形は第4章で扱う"
+  },
+  {
+   "old": "",
+   "new": "03-32",
+   "why": "セクタの故障の気づきにくさ"
+  },
+  {
+   "old": "",
+   "new": "03-35",
+   "why": "見えない断線の手がかり"
+  },
+  {
+   "old": "",
+   "new": "03-40",
+   "why": "CMUTと周波数の関係"
+  }
+ ],
+ "last_ids": {
+  "D4.17": "D4.17-11",
+  "D4.18": "D4.18-12",
+  "D4.19": "D4.19-12",
+  "D4.20": "D4.20-11",
+  "quiz": "03-40"
+ },
+ "not_checked": [
+  "部品の並ぶ順（レンズ、整合層、素子、バッキング材）を1枚で示した資料は読めなかった。前後の位置は、各部品の説明と元の教材で確かめた",
+  "腹部の横断像と縦断像の向きは、海外の資料（Merck Manual）で確かめた。国内の学会の文書では確認できていない",
+  "約4割に異常があったという調査（39.8%）は、EFSUMBの資料での引用。元の論文は読んでいない",
+  "車輪でケーブルを踏むことを直接書いた資料はなかった。EFSUMBの資料は、床に垂らさないこと、ベッドやいすでつぶれることを挙げている",
+  "ケーブルを軽く曲げる確認は、EFSUMBの資料でカラードプラのノイズについて書かれたもの",
+  "検索とページ閲覧は25回（上限）"
+ ]
+}
