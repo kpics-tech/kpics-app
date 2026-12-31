@@ -1,0 +1,275 @@
+{
+ "date": "2026-12-31",
+ "fixed": [
+  {
+   "where": "D4.34-4・5、旧07-17",
+   "before": "面内法は針先確認が確実で、後壁の穿通を防げる安全性の高い手技",
+   "after": "どちらが安全かは決まっていない（要確認つき）",
+   "why": "優劣を言い切れない",
+   "source": "Cao 2023 BMC Anesthesiol 23:120 https://link.springer.com/10.1186/s12871-023-02076-2 ／ 第23章 D4.298"
+  },
+  {
+   "where": "D4.34・35 別称",
+   "before": "長軸法＝面内、短軸法＝面外",
+   "after": "標的の見え方（長軸・短軸）と、針と面の関係（面内・面外）を分けた",
+   "why": "同義とすると取り違える",
+   "source": "第23章 D4.298 ／ MSDマニュアル日本語版 超音波ガイド下内頸静脈カテーテル挿入"
+  },
+  {
+   "where": "補足 2ステップ法",
+   "before": "手前へスライドすると消え、奥へスライドすると針先が再出現",
+   "after": "針の進む方向へスライドして消えれば針先はその手前、消えなければ針の途中",
+   "why": "手順の向きがあいまいで、針の途中と見分けられない",
+   "source": "第23章 D4.298-8 ／ MSDマニュアル日本語版 超音波ガイド下内頸静脈カテーテル挿入（針先は点が消える・現れることで見分ける）"
+  },
+  {
+   "where": "D4.36-3、旧07-10",
+   "before": "減衰は対数的",
+   "after": "指数関数的",
+   "why": "第9章とそろえた",
+   "source": "第9章 D4.52"
+  },
+  {
+   "where": "補足 音速",
+   "before": "1,530m/sと1,540m/sを併記",
+   "after": "1,540m/秒に統一",
+   "why": "第10章とそろえた",
+   "source": "第10章"
+  },
+  {
+   "where": "D4.36-5",
+   "before": "関心領域は画面の2/3程度の位置",
+   "after": "画面の中央あたり",
+   "why": "第9章とそろえた",
+   "source": "第9章 D4.54"
+  },
+  {
+   "where": "D4.37-4、旧07-08",
+   "before": "内頸静脈は総頸動脈の外側",
+   "after": "ふつう外側でやや前。頭を回すと真横は約24%で、残りは斜め前か真ん前",
+   "why": "重なりの注意が抜けていた",
+   "source": "Umaña 2015 https://pmc.ncbi.nlm.nih.gov/articles/PMC4536815 ／ MSDマニュアル日本語版 超音波ガイド下内頸静脈カテーテル挿入"
+  },
+  {
+   "where": "D4.37-4、旧07-21",
+   "before": "大腿静脈は内側",
+   "after": "足のほうへ離れるほど動脈と重なりやすい、を追加",
+   "why": "誤穿刺を防ぐ",
+   "source": "Cohn 2011 CJEM（要旨と要約で確認） https://www.cambridge.org/core/journals/canadian-journal-of-emergency-medicine/article/bedside-ultrasonography-detects-significant-femoral-vessel-overlap-implications-for-central-venous-cannulation/5FF350DFF8F0FAE5C62EB035B99C030A ／ 小児 https://pubmed.ncbi.nlm.nih.gov/19519804/"
+  },
+  {
+   "where": "D4.37-6",
+   "before": "体位によって内側・外側の方向が変わる",
+   "after": "体位を変えても意味は変わらない。変わるのは当てる向き",
+   "why": "解剖の用語は体を基準にする",
+   "source": "解剖学の用語の定義による"
+  },
+  {
+   "where": "D4.38-3・4・5",
+   "before": "縦断像で頭側へ傾けるのはtilting。片端を支点に角度を変える",
+   "after": "縦断像で頭側をのぞくのはロッキング。チルトは面と直角に傾ける",
+   "why": "操作の名前と向きの誤り",
+   "source": "第22・23章（End 2021 PMC8555041）"
+  },
+  {
+   "where": "D4.38-5、旧07-19",
+   "before": "心臓では画面の右を頭側として表示することがある",
+   "after": "傍胸骨長軸像は、左が心尖部のほう、右が大動脈の根元のほう",
+   "why": "具体的な向きを書いた",
+   "source": "ACEP Sonoguide https://www.acep.org/sonoguide/basic/cardiac （心尖部が画面の左。右が大動脈側であることは位置関係による）"
+  },
+  {
+   "where": "D4.39-1・2、旧07-05",
+   "before": "矢状断＝縦断＝長軸",
+   "after": "矢状断は体に対する向き、長軸像は血管や臓器に対する向き",
+   "why": "同じではない。旧07-05は正解が2つで設定は1つ",
+   "source": "断面の定義による（NYSORA https://www.nysora.com/techniques/neuraxial-and-perineuraxial-techniques/spinal-sonography-and-applications-of-ultrasound-for-central-neuraxial-blocks/ の面の定義）"
+  },
+  {
+   "where": "D4.39-4、旧07-16",
+   "before": "傍矢状断は正中から2〜3cm外側",
+   "after": "棘突起の横1〜2cm。脊柱管を見るときは正中から2〜3cm横で内側へ少し傾ける",
+   "why": "2つの当て方が混ざっていた",
+   "source": "NYSORA https://www.nysora.com/techniques/neuraxial-and-perineuraxial-techniques/spinal-sonography-and-applications-of-ultrasound-for-central-neuraxial-blocks/"
+  },
+  {
+   "where": "D4.39-4",
+   "before": "前脛腓靭帯を矢状断で見る",
+   "after": "削除",
+   "why": "靭帯の走る向きと合わない",
+   "source": "一般的な解剖による"
+  },
+  {
+   "where": "D4.40-1",
+   "before": "TAREでの側腹部スキャン",
+   "after": "FASTの側腹部",
+   "why": "誤字",
+   "source": "文脈と第18章"
+  },
+  {
+   "where": "D4.40-4",
+   "before": "脊椎のPMSSは冠状断の用途",
+   "after": "削除",
+   "why": "PMSSは傍矢状断",
+   "source": "NYSORA https://www.nysora.com/techniques/neuraxial-and-perineuraxial-techniques/spinal-sonography-and-applications-of-ultrasound-for-central-neuraxial-blocks/"
+  },
+  {
+   "where": "D4.40-4",
+   "before": "棘突起と椎弓がcat's head signを作る",
+   "after": "棘突起の間の横断像が猫の頭のように見える",
+   "why": "棘突起の間から見た像の所見",
+   "source": "NYSORA https://www.nysora.com/techniques/neuraxial-and-perineuraxial-techniques/spinal-sonography-and-applications-of-ultrasound-for-central-neuraxial-blocks/"
+  },
+  {
+   "where": "D4.40-6",
+   "before": "短軸は横断面の別称",
+   "after": "短軸像は走る向きと直角の断面で、体の横断面と同じとは限らない",
+   "why": "混同",
+   "source": "断面の定義による"
+  },
+  {
+   "where": "補足 FASTの断面",
+   "before": "試験では冠状断と覚えて問題ない",
+   "after": "肋間に合わせて少し回すので斜めになる、と理由を書いた",
+   "why": "作る過程・試験の話を消した",
+   "source": "MSD Manual How To Do E-FAST Examination（2025年11月更新） https://www.msdmanuals.com/en-sg/professional/critical-care-medicine/how-to-do-other-emergency-medicine-procedures/how-to-do-e-fast-examination"
+  }
+ ],
+ "flagged": [
+  {
+   "where": "D4.34-10",
+   "why": "平行法と交差法のどちらが安全かは資料で分かれる。動脈の研究のまとめでは交差法に後壁の穿刺が多いが、大人では差がなかった",
+   "source": "Cao 2023 BMC Anesthesiol 23:120 https://link.springer.com/10.1186/s12871-023-02076-2 ／ SHM 2019（第23章で確認）"
+  }
+ ],
+ "quiz_changed": [
+  {
+   "old": "07-01",
+   "new": "",
+   "why": "見え方を覚えているかだけ。D4.34の表にある"
+  },
+  {
+   "old": "07-02",
+   "new": "",
+   "why": "別称の暗記"
+  },
+  {
+   "old": "07-03",
+   "new": "07-24",
+   "why": "用語の暗記から、浅い所の設定を選ぶ問題へ"
+  },
+  {
+   "old": "07-04",
+   "new": "07-28",
+   "why": "左右の暗記から、スライドの向きへ"
+  },
+  {
+   "old": "07-05",
+   "new": "07-30",
+   "why": "正解が2つあった。長軸像と矢状断の違いへ"
+  },
+  {
+   "old": "07-06",
+   "new": "07-34",
+   "why": "暗記から、マーカーが逆のときの読み方へ"
+  },
+  {
+   "old": "07-07",
+   "new": "07-24",
+   "why": "プローブ選びを場面の問題へ"
+  },
+  {
+   "old": "07-08",
+   "new": "07-26",
+   "why": "頭を回したときの重なりへ"
+  },
+  {
+   "old": "07-09",
+   "new": "07-22",
+   "why": "針の途中と針先の見分けへ"
+  },
+  {
+   "old": "07-10",
+   "new": "07-25",
+   "why": "TGCの限界を問う問題へ"
+  },
+  {
+   "old": "07-11",
+   "new": "",
+   "why": "チューブの二重線は根拠を確認できず、第21章の確認方法と重なる"
+  },
+  {
+   "old": "07-12",
+   "new": "07-29",
+   "why": "操作の名前から、縦断像での使い分けへ"
+  },
+  {
+   "old": "07-13",
+   "new": "",
+   "why": "第9章 D4.54と重なる"
+  },
+  {
+   "old": "07-14",
+   "new": "07-32",
+   "why": "画面の上下が何を指すかへ"
+  },
+  {
+   "old": "07-15",
+   "new": "07-28",
+   "why": "解剖の順番の暗記から、画面と動かす向きへ"
+  },
+  {
+   "old": "07-16",
+   "new": "",
+   "why": "数値の暗記"
+  },
+  {
+   "old": "07-17",
+   "new": "07-23",
+   "why": "安全性の優劣は決まっておらず、正解を1つに決められない"
+  },
+  {
+   "old": "07-18",
+   "new": "07-25",
+   "why": "2つ選ぶ形で、設定の正解は1つだった"
+  },
+  {
+   "old": "07-19",
+   "new": "07-35",
+   "why": "選択肢が別々の話題。長軸像の向きへ"
+  },
+  {
+   "old": "07-20",
+   "new": "07-33",
+   "why": "FASTの当て方を、肋骨の影への対処へ"
+  },
+  {
+   "old": "07-21",
+   "new": "07-27",
+   "why": "寄せ集めの選択肢から、大腿静脈の画面での位置へ"
+  },
+  {
+   "old": "（新しい問題）",
+   "new": "07-31",
+   "why": "縦断の面のずれで血管が細く見えることを追加"
+  }
+ ],
+ "last_ids": {
+  "quiz": "07-35",
+  "D4.34": "D4.34-12",
+  "D4.35": "D4.35-11",
+  "D4.36": "D4.36-11",
+  "D4.37": "D4.37-11",
+  "D4.38": "D4.38-11",
+  "D4.39": "D4.39-10",
+  "D4.40": "D4.40-10"
+ },
+ "not_checked": [
+  "急な角度で針が見えにくい理由、縦断の面のずれで血管が細く見えること、脾静脈の走る向き、プローブのすぐ下のノイズは、一般的な原理・解剖で書いた（今回は資料の本文を読んでいない）",
+  "気道の順番（甲状軟骨、輪状軟骨、気管）は第21章 D4.226とそろえた",
+  "棘突起の真上で骨の影になることは、NYSORAの要約だけで確認",
+  "SHM 2019の本文は今回は開けず、第23章で確認済みの内容を使った",
+  "ACEP SonoguideのFASTのページは開けず、MSD Manualで確認",
+  "検索とページ閲覧は25回（上限。開けなかったページを含む）"
+ ]
+}
