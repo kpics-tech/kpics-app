@@ -1,0 +1,249 @@
+{
+ "date": "2026-12-31",
+ "fixed": [
+  {
+   "where": "D4.28-2",
+   "before": "スライドは走査面と平行に動かす",
+   "after": "断面に沿った向きと、直角の向きの両方。画面の変わり方も違う",
+   "why": "片方の向きしか説明していなかった",
+   "source": "Boulger 2021 https://pmc.ncbi.nlm.nih.gov/articles/PMC8555041（角度を変えずに長軸・短軸の向きへ動かす、の2つを区別）"
+  },
+  {
+   "where": "D4.28-4、旧06-03",
+   "before": "lung slidingの評価はスライドで行う",
+   "after": "場所はスライドで変え、所見はプローブを止めて見る",
+   "why": "動かすと胸膜の動きと区別しにくい",
+   "source": "LITFL https://litfl.com/lung-ultrasound-technique-overview/"
+  },
+  {
+   "where": "D4.29-4、旧06-12・06-17",
+   "before": "針先を見失ったらロックで捉え直す",
+   "after": "針を止め、スライドかチルトで探す。ロックは面の中にある針に当てる角度を変えるとき",
+   "why": "ロックでは断面が変わらず、面から外れた針は戻らない",
+   "source": "第5章 D4.24b-9、第23章 D4.297 ／ Boulger 2021 https://pmc.ncbi.nlm.nih.gov/articles/PMC8555041（操作の区別）"
+  },
+  {
+   "where": "D4.29-6",
+   "before": "過度なロッキングで深部の像が歪む",
+   "after": "片端が浮き、その側が黒く抜ける",
+   "why": "実際に起こることに直した",
+   "source": "一般的な原理による（資料の本文は未確認）"
+  },
+  {
+   "where": "D4.31-3",
+   "before": "ファンで現在の断面と平行な隣接断面が描出される",
+   "after": "断面は平行ではなく、深い所ほど大きくずれる",
+   "why": "当てた所を中心に角度が変わるため",
+   "source": "Boulger 2021 https://pmc.ncbi.nlm.nih.gov/articles/PMC8555041（固定した点を中心に角度を変える動き）"
+  },
+  {
+   "where": "D4.30-5",
+   "before": "スイープはスライドで行うものに限る",
+   "after": "意味は人によって違い、傾ける操作をスイープと呼ぶ人が37%",
+   "why": "指示の取り違えを防ぐ",
+   "source": "Boulger 2021 https://pmc.ncbi.nlm.nih.gov/articles/PMC8555041"
+  },
+  {
+   "where": "D4.32-4、旧06-11",
+   "before": "心エコーで強く押し、肺ガスを押しのける",
+   "after": "骨や肺は押しても通して見えない。体位、呼気で息を止める、肋間を変える",
+   "why": "肋骨の内側の肺を押しのける説明は根拠がない",
+   "source": "Texas Wesleyan SCOPE https://txwes.pressbooks.pub/scope/chapter/parasternal-views/ （肥満では押す力を増すとあるが、肺を押しのけるとは書いていない。COPDではより外側から当てる）"
+  },
+  {
+   "where": "D4.32-5",
+   "before": "動脈は圧迫で虚脱しない",
+   "after": "つぶれにくい",
+   "why": "強く押せば動脈もへこむ",
+   "source": "ACEP Sonoguide DVT https://www.acep.org/sonoguide/basic/dvt（動脈の壁が少しへこむ力で押す）"
+  },
+  {
+   "where": "D4.32-2・5、旧06-02・06-15",
+   "before": "押す強さと向きの説明が「徐々に」だけ",
+   "after": "まっすぐ、動脈が少しへこむまで。弱い・斜めは偽陽性。長軸像だけで押すと偽陰性",
+   "why": "判定を誤る",
+   "source": "ACEP Sonoguide DVT https://www.acep.org/sonoguide/basic/dvt ／ ACEP Now 2009 https://acepnow.com/article/emergency-ultrasound-deep-vein-thrombosis/2"
+  },
+  {
+   "where": "D4.32-6",
+   "before": "強すぎる圧迫は血栓の遊離を招く",
+   "after": "まれな症例報告がある。必要以上に強く押さず、血栓が見えたらくり返し押さない",
+   "why": "第5章とそろえた",
+   "source": "第5章 D4.24b-11（Ann Emerg Med 2026;87:374-376）"
+  },
+  {
+   "where": "旧06-21",
+   "before": "腸骨静脈はガスを圧迫でよけて評価する",
+   "after": "鼠径部から下の圧迫では骨盤の中の血栓を否定できない",
+   "why": "腸骨静脈は圧迫では調べにくい",
+   "source": "ACEP Now 2009 https://acepnow.com/article/emergency-ultrasound-deep-vein-thrombosis/2（腸骨大腿のDVTは超音波では評価できない、と記載） ／ ACEP Sonoguide DVT https://www.acep.org/sonoguide/basic/dvt（血流の波形で間接的に見る）"
+  },
+  {
+   "where": "旧06-21、D4.32-4",
+   "before": "腸のガスは圧迫で排除する",
+   "after": "弱い力で1〜2分ゆっくり押し続け、だめなら場所や体の向きを変える",
+   "why": "具体的な手順にした",
+   "source": "ACEP Sonoguide Aorta https://www.acep.org/sonoguide/basic/aorta"
+  },
+  {
+   "where": "旧06-10",
+   "before": "モリソン窩は頭側・尾側へファンする",
+   "after": "チルトやスライドで腎臓の端から端まで見る",
+   "why": "縦に当てたとき、チルトで移るのは頭側・尾側ではない",
+   "source": "MSD Manual E-FAST https://www.msdmanuals.com/en-sg/professional/critical-care-medicine/how-to-do-other-emergency-medicine-procedures/how-to-do-e-fast-examination"
+  },
+  {
+   "where": "旧06-16",
+   "before": "ファンで異方性を見るのがヒールトー操作の原理",
+   "after": "ヒールトーはロックの別名。短軸像ではチルト、長軸像ではロック",
+   "why": "用語の取り違え",
+   "source": "第12章 D4.82-9、第22章 D4.254-9 ／ Boulger 2021 https://pmc.ncbi.nlm.nih.gov/articles/PMC8555041"
+  }
+ ],
+ "flagged": [
+  {
+   "where": "D4.32-10",
+   "why": "押す力を弱めると多重反射が減る、という元の説明は根拠が見つからない。圧迫すると深さとともに早く弱まるという研究がある",
+   "source": "Dahl 2014 https://pmc.ncbi.nlm.nih.gov/articles/PMC3942094 ／ Radiopaedia https://radiopaedia.org/articles/31989"
+  }
+ ],
+ "quiz_changed": [
+  {
+   "old": "06-01",
+   "new": "06-24",
+   "why": "名前の暗記から、画面の変化へ"
+  },
+  {
+   "old": "06-02",
+   "new": "06-27",
+   "why": "暗記から、検査の進め方へ"
+  },
+  {
+   "old": "06-03",
+   "new": "06-34",
+   "why": "名前の暗記から、回して見失ったときの対処へ"
+  },
+  {
+   "old": "06-04",
+   "new": "06-30",
+   "why": "例えの暗記から、断面が変わったかの判断へ"
+  },
+  {
+   "old": "06-05",
+   "new": "06-28",
+   "why": "定義の暗記から、管と袋の見分けへ"
+  },
+  {
+   "old": "06-06",
+   "new": "06-25",
+   "why": "定義の暗記から、傾けすぎの見え方へ"
+  },
+  {
+   "old": "06-07",
+   "new": "06-26",
+   "why": "ロックが役立つ場面を具体的に"
+  },
+  {
+   "old": "06-08",
+   "new": "",
+   "why": "第12・22章の異方性の問題と重なる"
+  },
+  {
+   "old": "06-09",
+   "new": "",
+   "why": "第5・12章の問題と重なる"
+  },
+  {
+   "old": "06-10",
+   "new": "06-31",
+   "why": "チルトの向きの説明が誤り。次の行動を問う形へ"
+  },
+  {
+   "old": "06-11",
+   "new": "",
+   "why": "肺を押しのけるという説明に根拠がない"
+  },
+  {
+   "old": "06-12",
+   "new": "",
+   "why": "正解（ロック）が誤り。第23章に正しい問題がある"
+  },
+  {
+   "old": "06-13",
+   "new": "",
+   "why": "定義の比べ合いで、用語も人により違う"
+  },
+  {
+   "old": "06-14",
+   "new": "06-29",
+   "why": "定義の暗記から、断面のずれ方へ"
+  },
+  {
+   "old": "06-15",
+   "new": "06-27",
+   "why": "検査の進め方の問題にまとめた"
+  },
+  {
+   "old": "06-16",
+   "new": "",
+   "why": "第12・22章と重なる"
+  },
+  {
+   "old": "06-17",
+   "new": "",
+   "why": "正解（ロック）が誤り。第23章 23-36と重なる"
+  },
+  {
+   "old": "06-18",
+   "new": "06-35",
+   "why": "アーチファクトの暗記から、斜めの断面と太さへ"
+  },
+  {
+   "old": "06-19",
+   "new": "06-36",
+   "why": "正解の根拠が見つからない。角度を変える問題へ"
+  },
+  {
+   "old": "06-20",
+   "new": "",
+   "why": "第14章 14-23と重なる"
+  },
+  {
+   "old": "06-21",
+   "new": "06-32",
+   "why": "AとBのどちらも正しかった。ガスのよけ方の問題へ"
+  },
+  {
+   "old": "06-21",
+   "new": "06-33",
+   "why": "腸骨静脈は圧迫で否定できないことの問題へ"
+  },
+  {
+   "old": "06-22",
+   "new": "",
+   "why": "操作の名前と注意の寄せ集め。34で扱う"
+  },
+  {
+   "old": "（新しい問題）",
+   "new": "06-23",
+   "why": "lung slidingを見るときは手を止めることを追加"
+  }
+ ],
+ "last_ids": {
+  "quiz": "06-36",
+  "D4.28": "D4.28-11",
+  "D4.29": "D4.29-10",
+  "D4.30": "D4.30-11",
+  "D4.31": "D4.31-11",
+  "D4.32": "D4.32-11",
+  "D4.33": "D4.33-10"
+ },
+ "not_checked": [
+  "回転でスライス幅アーチファクトを見分けられるという資料の本文は読めなかった。別の断面で確かめる、という一般的な書き方にとどめ、第8章とそろえた",
+  "ロックの片端の浮き、斜めに切るとだ円になること、チルトで深い所ほどずれることは、一般的な原理・形の性質で書いた",
+  "傍胸骨短軸像の高さと五腔像への移り方は、LITFL https://litfl.com/echo-basics-parasternal-views/ とNHSの資料 https://royalwolverhampton.nhs.uk/wp-content/uploads/2025/06/Introduction_to_Transthoracic_Echocardiography.pdf で確認。傾ける向きの表し方は資料で違うため、向きは書いていない",
+  "用語を整理した論文（J Ultrasound Med 2016;35:183-8）は要旨だけ。各操作の定義の本文は未確認",
+  "頸部の圧迫と迷走神経反射は第13章とそろえ、今回は資料を読んでいない",
+  "検索とページ閲覧は約24回（開けなかったページを含む）"
+ ]
+}
