@@ -22,7 +22,7 @@
     'prep-detail.html': 'manabu',
     'wiki-detail.html': 'manabu'
   };
-  var EXTRA_VERSION = '20261026c';
+  var EXTRA_VERSION = '20270102a';
   var KP_VER = '2026-12-06 a';
   var TOP_KEY = 'kp_top_px';
   var pageFile = window.location.pathname.split('/').pop();
@@ -146,7 +146,7 @@
     try { if(typeof _supabase !== 'undefined' && _supabase) return _supabase; } catch(e){}
     return window._supabase || null;
   }
-  // チャットを最後に開いた時刻（この端末だけに保存）。これより新しい「ほかの人の質問」をタブの数字に足す
+  // チャットを最後に開いた時刻（この端末だけに保存）。これより新しい「ほかの人の投稿（質問・アイデア）」をタブの数字に足す
   var Q_SEEN_KEY = 'kp_q_seen';
   var onChatPage = (pageFile === 'questions.html');
   function markChatSeen(){ try { localStorage.setItem(Q_SEEN_KEY, new Date().toISOString()); } catch(e){} }

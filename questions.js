@@ -2,7 +2,7 @@
 // K-PICS 質問タブ ロジック
 // ================================================================
 // テーブル構成（Supabase側で作成する想定）：
-//   questions        : id, user_id, is_anonymous, content, created_at
+//   questions        : id, user_id, is_anonymous, content, created_at, kind（question=質問 / idea=アイデア）
 //   question_replies : id, question_id, user_id, is_anonymous, content, created_at
 //   profiles         : id, name, role, is_teacher, is_core_member, is_certified
 //
@@ -24,6 +24,85 @@ let _badgeMap = {}; // user_id -> {is_teacher, is_core_member, is_certified}（�
 let _qImageUrlMap = {}; // storage_path -> signed url（質問添付画像）
 let _postImageFiles = []; // 投稿モーダルで選択中の画像ファイル（最大2枚）
 let _qReplyMeta = {}; // question_id -> 現在のコメント件数（未読バッジの判定に使う）
+
+// ---------- 質問／アイデアの切り替え ----------
+// 投稿は同じ questions テーブルに入り、kind 列で見分ける。
+// kind 列がまだ無い（questions_kind.sql 未実行）ときは、切り替えを出さず従来どおり動く。
+const KIND_TEXT = {
+  question: {
+    intro: 'ふとした疑問を気軽に投稿できる場所です。<strong>匿名・実名</strong>どちらでも投稿できます。コメントで返信し合いましょう。自分の投稿・コメントはいつでも削除できます。',
+    title: '質問を投稿', label: '質問の内容', noun: '質問',
+    placeholder: '気になったこと、分からないことを書いてみよう',
+    empty: 'まだ質問がありません。<br>右下の＋ボタンから最初の質問を投稿してみましょう。',
+    draft: 'kpics_draft_question'
+  },
+  idea: {
+    intro: '<strong>「こんなセミナー・企画があったら嬉しい」「こんなことをやってみたい」</strong>など、K-PICSをもっと良くするアイデアを集める場所です。思いつきの一言でも大歓迎。<strong>匿名・実名</strong>どちらでも投稿できます。いいなと思ったら、リアクションやコメントで応援しましょう。',
+    title: 'アイデアを投稿', label: 'アイデアの内容', noun: 'アイデア',
+    placeholder: '例：〇〇のセミナーを受けてみたい／こんな企画をやってみたい／アプリにこんな機能がほしい',
+    empty: 'まだアイデアがありません。<br>右下の＋ボタンから最初のアイデアを投稿してみましょう。',
+    draft: 'kpics_draft_idea'
+  }
+};
+let _kind = location.hash === '#idea' ? 'idea' : 'question'; // 今開いているほう
+let _kindOK = true;   // kind 列があるか
+let _loadSeq = 0;     // 読み込み中に切り替えたとき、古い結果を捨てるための番号
+
+function isMissingKind(error){
+  return !!error && (error.code === '42703' || error.code === 'PGRST204') && /kind/.test(error.message || '');
+}
+function applyKindUI(){
+  const t = KIND_TEXT[_kind];
+  const set = (id, fn) => { const el = document.getElementById(id); if(el) fn(el); };
+  set('q-tabs', el => { el.hidden = !_kindOK; });
+  set('q-intro', el => { el.innerHTML = t.intro; });
+  set('q-fab', el => { el.title = t.title; el.setAttribute('aria-label', t.title); });
+  set('post-title', el => { el.textContent = t.title; });
+  set('post-label', el => { el.textContent = t.label; });
+  set('post-content', el => { el.placeholder = t.placeholder; });
+  document.querySelectorAll('.q-tab').forEach(b => {
+    const on = b.dataset.kind === _kind;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+async function switchKind(kind){
+  if(!_kindOK || kind === _kind || !KIND_TEXT[kind]) return;
+  _kind = kind;
+  history.replaceState(null, '', kind === 'idea' ? '#idea' : location.pathname + location.search);
+  applyKindUI();
+  _questionsCache = [];
+  _questionsHasMore = false;
+  document.getElementById('q-list').innerHTML = '<div class="empty-state">読み込み中...</div>';
+  await loadQuestions();
+}
+
+// もう一方のタブに新しい投稿があれば、件数を赤い数字で出す（見た時刻はこの端末だけに保存）
+const kindSeenKey = kind => 'kp_seen_' + kind;
+function markKindSeen(kind){
+  try{ localStorage.setItem(kindSeenKey(kind), new Date().toISOString()); }catch(e){}
+  setKindBadge(kind, 0);
+}
+function setKindBadge(kind, n){
+  const el = document.querySelector('.q-tab[data-kind="'+kind+'"] .q-tab-new');
+  if(!el) return;
+  el.hidden = !(n > 0);
+  el.textContent = n > 9 ? '9+' : String(n || '');
+}
+async function refreshOtherKindBadge(){
+  const other = _kind === 'idea' ? 'question' : 'idea';
+  let seen = null;
+  try{ seen = localStorage.getItem(kindSeenKey(other)); }catch(e){ return; }
+  if(!seen){
+    // 初めてのとき：質問は今までの分を数えない。アイデアは新設なので全部数える
+    if(other === 'question'){ markKindSeen(other); return; }
+    seen = '2000-01-01T00:00:00Z';
+  }
+  const {count, error} = await _supabase.from('questions')
+    .select('id', {count:'exact', head:true})
+    .eq('kind', other).gt('created_at', seen).neq('user_id', window.CURRENT_UID);
+  if(!error && other !== _kind) setKindBadge(other, count || 0);
+}
 
 // ---------- 未読コメントの判定（「誰かが返信したのに気づかない」問題への対応） ----------
 // コメント欄を開いて内容を見た時点の件数を端末に保存しておき、
@@ -75,7 +154,7 @@ function clearDraft(key){
 function bindDraftAutosave(textareaEl, key){
   if(!textareaEl || textareaEl.dataset.draftBound) return;
   textareaEl.dataset.draftBound = '1';
-  textareaEl.addEventListener('input', () => saveDraft(key, textareaEl.value));
+  textareaEl.addEventListener('input', () => saveDraft(typeof key === 'function' ? key() : key, textareaEl.value));
 }
 // 入力欄を開いたタイミングで、保存済みの下書きがあれば流し込む
 function restoreDraft(textareaEl, key){
@@ -145,13 +224,24 @@ async function ensureReplyMeta(questions){
 }
 
 // ---------- 質問一覧の読み込み（最初の20件だけ） ----------
+function questionsQuery(from, to){
+  let query = _supabase.from('questions').select('*');
+  if(_kindOK) query = query.eq('kind', _kind);
+  return query.order('created_at', {ascending:false}).range(from, to);
+}
+
 async function loadQuestions(){
+  const seq = ++_loadSeq;
+  _questionsLoadingMore = false;
   const listEl = document.getElementById('q-list');
-  const {data, error} = await _supabase
-    .from('questions')
-    .select('*')
-    .order('created_at', {ascending:false})
-    .range(0, QUESTIONS_PAGE_SIZE - 1);
+  let {data, error} = await questionsQuery(0, QUESTIONS_PAGE_SIZE - 1);
+  if(_kindOK && isMissingKind(error)){
+    _kindOK = false;
+    _kind = 'question';
+    ({data, error} = await questionsQuery(0, QUESTIONS_PAGE_SIZE - 1));
+  }
+  if(seq !== _loadSeq) return;
+  applyKindUI();
 
   if(error){
     listEl.innerHTML = `<div class="empty-state">読み込みに失敗しました<br>${escapeHtml(error.message)}</div>`;
@@ -159,13 +249,15 @@ async function loadQuestions(){
   }
   _questionsCache = data || [];
   _questionsHasMore = (data || []).length === QUESTIONS_PAGE_SIZE;
+  if(_kindOK){ markKindSeen(_kind); refreshOtherKindBadge(); }
   if(_questionsCache.length === 0){
-    listEl.innerHTML = `<div class="empty-state">まだ質問がありません。<br>右下の＋ボタンから最初の質問を投稿してみましょう。</div>`;
+    listEl.innerHTML = `<div class="empty-state">${KIND_TEXT[_kind].empty}</div>`;
     return;
   }
   await ensureBadges(_questionsCache.map(q => q.user_id));
   await ensureQuestionImageUrls(_questionsCache);
   await ensureReplyMeta(_questionsCache);
+  if(seq !== _loadSeq) return;
   renderQuestions();
 }
 
@@ -173,17 +265,15 @@ async function loadQuestions(){
 async function loadMoreQuestions(){
   if(_questionsLoadingMore || !_questionsHasMore) return;
   _questionsLoadingMore = true;
+  const seq = _loadSeq;
   const btn = document.getElementById('q-load-more-btn');
   if(btn){ btn.disabled = true; btn.textContent = '読み込み中...'; }
 
   const from = _questionsCache.length;
   const to = from + QUESTIONS_PAGE_SIZE - 1;
-  const {data, error} = await _supabase
-    .from('questions')
-    .select('*')
-    .order('created_at', {ascending:false})
-    .range(from, to);
+  const {data, error} = await questionsQuery(from, to);
 
+  if(seq !== _loadSeq) return; // 読み込み中にタブを切り替えた
   _questionsLoadingMore = false;
   if(error){
     if(btn){ btn.disabled = false; btn.textContent = 'もう一度試す'; }
@@ -195,6 +285,7 @@ async function loadMoreQuestions(){
   await ensureBadges(newRows.map(q => q.user_id));
   await ensureQuestionImageUrls(newRows);
   await ensureReplyMeta(newRows);
+  if(seq !== _loadSeq) return;
   renderQuestions();
 }
 
@@ -218,6 +309,9 @@ function renderQuestions(){
     ? `<button type="button" id="q-load-more-btn" onclick="loadMoreQuestions()" style="width:100%;padding:12px;margin-top:4px;border:1px solid var(--orange-dark, #7a4a10);border-radius:10px;background:transparent;color:var(--orange, #E8A020);font-size:13px;font-weight:600;cursor:pointer;">もっと見る</button>`
     : '';
   listEl.innerHTML = cardsHtml + moreHtml;
+  // 描き直すとコメント欄はすべて閉じるので、開閉の記録も戻す
+  _openedReplies.clear();
+  _repliesLoaded.clear();
 }
 
 function renderQuestionCard(q){
@@ -271,7 +365,7 @@ function renderQuestionCard(q){
 
 // ---------- 質問の削除 ----------
 async function deleteQuestion(qid){
-  if(!confirm('この質問を削除します。コメントもすべて削除されます。よろしいですか？')) return;
+  if(!confirm('この' + KIND_TEXT[_kind].noun + 'を削除します。コメントもすべて削除されます。よろしいですか？')) return;
   // 先にコメントを削除（外部キー制約があっても問題ないようにするため）
   const {error: repErr} = await _supabase.from('question_replies').delete().eq('question_id', qid);
   if(repErr){ alert('削除に失敗しました: ' + repErr.message); return; }
@@ -413,8 +507,8 @@ function openPostModal(){
 
   // 下書きがあれば復元する（30分無操作の自動ログアウトなどで消えた場合の救済）
   const postContentEl = document.getElementById('post-content');
-  bindDraftAutosave(postContentEl, 'kpics_draft_question');
-  restoreDraft(postContentEl, 'kpics_draft_question');
+  bindDraftAutosave(postContentEl, () => KIND_TEXT[_kind].draft);
+  restoreDraft(postContentEl, KIND_TEXT[_kind].draft);
 }
 function closeModal(id){
   document.getElementById(id).classList.remove('open');
@@ -483,7 +577,7 @@ async function submitQuestion(){
   errEl.classList.remove('show');
 
   if(!content){
-    errEl.textContent = '質問の内容を入力してください';
+    errEl.textContent = KIND_TEXT[_kind].label + 'を入力してください';
     errEl.classList.add('show');
     return;
   }
@@ -505,13 +599,15 @@ async function submitQuestion(){
     imagePaths.push(path);
   }
 
-  const { error } = await _supabase.from('questions').insert({
+  const row = {
     user_id: window.CURRENT_UID,
     is_anonymous: isAnon,
     author_name: isAnon ? null : _myName,
     content: content,
     image_paths: imagePaths.length > 0 ? imagePaths : null
-  });
+  };
+  if(_kindOK) row.kind = _kind;
+  const { error } = await _supabase.from('questions').insert(row);
   btn.disabled = false; btn.textContent = '投稿する';
 
   if(error){
@@ -520,7 +616,7 @@ async function submitQuestion(){
     return;
   }
   closeModal('post-overlay');
-  clearDraft('kpics_draft_question');
+  clearDraft(KIND_TEXT[_kind].draft);
   await loadQuestions();
 }
 

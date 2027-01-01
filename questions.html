@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>質問 | K-PICS</title>
+<title>チャット | K-PICS</title>
 
 <!-- ホーム画面に追加した時の設定（PWA） -->
 <link rel="manifest" href="manifest.json">
@@ -77,6 +77,19 @@ textarea,input{font-family:inherit;}
 .top-logo{height:24px;width:auto;}
 
 .main{max-width:680px;margin:0 auto;padding:18px 16px 110px;}
+
+/* 質問／アイデアの切り替え */
+.q-tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:14px;}
+.q-tabs[hidden]{display:none;}
+.q-tab{
+  flex:1;min-height:44px;border:none;border-radius:9px;background:transparent;color:var(--text-muted);
+  font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:background .15s,color .15s;
+}
+.q-tab svg{width:16px;height:16px;}
+.q-tab.active{background:var(--orange);color:var(--black);}
+.q-tab-new{background:#F06060;color:#fff;font-size:10px;font-weight:800;min-width:17px;height:17px;line-height:17px;padding:0 5px;border-radius:999px;}
+.q-tab-new[hidden]{display:none;}
 
 .q-intro{
   font-size:12px;color:var(--text-muted);line-height:1.8;
@@ -312,14 +325,25 @@ textarea,input{font-family:inherit;}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       ホーム
     </a>
-    <div class="top-title">質問</div>
+    <div class="top-title">チャット</div>
     <img class="top-logo" src="assets/logo-icon-dark.png" alt="K-PICS">
   </div>
 </header>
 
 <div class="main fade-up">
 
-  <div class="q-intro">
+  <div class="q-tabs" id="q-tabs" role="tablist" hidden>
+    <button type="button" class="q-tab active" role="tab" aria-selected="true" data-kind="question" onclick="switchKind('question')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
+      質問<span class="q-tab-new" hidden></span>
+    </button>
+    <button type="button" class="q-tab" role="tab" aria-selected="false" data-kind="idea" onclick="switchKind('idea')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M15.1 14c.2-1 .7-1.7 1.4-2.5A4.7 4.7 0 0018 8 6 6 0 006 8c0 1 .2 2.2 1.5 3.5.7.7 1.2 1.5 1.4 2.5"/></svg>
+      アイデア<span class="q-tab-new" hidden></span>
+    </button>
+  </div>
+
+  <div class="q-intro" id="q-intro">
     ふとした疑問を気軽に投稿できる場所です。<strong>匿名・実名</strong>どちらでも投稿できます。コメントで返信し合いましょう。自分の投稿・コメントはいつでも削除できます。
   </div>
 
@@ -329,7 +353,7 @@ textarea,input{font-family:inherit;}
 
 </div>
 
-<button class="fab" onclick="openPostModal()" title="質問を投稿" aria-label="質問を投稿">
+<button class="fab" id="q-fab" onclick="openPostModal()" title="質問を投稿" aria-label="質問を投稿">
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
 </button>
 
@@ -337,11 +361,11 @@ textarea,input{font-family:inherit;}
 <div class="modal-overlay" id="post-overlay" onclick="closeOnOverlay(event,'post-overlay')">
   <div class="modal-box">
     <div class="modal-head">
-      <div class="modal-title">質問を投稿</div>
+      <div class="modal-title" id="post-title">質問を投稿</div>
       <button class="modal-close" onclick="closeModal('post-overlay')">✕</button>
     </div>
 
-    <div class="f-label">質問の内容 <span style="color:var(--orange);">*</span></div>
+    <div class="f-label"><span id="post-label">質問の内容</span> <span style="color:var(--orange);">*</span></div>
     <textarea class="field" id="post-content" rows="5" placeholder="気になったこと、分からないことを書いてみよう"></textarea>
 
     <div class="f-label">画像を添付（任意・最大2枚）</div>
@@ -394,7 +418,7 @@ textarea,input{font-family:inherit;}
 
 <script src="auth-guard.js"></script>
 <script src="tabbar.js"></script>
-<script src="questions.js"></script>
+<script src="questions.js?v=20270102"></script>
 <script>
 window.addEventListener('DOMContentLoaded', function(){
   setTimeout(function(){

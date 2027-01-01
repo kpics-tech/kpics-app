@@ -12,7 +12,7 @@ K-PICS 部員向けのスマホ用ウェブアプリ（PWA）です。GitHub Pag
 | ホーム | index.html / app.js |
 | まなぶ | manabu.html（SPL・メディカルラリーの資料もここ） |
 | カレンダー | calendar.html / calendar.js |
-| チャット | questions.html / questions.js |
+| チャット（質問・アイデア） | questions.html / questions.js / questions-extra.js（準備用SQL: questions_kind.sql） |
 
 アカウント設定は、ホーム左上の丸いアイコン（account.html）から開きます。
 

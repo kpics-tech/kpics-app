@@ -227,10 +227,10 @@
 
   function notifText(n){
     var who = n.actor_name ? (n.actor_name + 'さん') : (n.type === 'reply' ? '匿名の人' : '誰か');
-    if (n.type === 'reply') return who + 'があなたの質問にコメントしました';
+    if (n.type === 'reply') return who + 'があなたの投稿にコメントしました';
     var emoji = '';
     KINDS.forEach(function(x){ if (x.k === n.kind) emoji = x.e; });
-    var tgt = n.target_type === 'reply' ? 'あなたのコメント' : 'あなたの質問';
+    var tgt = n.target_type === 'reply' ? 'あなたのコメント' : 'あなたの投稿';
     return who + 'が' + tgt + 'に ' + emoji + ' を付けました';
   }
 
@@ -298,6 +298,11 @@
 
   async function goToQuestion(qid){
     qid = String(qid);
+    // 通知の投稿がもう一方のタブ（質問／アイデア）にあれば、先に切り替える
+    if (!document.getElementById('qcard-' + qid) && typeof switchKind === 'function' && _kindOK) {
+      var kr = await sb().from('questions').select('kind').eq('id', qid).maybeSingle();
+      if (kr.data && kr.data.kind && kr.data.kind !== _kind) await switchKind(kr.data.kind);
+    }
     var tries = 0;
     while (!document.getElementById('qcard-' + qid) && _questionsHasMore && tries < 10) {
       await loadMoreQuestions();
