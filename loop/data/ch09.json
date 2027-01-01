@@ -224,7 +224,7 @@
     {
      "id": "D4.56-9",
      "label": "見え方・やり方",
-     "html": "<table><thead><tr><th>表示の設定</th><th>画面の印</th><th>マーカーの向き</th><th>画面の左</th></tr></thead><tbody><tr><td>腹部・横断像</td><td>左</td><td>患者の右</td><td>患者の右</td></tr><tr><td>腹部・縦断像</td><td>左</td><td>頭側</td><td>頭側</td></tr><tr><td>心臓・心尖部四腔像</td><td>右</td><td>患者の左</td><td>患者の右</td></tr></tbody></table>心臓を、印が左の設定のまま見る施設もある。そのときはプローブを180度回し、マーカーを患者の右へ向けると、同じ画像になる。"
+     "html": "<table><thead><tr><th>表示の設定</th><th>画面の印</th><th>マーカーの向き</th><th>画面の左</th></tr></thead><tbody><tr><td>腹部・横断像</td><td>左</td><td>患者の右</td><td>患者の右</td></tr><tr><td>腹部・縦断像</td><td>左</td><td>頭側</td><td>頭側</td></tr><tr><td>心臓・心尖四腔像</td><td>右</td><td>患者の左</td><td>患者の右</td></tr></tbody></table>心臓を、印が左の設定のまま見る施設もある。そのときはプローブを180度回し、マーカーを患者の右へ向けると、同じ画像になる。"
     },
     {
      "id": "D4.56-10",
