@@ -297,6 +297,12 @@ body.side-emg .flip-btn:active{border-color:var(--emg);background:rgba(239,107,8
 
 .note-box{margin:18px 0 0;padding:14px 16px;background:var(--orange-bg);border:1px solid rgba(232,160,32,.22);border-radius:14px;font-size:12.5px;line-height:1.85;color:var(--text);}
 
+.shin-idea{padding:0 16px;}
+.shin-idea summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;font-size:15px;font-weight:700;line-height:1.6;color:var(--orange);cursor:pointer;list-style:none;}
+.shin-idea summary::-webkit-details-marker{display:none;}
+.shin-idea[open]{padding-bottom:16px;}
+.shin-idea[open] summary .acc-arrow{transform:rotate(180deg);}
+
 /* ===== 独立コンテンツ（解剖） ===== */
 .photo-card{
   position:relative;margin:26px 0 0;border-radius:20px;overflow:hidden;scroll-margin-top:var(--nav-off, 76px);
@@ -567,15 +573,15 @@ body.side-emg .flip-btn:active{border-color:var(--emg);background:rgba(239,107,8
     <p class="sec-sub">問いかけに答えながら進む、新しいBASIC講座の試作です。今は「エコーの基本のキ」と「ショック鑑別の基礎」を試せます。内容は作成中で、指導医の監修はまだ受けていません。</p>
     <a class="acc-link" href="shin-basic.html" style="margin-top:14px;"><span class="acc-link-l">試作を開く</span></a>
   </section>
-  <div class="note-box">
-    <h3 style="font-size:15px;line-height:1.6;color:var(--orange);margin-bottom:8px;">開発者が現段階で考えるカタチ</h3>
+  <details class="note-box shin-idea">
+    <summary>開発者が現段階で考えるカタチ<svg class="acc-arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
     <p style="font-size:14px;line-height:1.95;margin-top:0px;">完全な初学者でも、ゼロから段階的に学べること。</p>
     <p style="font-size:14px;line-height:1.95;margin-top:10px;">まず、「なぜ学ぶのか」が最初に見えること。そのうえで、学ぶべきことと学習目標が、細かく具体的に設定されていること。</p>
     <p style="font-size:14px;line-height:1.95;margin-top:10px;">説明は分かりやすく、かつ本質を突いたものであること。表や図、写真を用いて視覚的にも理解しやすくし、なるべく対話形式で進める。</p>
     <p style="font-size:14px;line-height:1.95;margin-top:10px;">また、説明だけで終わらせず、実際に手を動かして手技を習得する機会を設ける。その手技に対しては、必ずフィードバックがあること。</p>
     <p style="font-size:14px;line-height:1.95;margin-top:10px;">一周目で全てを詰め込む必要はない。一周目は大枠をつかみ、二周目でより詳細に学ぶ。学んだことを思い出してアウトプットする場があり、間隔をあけて反復できることで、知識と技術を定着させていく。</p>
     <p style="font-size:14px;line-height:1.95;margin-top:10px;">そして、初学者でない人や復習したい人は、必要のない部分を飛ばし、自分に合ったところから学べること。</p>
-  </div>
+  </details>
 
   <!-- ================= 解剖（独立・写真カード） ================= -->
   <section class="photo-card" id="anatomy">
