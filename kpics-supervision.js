@@ -12,7 +12,8 @@
   // PDFではない教材：リンク先に含まれる文字 → 記録用の名前
   var PAGES = [
     { match: 'pocus-loop',          key: 'page:pocus-loop',          title: 'POCUS-LOOP' },
-    { match: 'shock-pocus-10days',  key: 'page:shock-pocus-10days',  title: 'エコーを用いたショック鑑別' }
+    { match: 'shock-pocus-10days',  key: 'page:shock-pocus-10days',  title: 'エコーを用いたショック鑑別' },
+    { match: 'shin-basic',          key: 'page:shin-basic',          title: '真・BASIC講座（構想中）' }
   ];
 
   var sups = null;      // 記録：名前 -> 行
