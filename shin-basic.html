@@ -39,6 +39,7 @@ h1{font-size:28px;line-height:1.35;font-weight:900}h2{font-size:19px;line-height
 .step{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;width:100%;position:relative}
 .step>i{width:44px;height:44px;border-radius:50%;border:2px solid #8a6420;background:var(--bg);color:var(--or2);font:400 21px/40px "Bebas Neue",sans-serif;text-align:center}.step.done>i{background:var(--or);color:#111}
 .step>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px;min-height:64px}.step strong{display:block;line-height:1.5}.step small{color:var(--mu);font-size:14px;display:block}.step .meter{margin-top:8px}.step.off>div{background:none;border-style:dashed}
+.set{margin-top:22px;border-top:1px solid var(--line)}.set .st{font-size:25px;font-weight:900;margin:22px 0 0;color:var(--or2)}
 .why{border-left:3px solid var(--or);padding:2px 0 2px 15px;margin:18px 0}.why p+p{margin-top:.6em}
 .part{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:34px}.part h2{margin:0}.part span{color:var(--mu);font-size:14px;white-space:nowrap}
 .it{display:grid;grid-template-columns:28px 1fr 14px;gap:11px;align-items:center;width:100%;padding:11px 0;border-bottom:1px solid var(--line);min-height:54px;line-height:1.55}.it:after{content:"›";color:var(--mu);font-size:20px}
@@ -69,9 +70,10 @@ form{display:grid;gap:9px;margin-top:18px}form label{font-weight:700}textarea{fo
 <main id="m"><p class="mu">読み込んでいます…</p></main>
 <script src="auth-guard.js"></script>
 <script src="shin-basic/data3.js?v=1"></script>
-<script src="shin-basic/data9.js?v=1"></script>
-<script src="shin-basic/slides.js?v=1"></script>
-<script src="shin-basic/app.js?v=1"></script>
+<script src="shin-basic/data4.js?v=1"></script>
+<script src="shin-basic/data9.js?v=2"></script>
+<script src="shin-basic/slides.js?v=2"></script>
+<script src="shin-basic/app.js?v=2"></script>
 <script>
 // ログインが確かめられてから始める（確かめられなければ auth-guard.js がホームへ戻す）
 (function wait(){ if (window.CURRENT_UID) startShinBasic(); else setTimeout(wait, 50); })();

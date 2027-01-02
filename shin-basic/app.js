@@ -23,7 +23,7 @@ const state=id=>{const s={n:0,last:null,due:null,miss:0,un:false};
     if(!l.ok||l.un)s.due=l.d+TOMORROW;            // まちがい・自信なし → 翌日
     else if(s.due!==null&&l.d>=s.due)s.due=null}  // 翌日以降に正解 → 終わり（当日の解き直しでは消えない）
   return s};
-const C={3:S3,9:S9},SIMPLE={1:S1,2:S2},Q={};
+const C={3:S3,4:S4,9:S9},SIMPLE={1:S1,2:S2},Q={};
 for(const n in C)C[n].parts.forEach((p,pi)=>p.items.forEach((it,ii)=>Q[it.id]={...it.q,id:it.id,it,n:+n,pi,ii}));
 for(const n in SIMPLE)SIMPLE[n].q.forEach(q=>Q[q.id]={...q,n:+n});
 const ok=id=>{const s=state(id);return s.last===true&&!s.un};
@@ -45,6 +45,8 @@ tampo:`<svg viewBox="0 0 340 190" role="img" aria-label="心膜液と右心の�
 dshape:`<svg viewBox="0 0 340 175" role="img" aria-label="正常とD-shapeの比較">${[[0,'正常'],[170,'肺血栓塞栓症']].map(([x,n],i)=>`<g transform="translate(${x} 0)">${i?'<ellipse cx="58" cy="76" rx="48" ry="60" fill="#7FA6D6"/><path d="M86 26Q150 30 150 76T86 128Z" fill="#E58B80" stroke="#8f2a28" stroke-width="5"/>':'<path d="M84 26Q22 34 24 84 28 122 78 126 60 78 84 26z" fill="#7FA6D6"/><circle cx="104" cy="77" r="46" fill="#E58B80" stroke="#8f2a28" stroke-width="5"/>'}${T(i?52:44,82,'右室')}${T(i?117:105,82,'左室')}${T(85,162,n)}</g>`).join('')}</svg>`,
 ivc:`<svg viewBox="0 0 340 150" role="img" aria-label="太いIVCとつぶれたIVC"><rect x="8" y="8" width="156" height="96" rx="8" fill="#8a8a8a"/><rect x="176" y="8" width="156" height="96" rx="8" fill="#8a8a8a"/><rect x="8" y="34" width="156" height="44" fill="#080808"/><path d="M176 51Q254 60 332 51V60Q254 62 332 60 254 66 176 60Z" fill="#080808"/>${T(86,126,'太い・呼吸で変わらない')}${T(254,126,'ペシャンコ')}${T(86,144,'閉塞性・心原性','font-size="12"')}${T(254,144,'血液が足りない型','font-size="12"')}</svg>`};
 const pic=(n,alt)=>SLIDE.has(n)?`<span class="ph wait"><img data-slide="${n}" alt="${alt}"></span>`:`<img src="shin-basic/img/${n}.jpg" alt="${alt}">`;
+const one=(n,g)=>`<figure class="fig">${pic(n,g+'の図')}</figure>`;
+const figs=i=>i.talk.filter(x=>x[0]=='f'&&x[1]).map(x=>one(x[1],i.g)).join('')+fig(i);
 const fig=i=>(i.f?`<figure class="fig">${pic(i.f,i.g+'の図')}${i.cap?`<figcaption>${i.cap}</figcaption>`:''}</figure>`:'')+(i.svg?`<figure class="fig">${SV[i.svg]}<figcaption>新しく描いた模式図（監修前）</figcaption></figure>`:'')+(i.bars?i.bars.map(b=>`<div class="hb"><span>${b[0]}</span>${meter(b[1])}<b>約${b[1]}%</b></div>`).join('')+`<p class="mu" style="font-size:13px">${i.cap}</p>`:'')+(i.flow?`<div class="flow">${i.flow.map(f=>{const[a,b]=f.split('|');return`<div><b>${a}</b>${b}</div>`}).join('')}</div>`:'');
 // 改善案・質問。質問はカードの下に全員に見える。改善案は本人とコアメンバー・先生だけ
 const FK='kpics-shin-basic-draft:'+UID,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -82,9 +84,10 @@ const box=id=>{const s=state(id);return s.un?'<span class="ck ng" aria-label="�
 let back='home';
 const draw=(t,html,b,right='')=>{back=b;$('#bar').innerHTML=`<div class="bar">${b?`<button data-go="${b}">‹ 戻る</button>`:'<a href="manabu.html#shin">‹ まなぶ</a>'}<b>${t}</b><span>${right}</span></div>`;$('#m').innerHTML=html;SLIDE.fill($('#m'));scrollTo(0,0)};
 
+const setOf=(n,p)=>(C[n].sets||[]).find(s=>s.k==p.set)||C[n];
 const plan=()=>{const d=due();if(d.length)return[`今日の復習が${d.length}問ある。先に思い出しておこう。`,'復習する','review'];
  for(const n of [1,2])if(!itemsOf(n).every(ok))return[`まずはSTEP ${n}「${title(n)}」から。`,'はじめる','s'+n];
- for(const n of [3,9])for(const[pi,p]of C[n].parts.entries()){const ids=p.items.map(i=>i.id),w=ids.filter(i=>state(i).n&&!ok(i));
+ for(const n of [3,4,9])for(const[pi,p]of C[n].parts.entries()){const ids=p.items.map(i=>i.id),w=ids.filter(i=>state(i).n&&!ok(i));
   if(w.length)return[`「${p.t}」に、もう一度見たい項目が${w.length}個ある。`,'カードで確かめる',`s${n}-${w[0]}`];
   const x=p.items.find(i=>!ok(i.id));if(x)return[`次は「${title(n)}」の「${p.t}」。`,'続きから',`s${n}-${x.id}`]}
  return['今できる所は、全部クリア。復習の日にまた会おう。','得意・苦手を見る','stats']};
@@ -97,19 +100,20 @@ const home=()=>{const[t,l,h]=plan();draw('構想中',`<div class="brand"><img sr
 
 const step=n=>{if(GUIDE[n]){const g=GUIDE[n];return draw('STEP '+n,`<h1>${g[0]}</h1><p style="margin-top:14px">${g[2]}</p><p class="mu" style="margin-top:14px">${g[1]=='guide'?''+`<a href="manabu.html#n${n}">「まなぶ」のSTEP ${n}を開く</a>`+'':''}</p>`,'home')}
  if(SIMPLE[n]){const s=SIMPLE[n];return draw('STEP '+n,`<h1>${s.title}</h1><div class="why">${s.txt.map(x=>`<p>${x}</p>`).join('')}</div><button class="go" data-quiz="${itemsOf(n)}" data-b="s${n}">確認する（${s.q.length}問）</button>`,'home')}
- const s=C[n],ids=itemsOf(n),k=ids.filter(ok).length;
- draw('STEP '+n,`<h1>${s.title}</h1><h2>なぜ学ぶの？</h2><div class="why" style="margin-top:0">${s.why.map(x=>`<p>${x}</p>`).join('')}</div>${s.note?`<p class="mu">${s.note}</p>`:''}
-<div class="stack"><button class="go" data-go="s${n}-${(s.parts.flatMap(p=>p.items).find(i=>!ok(i.id))||s.parts[0].items[0]).id}">${k?'続きから学ぶ':'はじめから学ぶ'}</button><button class="sub" data-quiz="${ids}" data-b="s${n}" data-test="1">先に問題を解く（全${ids.length}問）</button></div>
+ const s=C[n],key='<div class="key"><span><i class="ck ok" style="font-style:normal">✓</i>正解した</span><span><i class="ck ng" style="font-style:normal">!</i>もう一度</span><span><i class="ck ng" style="font-style:normal">?</i>自信なし</span><span><i class="ck"></i>まだ</span></div>';
+ const block=(b,ps)=>{const its=ps.flatMap(p=>p.items),ids=its.map(x=>x.id),k=ids.filter(ok).length;return`<h2>なぜ学ぶの？</h2><div class="why" style="margin-top:0">${b.why.map(x=>`<p>${x}</p>`).join('')}</div>${b.note?`<p class="mu">${b.note}</p>`:''}
+<div class="stack"><button class="go" data-go="s${n}-${(its.find(i=>!ok(i.id))||its[0]).id}">${k?'続きから学ぶ':'はじめから学ぶ'}</button><button class="sub" data-quiz="${ids}" data-b="s${n}" data-test="1">先に問題を解く（全${ids.length}問）</button></div>
 <p class="mu" style="margin-top:8px">知っている人・復習の人は「先に問題」へ。正解した項目にはチェックがつき、<b>まちがえた項目のカードだけ</b>読めばいい。単元ごとにも選べる。</p>
-<h2>チェックリスト　${k} / ${ids.length}</h2>${meter(pct(k,ids.length))}<div class="key"><span><i class="ck ok" style="font-style:normal">✓</i>正解した</span><span><i class="ck ng" style="font-style:normal">!</i>もう一度</span><span><i class="ck ng" style="font-style:normal">?</i>自信なし</span><span><i class="ck"></i>まだ</span></div>
-${s.parts.map((p,i)=>{const q=p.items.map(x=>x.id);return`<section><div class="part"><h2>${p.t}</h2><span>${q.filter(ok).length} / ${q.length}</span></div><p class="mu">${p.w}</p>${p.items.map(x=>`<button class="it" data-go="s${n}-${x.id}">${box(x.id)}<span>${x.g}</span></button>`).join('')}<div class="two" style="margin-top:12px"><button class="sub small" data-go="s${n}-${q[0]}">カードで学ぶ</button><button class="sub small" data-quiz="${q}" data-b="s${n}">小テスト ${q.length}問</button></div></section>`}).join('')}
-<p class="mu" style="margin-top:28px">元の教材：${s.src}</p>`,'home')};
+<h2>チェックリスト　${k} / ${ids.length}</h2>${meter(pct(k,ids.length))}${key}
+${ps.map(p=>{const q=p.items.map(x=>x.id);return`<section><div class="part"><h2>${p.t}</h2><span>${q.filter(ok).length} / ${q.length}</span></div><p class="mu">${p.w}</p>${p.items.map(x=>`<button class="it" data-go="s${n}-${x.id}">${box(x.id)}<span>${x.g}</span></button>`).join('')}<div class="two" style="margin-top:12px"><button class="sub small" data-go="s${n}-${q[0]}">カードで学ぶ</button><button class="sub small" data-quiz="${q}" data-b="s${n}">小テスト ${q.length}問</button></div></section>`}).join('')}
+<p class="mu" style="margin-top:28px">元の教材：${b.src}</p>`};
+ draw('STEP '+n,`<h1>${s.title}</h1>${s.sets?s.sets.map(b=>`<section class="set"><h2 class="st">${b.t}</h2>${b.wait?'<p class="mu">準備中。教材が届いたら、ここに同じ形で作る。</p>':block(b,s.parts.filter(p=>p.set==b.k))}</section>`).join(''):block(s,s.parts)}`,'home')};
 
 let mode='talk';
 const card=(n,id)=>{const q=Q[id];if(!q||!q.it)return home();const i=q.it,p=C[n].parts[q.pi],ids=p.items.map(x=>x.id),nx=ids[q.ii+1];
  const pts=`<ul class="pts">${i.pts.map(x=>`<li>${x}</li>`).join('')}</ul>${i.yk?`<div class="yk"><b>要確認</b>　${i.yk}</div>`:''}`;
- const end=`<div class="stack">${nx?`<button class="go" data-go="s${n}-${nx}">次のカードへ</button>`:`<button class="go" data-quiz="${ids}" data-b="s${n}">小テストで思い出す（${ids.length}問）</button>`}${nx?`<button class="sub" data-quiz="${id}" data-b="s${n}-${id}">この項目の問題だけ解く</button>`:''}</div><p class="mu" style="margin-top:20px;font-size:14px">元の教材：${C[n].no==3?`基本のキ ${i.p}ページ`:`10日間コース ${i.p}`}</p>`;
- draw(p.t,`<h1 style="font-size:23px">${i.g}</h1><div class="tabs" role="tablist"><button role="tab" aria-selected="${mode=='talk'}" data-mode="talk">考えながら学ぶ</button><button role="tab" aria-selected="${mode!='talk'}" data-mode="pts">要点だけ</button></div>${mode=='talk'?'<div id="talk" aria-live="polite"></div><div id="rest" hidden>'+(i.talk.some(x=>x[0]=='f')?'':fig(i))+'<h2>まとめ</h2>'+pts+end+'</div>':fig(i)+pts+end}${voices(id)}`,'s'+n,`${q.ii+1} / ${ids.length}`);
+ const end=`<div class="stack">${nx?`<button class="go" data-go="s${n}-${nx}">次のカードへ</button>`:`<button class="go" data-quiz="${ids}" data-b="s${n}">小テストで思い出す（${ids.length}問）</button>`}${nx?`<button class="sub" data-quiz="${id}" data-b="s${n}-${id}">この項目の問題だけ解く</button>`:''}</div><p class="mu" style="margin-top:20px;font-size:14px">元の教材：${n==9?`10日間コース ${i.p}`:`${n==3?'基本のキ':setOf(n,p).ref} ${i.p}ページ`}</p>`;
+ draw(p.t,`<h1 style="font-size:23px">${i.g}</h1><div class="tabs" role="tablist"><button role="tab" aria-selected="${mode=='talk'}" data-mode="talk">考えながら学ぶ</button><button role="tab" aria-selected="${mode!='talk'}" data-mode="pts">要点だけ</button></div>${mode=='talk'?'<div id="talk" aria-live="polite"></div><div id="rest" hidden>'+(i.talk.some(x=>x[0]=='f')?'':fig(i))+'<h2>まとめ</h2>'+pts+end+'</div>':figs(i)+pts+end}${voices(id)}`,'s'+n,`${q.ii+1} / ${ids.length}`);
  document.querySelectorAll('[data-fb]').forEach(b=>b.onclick=()=>openForm(id,b.dataset.fb));if(mode=='talk')talk(i,0)};
 const logo='<img class="ic" src="shin-basic/img/logo.png" alt="K-PICS">';
 const bub=h=>`<div class="say">${logo}<div>${h}</div></div>`,mine=h=>`<div class="you"><div>${h}</div></div>`;
@@ -117,7 +121,7 @@ const bub=h=>`<div class="say">${logo}<div>${h}</div></div>`,mine=h=>`<div class
 const talk=(it,i)=>{const el=$('#talk'),t=it.talk,add=h=>{el.insertAdjacentHTML('beforeend',h);return el.lastElementChild};
  for(;i<t.length;i++){const[k,q,o,a,r]=t[i],nx=i+1;
   if(k=='s'){add(bub(q));continue}
-  if(k=='f'){SLIDE.fill(add(`<div>${fig(it)}</div>`));continue}
+  if(k=='f'){SLIDE.fill(add(`<div>${q?one(q,it.g):fig(it)}</div>`));continue}
   const b=add(bub(`<strong>${q}</strong>`)),g=add(`<div class="guess">${k=='?'?shuf(o.map((x,j)=>`<button data-j="${j}">${x}</button>`)).join(''):'<button class="think">考えた。答えを見る</button>'}</div>`);
   g.onclick=e=>{const c=e.target.closest('button');if(!c)return;g.remove();
    let f;if(k=='?'){const j=+c.dataset.j;f=add(mine(o[j]));add(bub((j==a?'<b>そのとおり。</b>':`<b>「${o[a]}」が正解。</b>`)+r))}else f=add(bub('<b>答え</b>　'+o));
@@ -140,7 +144,7 @@ ${z.ng.length+z.un.length?`<h2>カードで確かめる項目</h2>${[...z.ng,...
 <div class="stack">${z.ng.length?'<button class="go" id="re">まちがえた問題だけ解き直す</button>':''}<button class="${z.ng.length?'sub':'go'}" data-go="${b}">${b=='home'?'ホームへ':'チェックリストへ'}</button></div>`,b);
  const r=$('#re');if(r)r.onclick=()=>start(z.ng,z.b,z.test)};
 
-const stats=()=>{const rows=[3,9].flatMap(n=>C[n].parts.map(p=>{const q=p.items.map(i=>i.id),a=q.filter(i=>state(i).n);return{n,t:p.t,a:a.length,k:a.filter(ok).length,f:a.filter(i=>st.log.find(l=>l.q==i).ok).length,all:q.length}}));
+const stats=()=>{const rows=[3,4,9].flatMap(n=>C[n].parts.map(p=>{const q=p.items.map(i=>i.id),a=q.filter(i=>state(i).n);return{n,t:p.t,a:a.length,k:a.filter(ok).length,f:a.filter(i=>st.log.find(l=>l.q==i).ok).length,all:q.length}}));
  const done=rows.filter(r=>r.a),weak=Object.keys(Q).map(i=>[i,state(i)]).filter(x=>x[1].miss||x[1].un).sort((a,b)=>b[1].miss-a[1].miss).slice(0,8);
  const wait=Object.keys(Q).map(i=>state(i).due).filter(d=>d!==null),t=today(),c=(a,b)=>wait.filter(d=>d-t>=a&&d-t<=b).length;
  draw('得意・苦手',`<h1>得意・苦手</h1>${done.length?`<p class="mu" style="margin-top:8px">単元ごとの「最初の1回」の正解率。低い順に並べている。</p>${[...done].sort((a,b)=>a.f/a.a-b.f/b.a).map(r=>`<div class="hb" style="grid-template-columns:9.5em 1fr 3.6em"><span>${r.t}</span>${meter(pct(r.f,r.a))}<b>${r.f} / ${r.a}問</b></div>`).join('')}`:'<p style="margin-top:12px">まだ記録がない。どれか1つ小テストを解くと、ここに単元ごとの結果が出る。</p>'}
